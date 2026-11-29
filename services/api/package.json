@@ -18,13 +18,13 @@
     "@aws-sdk/s3-presigned-post": "^3.1152.0",
     "@aws-sdk/s3-request-presigner": "^3.1152.0",
     "@klasbak/shared": "*",
-    "hono": "^4.13.13",
+    "hono": "^4.13.23",
     "minisearch": "^7.2.0",
     "ulid": "^3.0.2",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@hono/node-server": "^2.1.5",
+    "@hono/node-server": "^2.1.11",
     "@types/aws-lambda": "^8.10.164",
     "aws-sdk-client-mock": "^4.1.0"
   }
