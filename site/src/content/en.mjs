@@ -143,6 +143,7 @@ export default {
         target: 'video-schoolfotos',
         label: 'Watch the short video',
       },
+      guide: 'Taking them yourselves? Read the guide',
       alt: 'Checking a photo day: the progress per class, the class photo and the portraits of each pupil.',
     },
   ],
@@ -298,6 +299,7 @@ export default {
       {
         q: 'Can we take our school photos ourselves?',
         a: 'Yes. Switch on School photos in the settings. You take the photos yourselves, or a photographer takes them and uploads them with an account of their own. Parents download the original files with the code on their slip, until the date you pick. After that, the photos are deleted. Whether parents pay, and how much, is up to the school. The module costs €50 a school year extra, however many photo days you hold.',
+        guide: 'Taking them yourselves? Read the guide.',
       },
       {
         q: 'Will there be more?',
