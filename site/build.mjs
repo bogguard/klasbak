@@ -16,6 +16,8 @@ import { fileURLToPath } from 'node:url';
 import { config } from './src/config.mjs';
 import en from './src/content/en.mjs';
 import nl from './src/content/nl.mjs';
+import guideEn from './src/content/photo-guide.en.mjs';
+import guideNl from './src/content/photo-guide.nl.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const src = join(root, 'src');
@@ -79,6 +81,14 @@ const icon = {
   globe:
     '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
   menu: '<path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/>',
+  bulb: '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>',
+  info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+  x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  print:
+    '<path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/>',
+  camera:
+    '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>',
+  copy: '<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
 };
 const svg = (name, cls = 'icon') =>
   `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icon[name]}</svg>`;
@@ -93,12 +103,90 @@ const sizes = Object.fromEntries(
   [...assets.keys()].filter((k) => k.endsWith('.jpg')).map((k) => [k, jpegSize(join(src, k))]),
 );
 
-function page(t, lang) {
-  const other = lang === 'nl' ? { href: '/en/', lang: 'en' } : { href: '/', lang: 'nl-BE' };
-  const url = lang === 'nl' ? `${config.siteUrl}/` : `${config.siteUrl}/en/`;
-  const mail = `mailto:${config.email}?subject=${encodeURIComponent('Klasbak')}`;
-  const repo = config.github;
+const home = (lang) => (lang === 'nl' ? '/' : '/en/');
+const mailto = () => `mailto:${config.email}?subject=${encodeURIComponent('Klasbak')}`;
+
+/** <head> and the top bar, the same on every page. `alternates` are this page in nl and en. */
+function top(t, lang, { title, description, alternates, current }) {
+  const other = lang === 'nl' ? { lang: 'en', label: 'en' } : { lang: 'nl-BE', label: 'nl' };
+  const url = `${config.siteUrl}${alternates[lang]}`;
   const og = has('img/og.jpg') ? `${config.siteUrl}${asset('img/og.jpg')}` : '';
+  const base = home(lang);
+  return `<!doctype html>
+<html lang="${t.lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+<link rel="canonical" href="${url}">
+<link rel="alternate" hreflang="nl-BE" href="${config.siteUrl}${alternates.nl}">
+<link rel="alternate" hreflang="en" href="${config.siteUrl}${alternates.en}">
+<link rel="alternate" hreflang="x-default" href="${config.siteUrl}${alternates.nl}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:url" content="${url}">
+${og ? `<meta property="og:image" content="${og}"><meta name="twitter:card" content="summary_large_image">` : ''}
+<meta name="theme-color" content="#0f6e66">
+<link rel="icon" href="${asset('icon.svg')}" type="image/svg+xml">
+<link rel="preload" href="${asset('fonts/fraunces.woff2')}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${asset('fonts/nunito.woff2')}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${asset('styles.css')}">
+<script src="${asset('main.js')}" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">${esc(t.nav.skip)}</a>
+
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="${base}">${svg('logo', 'brand-mark')}<span>Klasbak</span></a>
+    <nav class="nav" aria-label="${esc(t.nav.menu)}">
+      <a href="${current ? '' : base}#functies">${esc(t.nav.features)}</a>
+      <a href="${current ? '' : base}#video">${esc(t.nav.video)}</a>
+      <a href="${current ? '' : base}#privacy">${esc(t.nav.privacy)}</a>
+      <a href="${current ? '' : base}#prijs">${esc(t.nav.price)}</a>
+      <a href="${current ? '' : base}#vragen">${esc(t.nav.faq)}</a>
+    </nav>
+    <div class="top-actions">
+      <a class="lang" href="${alternates[other.label]}" hreflang="${other.lang}" lang="${other.lang}">${svg('globe')}<span>${esc(t.nav.switchLabel)}</span></a>
+      <a class="button button-small" href="${current ? '' : base}#starten">${esc(t.nav.contact)}</a>
+    </div>
+  </div>
+</header>
+`;
+}
+
+/** The footer, the same on every page. */
+function bottom(t, lang, guide, alternates) {
+  const other = lang === 'nl' ? { lang: 'en', label: 'en' } : { lang: 'nl-BE', label: 'nl' };
+  return `<footer class="footer">
+  <div class="wrap footer-inner">
+    <div>
+      <a class="brand" href="${home(lang)}">${svg('logo', 'brand-mark')}<span>Klasbak</span></a>
+      <p>${esc(t.footer.tagline)}</p>
+    </div>
+    <div>
+      <p>${esc(t.footer.by)} ${esc(config.company.name)}<br>${esc(config.company.address)}<br>${esc(t.footer.vat)} ${esc(config.company.vat)}</p>
+    </div>
+    <div class="footer-links">
+      <a href="mailto:${config.email}">${svg('mail')}${esc(config.email)}</a>
+      <a href="${guide.path}">${svg('camera')}${esc(guide.link)}</a>
+      <a href="${config.github}">${svg('code')}${esc(t.footer.source)}</a>
+      <a href="${alternates[other.label]}" hreflang="${other.lang}" lang="${other.lang}">${svg('globe')}${esc(t.nav.switchLabel)}</a>
+    </div>
+  </div>
+  <p class="wrap small footer-note">${esc(t.footer.privacy)}</p>
+</footer>
+</body>
+</html>
+`;
+}
+
+function homePage(t, guide, lang) {
+  const repo = config.github;
+  const mail = mailto();
+  const alternates = { nl: '/', en: '/en/' };
 
   const feature = (f, i) => `
     <article class="feature ${i % 2 ? 'feature-flip' : ''}" id="${f.id}">
@@ -107,7 +195,7 @@ function page(t, lang) {
         <h3>${esc(f.title)}</h3>
         <p>${esc(f.text)}</p>
         <ul class="checks">${f.points.map((p) => `<li>${svg('check')}${esc(p)}</li>`).join('')}</ul>
-        ${f.video && config[f.video.config] ? `<p class="feature-video"><a href="#${f.video.target}">${svg('play')}${esc(f.video.label)}</a></p>` : ''}
+        ${f.video && config[f.video.config] ? `<p class="feature-video"><a href="#${f.video.target}">${svg('play')}${esc(f.video.label)}</a></p>` : ''}${f.guide ? `<p class="feature-video"><a href="${guide.path}">${svg('camera')}${esc(f.guide)}</a></p>` : ''}
       </div>
       <div class="feature-shot">${shot(f.image, f.alt, lang)}</div>
     </article>`;
@@ -148,49 +236,7 @@ function page(t, lang) {
     t.video.photos,
   );
 
-  return `<!doctype html>
-<html lang="${t.lang}">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(t.meta.title)}</title>
-<meta name="description" content="${esc(t.meta.description)}">
-<link rel="canonical" href="${url}">
-<link rel="alternate" hreflang="nl-BE" href="${config.siteUrl}/">
-<link rel="alternate" hreflang="en" href="${config.siteUrl}/en/">
-<link rel="alternate" hreflang="x-default" href="${config.siteUrl}/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="${esc(t.meta.title)}">
-<meta property="og:description" content="${esc(t.meta.description)}">
-<meta property="og:url" content="${url}">
-${og ? `<meta property="og:image" content="${og}"><meta name="twitter:card" content="summary_large_image">` : ''}
-<meta name="theme-color" content="#0f6e66">
-<link rel="icon" href="${asset('icon.svg')}" type="image/svg+xml">
-<link rel="preload" href="${asset('fonts/fraunces.woff2')}" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="${asset('fonts/nunito.woff2')}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${asset('styles.css')}">
-<script src="${asset('main.js')}" defer></script>
-</head>
-<body>
-<a class="skip" href="#main">${esc(t.nav.skip)}</a>
-
-<header class="top">
-  <div class="wrap top-inner">
-    <a class="brand" href="${lang === 'nl' ? '/' : '/en/'}">${svg('logo', 'brand-mark')}<span>Klasbak</span></a>
-    <nav class="nav" aria-label="${esc(t.nav.menu)}">
-      <a href="#functies">${esc(t.nav.features)}</a>
-      <a href="#video">${esc(t.nav.video)}</a>
-      <a href="#privacy">${esc(t.nav.privacy)}</a>
-      <a href="#prijs">${esc(t.nav.price)}</a>
-      <a href="#vragen">${esc(t.nav.faq)}</a>
-    </nav>
-    <div class="top-actions">
-      <a class="lang" href="${other.href}" hreflang="${other.lang}" lang="${other.lang}">${svg('globe')}<span>${esc(t.nav.switchLabel)}</span></a>
-      <a class="button button-small" href="#starten">${esc(t.nav.contact)}</a>
-    </div>
-  </div>
-</header>
-
+  return `${top(t, lang, { title: t.meta.title, description: t.meta.description, alternates, current: true })}
 <main id="main">
   <section class="hero">
     <div class="wrap hero-inner">
@@ -312,7 +358,7 @@ ${og ? `<meta property="og:image" content="${og}"><meta name="twitter:card" cont
     <div class="wrap narrow">
       <h2>${esc(t.faq.title)}</h2>
       <div class="faq">
-        ${t.faq.items.map((f) => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}
+        ${t.faq.items.map((f) => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}${f.guide ? ` <a href="${guide.path}">${esc(f.guide)}</a>` : ''}</p></details>`).join('')}
       </div>
     </div>
   </section>
@@ -326,31 +372,146 @@ ${og ? `<meta property="og:image" content="${og}"><meta name="twitter:card" cont
   </section>
 </main>
 
-<footer class="footer">
-  <div class="wrap footer-inner">
-    <div>
-      <a class="brand" href="${lang === 'nl' ? '/' : '/en/'}">${svg('logo', 'brand-mark')}<span>Klasbak</span></a>
-      <p>${esc(t.footer.tagline)}</p>
-    </div>
-    <div>
-      <p>${esc(t.footer.by)} ${esc(config.company.name)}<br>${esc(config.company.address)}<br>${esc(t.footer.vat)} ${esc(config.company.vat)}</p>
-    </div>
-    <div class="footer-links">
-      <a href="mailto:${config.email}">${svg('mail')}${esc(config.email)}</a>
-      <a href="${repo}">${svg('code')}${esc(t.footer.source)}</a>
-      <a href="${other.href}" hreflang="${other.lang}" lang="${other.lang}">${svg('globe')}${esc(t.nav.switchLabel)}</a>
-    </div>
-  </div>
-  <p class="wrap small footer-note">${esc(t.footer.privacy)}</p>
-</footer>
-</body>
-</html>
-`;
+${bottom(t, lang, guide, alternates)}`;
 }
 
-writeFileSync(join(dist, 'index.html'), page(nl, 'nl'));
-mkdirSync(join(dist, 'en'), { recursive: true });
-writeFileSync(join(dist, 'en', 'index.html'), page(en, 'en'));
+// ---------------------------------------------------------------- the photo guide
+
+/** Text with **bold**; [fields] in the letter are marked to be filled in. */
+const rich = (text) => esc(text).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+/** A numbered marker on the diagram, matching the legend next to it. */
+const marker = (n, x, y) =>
+  `<g class="dg-marker"><circle cx="${x}" cy="${y}" r="15"/><text x="${x}" y="${y + 6}">${n}</text></g>`;
+
+/**
+ * The portrait set-up seen from above. Numbers instead of labels, so the drawing stays readable
+ * on a phone; the legend beside it says what they are.
+ */
+const setupDiagram = (
+  b,
+) => `<svg class="diagram" viewBox="120 0 400 444" role="img" aria-label="${esc(`${b.caption}: ${b.legend.join(', ')}`)}">
+  <rect class="dg-bg" x="140" y="40" width="360" height="18" rx="4"/>
+  <polygon class="dg-beam" points="182,230 260,308 320,170"/>
+  <polygon class="dg-beam dg-beam-soft" points="465,237 387,315 320,170"/>
+  <g transform="translate(221 269) rotate(45)"><rect class="dg-light" x="-55" y="-9" width="110" height="18" rx="4"/><rect class="dg-face" x="-50" y="-9" width="100" height="5" rx="2"/></g>
+  <g transform="translate(426 276) rotate(-45)"><rect class="dg-reflector" x="-55" y="-6" width="110" height="12" rx="4"/></g>
+  <circle class="dg-stool" cx="320" cy="170" r="24"/><circle class="dg-head" cx="320" cy="170" r="11"/>
+  <rect class="dg-cam" x="296" y="378" width="48" height="30" rx="5"/><rect class="dg-cam" x="308" y="364" width="24" height="16" rx="3"/>
+  <path class="dg-leg" d="M320 400 284 430M320 400 356 430M320 400v36"/>
+  <path class="dg-dim" d="M372 62v80M268 198v170"/>
+  <path class="dg-tick" d="M364 62h16M364 142h16M260 198h16M260 368h16"/>
+  <text class="dg-dim-label" x="384" y="108">${esc(b.labels.toBackground)}</text>
+  <text class="dg-dim-label dg-end" x="256" y="350">${esc(b.labels.toCamera)}</text>
+  ${[
+    [176, 49],
+    [356, 150],
+    [164, 212],
+    [484, 220],
+    [376, 392],
+  ]
+    .map(([x, y], i) => marker(i + 1, x, y))
+    .join('')}
+</svg>`;
+
+const blocks = {
+  rules: (b) =>
+    `<ol class="rules">${b.items.map((r) => `<li><h3>${esc(r.title)}</h3><p>${rich(r.text)}</p></li>`).join('')}</ol>`,
+  kit: (b) =>
+    `<ul class="kit">${b.items.map((k) => `<li><div><h3>${esc(k.name)}</h3><p>${rich(k.text)}</p></div><span class="kit-price">${esc(k.price)}</span></li>`).join('')}</ul>`,
+  tip: (b) =>
+    `<aside class="callout callout-tip">${svg('bulb')}<div><h3>${esc(b.title)}</h3><p>${rich(b.text)}</p></div></aside>`,
+  note: (b) =>
+    `<aside class="callout callout-note">${svg('info')}<div><h3>${esc(b.title)}</h3><p>${rich(b.text)}</p></div></aside>`,
+  list: (b) => `<ul class="points">${b.items.map((p) => `<li>${rich(p)}</li>`).join('')}</ul>`,
+  settings: (b) =>
+    `<figure class="lcd"><dl>${b.items.map((s) => `<div><dt>${esc(s.label)}</dt><dd>${esc(s.value)}</dd></div>`).join('')}</dl><figcaption>${svg('camera')}${esc(b.caption)}</figcaption></figure>`,
+  diagram: (b) =>
+    `<figure class="diagram-figure">${setupDiagram(b)}<figcaption><p>${esc(b.caption)}</p><ol class="diagram-legend">${b.legend.map((l) => `<li>${esc(l)}</li>`).join('')}</ol></figcaption></figure>`,
+  roles: (b) =>
+    `<ul class="roles">${b.items.map((r) => `<li><h3>${esc(r.title)}</h3><p>${rich(r.text)}</p></li>`).join('')}</ul>`,
+  timeline: (b) =>
+    `<ol class="timeline">${b.items.map((s) => `<li><span class="time">${esc(s.time)}</span><p>${rich(s.text)}</p></li>`).join('')}</ol>`,
+  steps: (b) =>
+    `<ol class="guide-steps">${b.items.map((s) => `<li><h3>${esc(s.title)}</h3><p>${rich(s.text)}</p></li>`).join('')}</ol>`,
+  dodont: (b) =>
+    `<div class="dodont">${[
+      ['do', 'check', b.do],
+      ['dont', 'x', b.dont],
+    ]
+      .map(
+        ([cls, mark, side]) =>
+          `<section class="${cls}"><h3>${svg(mark)}${esc(side.title)}</h3><ul>${side.items.map((i) => `<li>${rich(i)}</li>`).join('')}</ul></section>`,
+      )
+      .join('')}</div>`,
+  letter: (b, id) =>
+    `<figure class="letter"><figcaption><h3>${esc(b.title)}</h3><button type="button" class="copy" data-copy="${id}" data-copied="${esc(b.copied)}">${svg('copy')}<span>${esc(b.copy)}</span></button></figcaption><div class="letter-text" id="${id}">${esc(b.text).replace(/\[([^\]]+)\]/g, '<mark>[$1]</mark>')}</div></figure>`,
+  checklist: (b) =>
+    `<div class="checklist"><h3>${esc(b.title)}</h3><div class="checklist-groups">${b.groups
+      .map(
+        (g) =>
+          `<section><h4>${esc(g.title)}</h4><ul>${g.items.map((i) => `<li><label><input type="checkbox"><span>${rich(i)}</span></label></li>`).join('')}</ul></section>`,
+      )
+      .join('')}</div></div>`,
+};
+
+function guidePage(t, g, lang) {
+  const alternates = { nl: guideNl.path, en: guideEn.path };
+  const number = (i) => String(i + 1).padStart(2, '0');
+  const section = (s, i) => `
+      <section class="guide-section" id="${s.id}" aria-labelledby="${s.id}-title">
+        <p class="kicker">${number(i)}</p>
+        <h2 id="${s.id}-title">${esc(s.title)}</h2>
+        <p class="guide-intro">${rich(s.intro)}</p>
+        ${s.blocks.map((b, j) => blocks[b.type](b, `${s.id}-${j}`)).join('\n        ')}
+      </section>`;
+
+  return `${top(t, lang, { title: g.meta.title, description: g.meta.description, alternates })}
+<main id="main">
+  <section class="guide-hero">
+    <div class="wrap">
+      <p class="eyebrow">${esc(g.hero.eyebrow)}</p>
+      <h1>${esc(g.hero.title)}</h1>
+      <p class="lead">${esc(g.hero.lead)}</p>
+      <ul class="guide-facts">${g.hero.facts.map((f) => `<li><strong>${esc(f.value)}</strong><span>${esc(f.label)}</span></li>`).join('')}</ul>
+      <button type="button" class="button button-ghost print">${svg('print')}${esc(g.hero.print)}</button>
+    </div>
+  </section>
+
+  <div class="wrap guide-layout">
+    <nav class="toc" aria-label="${esc(g.toc)}">
+      <p class="toc-title">${esc(g.toc)}</p>
+      <ol>${g.sections.map((s, i) => `<li><a href="#${s.id}"><span>${number(i)}</span>${esc(s.title)}</a></li>`).join('')}</ol>
+    </nav>
+    <article class="guide">${g.sections.map(section).join('')}
+    </article>
+  </div>
+
+  <section class="cta">
+    <div class="wrap cta-inner">
+      <h2>${esc(g.cta.title)}</h2>
+      <p>${esc(g.cta.text)}</p>
+      <div class="actions">
+        <a class="button button-light" href="${mailto()}">${svg('mail')}${esc(g.cta.button)} ${esc(config.email)}</a>
+        <a class="button button-outline-light" href="${home(lang)}#schoolfotos">${esc(g.cta.back)}${svg('arrow')}</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+${bottom(t, lang, g, alternates)}`;
+}
+
+const pages = [
+  ['index.html', homePage(nl, guideNl, 'nl')],
+  ['en/index.html', homePage(en, guideEn, 'en')],
+  [`${guideNl.path.slice(1)}index.html`, guidePage(nl, guideNl, 'nl')],
+  [`${guideEn.path.slice(1)}index.html`, guidePage(en, guideEn, 'en')],
+  ['404.html', homePage(nl, guideNl, 'nl')],
+];
+for (const [file, html] of pages) {
+  mkdirSync(dirname(join(dist, file)), { recursive: true });
+  writeFileSync(join(dist, file), html);
+}
 writeFileSync(
   join(dist, 'robots.txt'),
   `User-agent: *\nAllow: /\nSitemap: ${config.siteUrl}/sitemap.xml\n`,
@@ -361,12 +522,13 @@ writeFileSync(
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>${config.siteUrl}/</loc></url>
   <url><loc>${config.siteUrl}/en/</loc></url>
+  <url><loc>${config.siteUrl}${guideNl.path}</loc></url>
+  <url><loc>${config.siteUrl}${guideEn.path}</loc></url>
 </urlset>
 `,
 );
-writeFileSync(join(dist, '404.html'), page(nl, 'nl'));
 cpSync(join(src, 'icon.svg'), join(dist, 'favicon.svg'));
-console.log(`site/dist: ${assets.size} assets, 2 pages`);
+console.log(`site/dist: ${assets.size} assets, ${pages.length - 1} pages`);
 
 /** Width and height of a JPEG, read from its header. */
 function jpegSize(file) {

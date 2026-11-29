@@ -1,19 +1,21 @@
 # Product site (klasbak.itrw.be)
 
 The public page about Klasbak itself: what it is, what it does, the webinar, the price and how to
-get started. It is not part of a school's installation; one copy runs for everyone at
-https://klasbak.itrw.be (decision 035).
+get started, plus a guide for schools that take their own school photos. It is not part of a
+school's installation; one copy runs for everyone at https://klasbak.itrw.be (decision 035).
 
-Static HTML in Dutch (`/`) and English (`/en/`), built without dependencies by `build.mjs` from:
+Static HTML in Dutch (`/`, `/schoolfotos/`) and English (`/en/`, `/en/school-photos/`), built
+without dependencies by `build.mjs` from:
 
-| File                 | What                                                                |
-| -------------------- | ------------------------------------------------------------------- |
-| `src/config.mjs`     | Price, contact email, GitHub link, YouTube IDs, company details     |
-| `src/content/nl.mjs` | All Dutch text (only what the app does today)                       |
-| `src/content/en.mjs` | The same in English                                                 |
-| `src/styles.css`     | The app's colours and typefaces (served from the site itself)       |
-| `src/main.js`        | Small touches; the page works without it                            |
-| `src/img/`           | Screenshots from the demo library (`*-en.jpg` for the English page) |
+| File                            | What                                                                       |
+| ------------------------------- | -------------------------------------------------------------------------- |
+| `src/config.mjs`                | Price, contact email, GitHub link, YouTube IDs, company details            |
+| `src/content/nl.mjs`            | All Dutch text (only what the app does today)                              |
+| `src/content/en.mjs`            | The same in English                                                        |
+| `src/content/photo-guide.*.mjs` | The school photo guide: advice, and how it works in the app as it is today |
+| `src/styles.css`                | The app's colours and typefaces (served from the site itself)              |
+| `src/main.js`                   | Small touches; the page works without it                                   |
+| `src/img/`                      | Screenshots from the demo library (`*-en.jpg` for the English page)        |
 
 ## Work on it locally
 

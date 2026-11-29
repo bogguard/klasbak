@@ -37,3 +37,51 @@ for (const button of document.querySelectorAll('button[data-youtube]')) {
     frame.focus();
   });
 }
+
+// The guide: print button, copying the letter, and the current chapter in the contents.
+document.querySelector('.print')?.addEventListener('click', () => window.print());
+
+for (const button of document.querySelectorAll('button[data-copy]')) {
+  button.addEventListener('click', async () => {
+    const text = document.getElementById(button.dataset.copy)?.textContent ?? '';
+    const label = button.querySelector('span');
+    try {
+      await navigator.clipboard.writeText(text);
+      const before = label.textContent;
+      label.textContent = button.dataset.copied;
+      setTimeout(() => (label.textContent = before), 2000);
+    } catch {
+      // No clipboard (an old browser or a blocked permission): the text can still be selected.
+    }
+  });
+}
+
+// The chapter in view is the last one whose top has passed a third of the screen.
+const tocLinks = [...document.querySelectorAll('.toc a')];
+const chapters = tocLinks.map((a) => document.getElementById(a.getAttribute('href').slice(1)));
+let pending = false;
+const markChapter = () => {
+  pending = false;
+  const line = window.innerHeight / 3;
+  let current = -1;
+  chapters.forEach((chapter, i) => {
+    if (chapter && chapter.getBoundingClientRect().top <= line) current = i;
+  });
+  tocLinks.forEach((a, i) => {
+    if (i === current) a.setAttribute('aria-current', 'true');
+    else a.removeAttribute('aria-current');
+  });
+};
+if (tocLinks.length) {
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!pending) {
+        pending = true;
+        requestAnimationFrame(markChapter);
+      }
+    },
+    { passive: true },
+  );
+  markChapter();
+}

@@ -144,6 +144,7 @@ export default {
         target: 'video-schoolfotos',
         label: 'Bekijk de korte video',
       },
+      guide: 'Zelf fotograferen? Lees de handleiding',
       alt: 'Een fotodag nakijken: per klas de voortgang, de klasfoto en de portretten van elke leerling.',
     },
   ],
@@ -299,6 +300,7 @@ export default {
       {
         q: 'Kunnen we onze schoolfoto’s zelf nemen?',
         a: 'Ja. Zet Schoolfoto’s aan in de instellingen. Je neemt de foto’s zelf, of een fotograaf neemt ze en laadt ze op met een eigen account. Ouders downloaden de originele bestanden met de code op hun strookje, tot de datum die je kiest. Daarna worden de foto’s gewist. Of ouders iets betalen, en hoeveel, beslist de school. De module kost €50 per schooljaar extra, hoeveel fotodagen je ook houdt.',
+        guide: 'Zelf fotograferen? Lees de handleiding.',
       },
       {
         q: 'Komt er nog meer bij?',
