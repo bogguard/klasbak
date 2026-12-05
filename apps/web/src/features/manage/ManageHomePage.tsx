@@ -8,10 +8,16 @@ import { SearchPage } from '../catalog/SearchPage';
 export function ManageHomePage() {
   const { t } = useTranslation();
   const isLibraryStaff = useIsLibraryStaff();
-  const photographer = useAuth().session?.roles.includes('photographer') ?? false;
-  // The ICT coordinator starts at the stock, the photographer at the photo days.
+  const roles = useAuth().session?.roles ?? [];
+  // The ICT coordinator starts at the stock, the photographer at the photo days, the reception
+  // at the lost and found.
   if (!isLibraryStaff) {
-    return <Navigate to={photographer ? '/manage/photos' : '/manage/equipment'} replace />;
+    const start = roles.includes('photographer')
+      ? '/manage/photos'
+      : roles.includes('lostfound')
+        ? '/manage/lost-found'
+        : '/manage/equipment';
+    return <Navigate to={start} replace />;
   }
   return (
     <SearchPage

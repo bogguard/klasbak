@@ -52,3 +52,12 @@ function toBase64(bytes: Uint8Array): string {
   }
   return btoa(binary);
 }
+
+/** A photo of a found item: a large one to look at closely and a small one for overviews. */
+export async function prepareFoundItemPhoto(file: File): Promise<{ image: string; small: string }> {
+  const [image, small] = await Promise.all([
+    prepareImage(file, { maxSide: 1280, type: 'image/jpeg' }),
+    prepareImage(file, { maxSide: 480, type: 'image/jpeg' }),
+  ]);
+  return { image, small };
+}

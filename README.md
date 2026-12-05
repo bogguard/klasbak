@@ -8,8 +8,9 @@ with real covers, a lending desk with barcodes, readers, labels and reader cards
 and anonymous statistics, imports from school administrations (Informat, Wisa, Smartschool) and
 exchange collections from the public library. A second module keeps track of Chromebooks and other
 equipment: what the school has and where it is. A third lets the school take its own school photos
-(or have a photographer do it) and lets parents download the original files. More tools (lost and found,
-maintenance requests, duty planning) are planned as modules of the same installation
+(or have a photographer do it) and lets parents download the original files. A fourth keeps the lost
+and found, with photos on a public page for parents and pupils. More tools (maintenance requests,
+duty planning) are planned as modules of the same installation
 ([decision 036](docs/decisions.md), [roadmap](docs/features.md)). Dutch (Flemish) and English.
 Serverless on AWS, one installation per school, data in the EU.
 
@@ -108,8 +109,8 @@ The administrator then, in the app:
 - adds the readers, one by one or imported from a spreadsheet (School → Lezers → **Importeren**): the
   pupils from Informat, Wisa or Smartschool;
 - prints reader cards and labels (**Labels**);
-- switches on **Materiaal** and **Schoolfoto’s** if the school wants them (Instellingen →
-  **Modules**).
+- switches on **Materiaal**, **Schoolfoto’s** and **Verloren voorwerpen** if the school wants them
+  (Instellingen → **Modules**).
 
 ### A test environment
 
@@ -278,10 +279,38 @@ parents, who may not be photographed and the download codes are for administrato
   or delete it. Pupils without a photo are listed for a catch-up moment.
 - **For parents**: pick until when they can download (30 days by default, at the latest 31 August,
   the end of the school year), open the photo day and print the slips (eight per A4) for the class
-  teachers. A slip has a personal code and a QR code to `/fotos`; parents see their child’s
-  portraits and class photo and download the originals. A lost slip: **Nieuwe code** on the pupil.
+  teachers. A slip has a personal code and a QR code to `/fotos`, with the school logo in it;
+  parents see their child’s portraits and class photo and download the originals. A lost slip: **Nieuwe code** on the pupil.
 - **Privacy**: everything of a photo day (files, codes, entries) is deleted the night after its last
   day, or the night after the school deletes it; erasing a reader erases their photos.
+
+## Lost and found
+
+Switched on in Instellingen → **Modules**; the menu then shows the section **Verloren voorwerpen**.
+Off by default. Give whoever keeps the box (the reception, the secretariat) the role _verloren
+voorwerpen_ (School → **Medewerkers**): they see this module and nothing else. Librarians and
+administrators can keep it too. See [decision 042](docs/decisions.md).
+
+- **Adding**: Voorwerp toevoegen, made for a phone next to the box: take a photo, tap what it is,
+  add a colour or size, save. The form starts again for the next one, keeping the day and where it
+  is kept. Write the number it gets (nr. 12) on the bag or tag. A phone, keys or a wallet are not
+  shown publicly by default: the owner has to describe those.
+- **A name on it**: choose the pupil. The item then stays off the public page, and **Eigenaar
+  bekend** prints a slip per pupil for the class teacher.
+- **Giving back**: open the item, **Teruggegeven**. A mistake is undone with **Toch nog niet
+  opgehaald**.
+- **Clean-up**: **Opruimen** lists what was found before a date (four weeks ago by default),
+  without items that have an owner; valuables are unticked. Give them away or throw them away in
+  one go.
+- **The public page**: `/verloren`, no sign-in. Parents and pupils see a photo, the kind, the
+  description, where and when it was found, and the pickup text the school writes under **Publieke
+  pagina** (where, when, what happens to what isn't picked up). Never who it belongs to, the note
+  or where it is kept. **Affiche afdrukken** makes an A4 poster with a QR code to the page, with the
+  school logo in it. Once the module is on, the public pages show tabs to it under the header
+  (decision 043).
+- **Privacy**: closed items are deleted with their photo a month after closing, and every item a
+  year after it was found at the latest (nightly job); erasing a reader takes them off the items
+  they owned.
 
 ## Local development
 
@@ -296,13 +325,13 @@ npm run seed        # once, in a second terminal: a small sample catalogue
 The local API runs the same code as the Lambdas. A small server
 ([services/api/src/local/server.ts](services/api/src/local/server.ts)) stands in for the AWS parts:
 
-| On AWS                                  | Locally                                                                                                           |
-| --------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Cognito sign-in + API Gateway JWT check | Dev sign-in: header `Authorization: Dev librarian` (or `admin`, `equipment`, `photographer`, `teacher`, `reader`) |
-| DynamoDB                                | DynamoDB Local in Docker (data kept in a Docker volume)                                                           |
-| DynamoDB stream → search indexer Lambda | Index rebuilt right after each change                                                                             |
-| S3 + CloudFront for covers and search   | Files in `.local/public`, served by the local server                                                              |
-| Photos bucket with signed links         | Files in `.local/photos`, uploaded and served at `/local-photos` by the local server                              |
+| On AWS                                                       | Locally                                                                                                                        |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| Cognito sign-in + API Gateway JWT check                      | Dev sign-in: header `Authorization: Dev librarian` (or `admin`, `equipment`, `photographer`, `lostfound`, `teacher`, `reader`) |
+| DynamoDB                                                     | DynamoDB Local in Docker (data kept in a Docker volume)                                                                        |
+| DynamoDB stream → search indexer Lambda                      | Index rebuilt right after each change                                                                                          |
+| S3 + CloudFront for covers, search and lost and found photos | Files in `.local/public`, served by the local server                                                                           |
+| Photos bucket with signed links                              | Files in `.local/photos`, uploaded and served at `/local-photos` by the local server                                           |
 
 To work on the frontend against a deployed dev stack instead, put its `AppUrl` in
 `apps/web/.env.local` (see `.env.example`) and run `npm run dev`.
@@ -328,6 +357,8 @@ School) are kept. It refuses to run against AWS. Then it loads:
 - Chromebooks, tablets and chargers (one late, one in repair, one missing, some awaiting a label);
 - a photo day without photos yet (try uploading your own), with one pupil who may not be
   photographed;
+- a lost and found of the last weeks: coats and lunch boxes, a phone kept off the public page, a
+  pencil case with a pupil's name, and a few already returned (no photos: add your own);
 - a few damaged, missing and withdrawn copies, books waiting for a label, two exchange collections
   from the public library (in use until their return date, then returned with their book list) and
   the school holidays as closed days.
@@ -335,7 +366,8 @@ School) are kept. It refuses to run against AWS. Then it loads:
 Open http://localhost:5173, choose **Aanmelden** and sign in as a role (no password locally):
 **beheerder** (admin) sees everything, including Instellingen; **bibliothecaris** (librarian) the
 desk, catalogue, readers, statistics and equipment; **materiaalbeheerder** (equipment) only the
-equipment; **fotograaf** (photographer) only the school photos. Run `npm run demo` again to start from a clean demo; after
+equipment; **fotograaf** (photographer) only the school photos; **verloren voorwerpen** (lostfound) only the lost
+and found. Run `npm run demo` again to start from a clean demo; after
 `docker compose down -v` the database is empty. To see the demo as on another day (e.g. to check a
 change in another season), run `DEMO_TODAY=2027-05-20 npm run demo`.
 

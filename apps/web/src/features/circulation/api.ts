@@ -87,7 +87,11 @@ export function useUpdateSettings() {
   return useMutation({
     mutationFn: (input: { settings: LibrarySettingsInput; version: number }) =>
       api<LibrarySettings>('/api/circulation/settings', { method: 'PUT', body: input }),
-    onSuccess: (settings) => queryClient.setQueryData(['settings'], settings),
+    onSuccess: (settings) => {
+      queryClient.setQueryData(['settings'], settings);
+      // Modules switched on or off change the links on the public pages.
+      return queryClient.invalidateQueries({ queryKey: configKey });
+    },
   });
 }
 

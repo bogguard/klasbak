@@ -5,6 +5,7 @@ import { Link, NavLink, Outlet, useNavigate } from 'react-router';
 import { useAuth, useIsStaff } from '../lib/auth';
 import { useConfig } from '../lib/config';
 import { changeLanguage } from '../lib/i18n';
+import { PublicNav } from './PublicNav';
 
 const navItem =
   'inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-medium text-muted hover:bg-surface-sunken hover:text-ink';
@@ -85,6 +86,7 @@ export function Layout() {
             </button>
           </nav>
         </div>
+        <PublicNav />
       </header>
 
       <main id="main" className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">

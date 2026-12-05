@@ -179,6 +179,9 @@ Resources:
   PhotographerGroup:
     Type: AWS::Cognito::UserPoolGroup
     Properties: { UserPoolId: !Ref UserPool, GroupName: photographer, Precedence: 5 }
+  LostFoundGroup:
+    Type: AWS::Cognito::UserPoolGroup
+    Properties: { UserPoolId: !Ref UserPool, GroupName: lostfound, Precedence: 6 }
 
   # ---------------------------------------------------------------- API
 
@@ -192,6 +195,10 @@ Resources:
       # more than a few a second either. Enough for a whole school opening its slips at once.
       RouteSettings:
         'POST /api/photos/public/access':
+          ThrottlingBurstLimit: 40
+          ThrottlingRateLimit: 20
+        # The public lost and found page: one request per visit, so this is plenty.
+        'GET /api/lost-found/public':
           ThrottlingBurstLimit: 40
           ThrottlingRateLimit: 20
       AccessLogSettings:
@@ -401,6 +408,47 @@ Resources:
     Properties:
       RetentionInDays: !If [IsProd, 30, 7]
 
+  LostFoundFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Description: Lost and found (found items, their photos, clean-up) and the public page
+      CodeUri: ../services/api/dist/lost-found
+      Handler: handler.handler
+      # A clean-up closes up to 200 items per request.
+      Timeout: 25
+      LoggingConfig:
+        LogGroup: !Ref LostFoundLogGroup
+      Policies:
+        - DynamoDBCrudPolicy: { TableName: !Ref Table }
+        - Statement:
+            - Effect: Allow
+              Action: cognito-idp:AdminGetUser
+              Resource: !GetAtt UserPool.Arn
+            # Photos of found items are public files (decision 042).
+            - Effect: Allow
+              Action: [s3:PutObject, s3:DeleteObject]
+              Resource: !Sub ${WebBucket.Arn}/lost-found/*
+      Events:
+        Public:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: /api/lost-found/public
+            Method: GET
+            Auth:
+              Authorizer: NONE
+        Staff:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: /api/lost-found/{proxy+}
+            Method: ANY
+
+  LostFoundLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      RetentionInDays: !If [IsProd, 30, 7]
+
   StaffFunction:
     Type: AWS::Serverless::Function
     Properties:
@@ -449,7 +497,7 @@ Resources:
   RetentionFunction:
     Type: AWS::Serverless::Function
     Properties:
-      Description: Daily removal of old reading history and expired school photos (privacy)
+      Description: Daily removal of old reading history, expired school photos and found items (privacy)
       CodeUri: ../services/api/dist/retention
       Handler: handler.handler
       Timeout: 300
@@ -464,6 +512,10 @@ Resources:
             - Effect: Allow
               Action: s3:DeleteObject
               Resource: !Sub ${PhotosBucket.Arn}/*
+            # Photos of found items that are deleted (decision 042).
+            - Effect: Allow
+              Action: s3:DeleteObject
+              Resource: !Sub ${WebBucket.Arn}/lost-found/*
       Events:
         Nightly:
           Type: ScheduleV2
@@ -864,7 +916,7 @@ Resources:
               { "type": "metric", "x": 12, "y": 5, "width": 12, "height": 6, "properties": { "title": "API response time (ms)", "region": "${AWS::Region}", "period": 300, "metrics": [ [ "AWS/ApiGateway", "Latency", "ApiId", "${HttpApi}", "Stage", "$default", { "stat": "p50", "label": "median" } ], [ "...", { "stat": "p95", "label": "95th percentile" } ] ] } },
               { "type": "metric", "x": 0, "y": 11, "width": 12, "height": 6, "properties": { "title": "Function errors and throttles", "region": "${AWS::Region}", "stat": "Sum", "period": 300, "metrics": [ [ { "expression": "SEARCH('{AWS/Lambda,FunctionName} MetricName=\"Errors\" klasbak-${Environment}', 'Sum', 300)", "label": "", "id": "errors" } ], [ "AWS/Lambda", "Throttles", { "label": "throttles" } ], [ "AWS/SQS", "ApproximateNumberOfMessagesVisible", "QueueName", "${DlqName}", { "stat": "Maximum", "label": "search index dead-letter queue" } ] ] } },
               { "type": "metric", "x": 12, "y": 11, "width": 12, "height": 6, "properties": { "title": "Library activity per day", "region": "${AWS::Region}", "stat": "Sum", "period": 86400, "view": "bar", "metrics": [ [ { "expression": "SEARCH('{Klasbak,service} MetricName=\"LoanCreated\" OR MetricName=\"LoanReturned\" OR MetricName=\"LoanReturnedOverdue\" OR MetricName=\"TitleCreated\" OR MetricName=\"ReaderCreated\"', 'Sum', 86400)", "label": "", "id": "activity" } ] ] } },
-              { "type": "log", "x": 0, "y": 17, "width": 24, "height": 8, "properties": { "title": "Latest errors and warnings", "region": "${AWS::Region}", "view": "table", "query": "SOURCE '${CatalogLogs}' | SOURCE '${ReadersLogs}' | SOURCE '${CirculationLogs}' | SOURCE '${EquipmentLogs}' | SOURCE '${PhotosLogs}' | SOURCE '${StaffLogs}' | SOURCE '${RetentionLogs}' | SOURCE '${IndexerLogs}' | fields @timestamp, level, message, function_name, error.message, function_request_id | filter level in ['ERROR', 'WARN'] | sort @timestamp desc | limit 50" } }
+              { "type": "log", "x": 0, "y": 17, "width": 24, "height": 8, "properties": { "title": "Latest errors and warnings", "region": "${AWS::Region}", "view": "table", "query": "SOURCE '${CatalogLogs}' | SOURCE '${ReadersLogs}' | SOURCE '${CirculationLogs}' | SOURCE '${EquipmentLogs}' | SOURCE '${PhotosLogs}' | SOURCE '${LostFoundLogs}' | SOURCE '${StaffLogs}' | SOURCE '${RetentionLogs}' | SOURCE '${IndexerLogs}' | fields @timestamp, level, message, function_name, error.message, function_request_id | filter level in ['ERROR', 'WARN'] | sort @timestamp desc | limit 50" } }
             ]
           }
         - ApiAlarm: !GetAtt ApiServerErrorsAlarm.Arn
@@ -878,6 +930,7 @@ Resources:
           ReadersLogs: !Ref ReadersLogGroup
           EquipmentLogs: !Ref EquipmentLogGroup
           PhotosLogs: !Ref PhotosLogGroup
+          LostFoundLogs: !Ref LostFoundLogGroup
           CirculationLogs: !Ref CirculationLogGroup
           StaffLogs: !Ref StaffLogGroup
           RetentionLogs: !Ref RetentionLogGroup
@@ -893,6 +946,7 @@ Resources:
           !Ref CatalogLogGroup,
           !Ref ReadersLogGroup,
           !Ref EquipmentLogGroup,
+          !Ref LostFoundLogGroup,
           !Ref CirculationLogGroup,
           !Ref StaffLogGroup,
           !Ref RetentionLogGroup,
@@ -913,6 +967,7 @@ Resources:
           !Ref CatalogLogGroup,
           !Ref ReadersLogGroup,
           !Ref EquipmentLogGroup,
+          !Ref LostFoundLogGroup,
           !Ref CirculationLogGroup,
           !Ref StaffLogGroup,
           !Ref RetentionLogGroup,
@@ -934,6 +989,7 @@ Resources:
           !Ref ReadersLogGroup,
           !Ref CirculationLogGroup,
           !Ref EquipmentLogGroup,
+          !Ref LostFoundLogGroup,
           !Ref StaffLogGroup,
         ]
       QueryString: |
@@ -952,6 +1008,7 @@ Resources:
           !Ref ReadersLogGroup,
           !Ref CirculationLogGroup,
           !Ref EquipmentLogGroup,
+          !Ref LostFoundLogGroup,
           !Ref StaffLogGroup,
         ]
       QueryString: |

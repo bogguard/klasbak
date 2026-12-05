@@ -1,11 +1,11 @@
 import { formatAccessCode, type PhotoPupil } from '@klasbak/shared';
 import type { jsPDF } from 'jspdf';
-import { encode } from 'uqr';
 import { compareGroups } from '../../lib/format';
 import { classPhotoCode } from './sequence';
 import {
   ACCENT,
   drawBarcode,
+  drawQr,
   fit,
   MUTED,
   newDocument,
@@ -50,18 +50,6 @@ const SLIP_WIDTH = 210 / COLUMNS;
 const SLIP_HEIGHT = 297 / ROWS;
 const PAD = 8;
 const QR_SIZE = 30;
-
-function drawQr(doc: jsPDF, text: string, x: number, y: number, size: number) {
-  const { data } = encode(text, { ecc: 'M', border: 0 });
-  const module = size / data.length;
-  doc.setFillColor(0, 0, 0);
-  data.forEach((row, r) =>
-    row.forEach((dark, c) => {
-      // A hair larger than the module, so neighbouring squares print without white seams.
-      if (dark) doc.rect(x + c * module, y + r * module, module + 0.02, module + 0.02, 'F');
-    }),
-  );
-}
 
 function drawCutLines(doc: jsPDF) {
   doc.setDrawColor(180, 180, 180).setLineWidth(0.2).setLineDashPattern([2, 2], 0);
@@ -134,7 +122,7 @@ export async function photoSlipsPdf(
     const until = (doc.splitTextToSize(pdfText(texts.until), width) as string[]).slice(0, 2);
     doc.text(until, left, top + SLIP_HEIGHT - 2 * PAD + 2 - (until.length - 1) * 8 * PT * 1.2);
 
-    drawQr(doc, slipUrl(origin, slip.code), left + width - QR_SIZE, top + 14, QR_SIZE);
+    drawQr(doc, slipUrl(origin, slip.code), left + width - QR_SIZE, top + 14, QR_SIZE, logo);
   });
   return doc;
 }

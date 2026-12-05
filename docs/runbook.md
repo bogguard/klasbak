@@ -36,6 +36,13 @@ days in prod, 7 in dev.
   040). Photos are deleted by the nightly job (the same alarms as the reading history apply); the
   photos bucket (`PhotosBucketName` output) also expires anything older than 400 days, as a safety
   net. Deleting the stack keeps the bucket (it's retained): empty it by hand.
+- **When a school switches on Verloren voorwerpen:** its signed data processing agreement must
+  mention the module first (`modules.lostFound`, decision 042): an item can name its owner. Closed
+  items and their photos (`lost-found/` in the web bucket) are deleted by the nightly job, so the
+  alarms of the reading history apply here too.
+- **After updating an installation from before decision 043:** the public tabs to Verloren
+  voorwerpen and Schoolfoto’s appear once an administrator saves Instellingen (or the branding)
+  once, which publishes the modules in `branding/branding.json`.
 
 ## Alarms
 

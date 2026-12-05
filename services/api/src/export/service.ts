@@ -47,6 +47,8 @@ function classify(item: Item): ExportRecord | undefined {
     return { kind: 'photoDay', data: stripKeys(item) };
   if (pk.startsWith('PHOTODAY#') && sk.startsWith('PHOTO#'))
     return { kind: 'photo', data: stripKeys(item) };
+  if (pk.startsWith('FOUND#') && sk === 'FOUND')
+    return { kind: 'foundItem', data: stripKeys(item) };
   if (pk === 'SETTINGS' && sk === 'LIBRARY') return { kind: 'settings', data: stripKeys(item) };
   return undefined;
 }

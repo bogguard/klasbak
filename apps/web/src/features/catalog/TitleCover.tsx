@@ -45,8 +45,8 @@ function titleSize(title: string): string {
   return 'text-[10cqw]';
 }
 
-/** The same title always gets the same colour, so a book is recognisable across pages. */
-function paletteFor(key: string): string {
+/** The same title (or kind of found item) always gets the same colour, recognisable across pages. */
+export function paletteFor(key: string): string {
   let hash = 0;
   for (const char of key) hash = (hash * 31 + char.charCodeAt(0)) | 0;
   return PALETTE[Math.abs(hash) % PALETTE.length] ?? PALETTE[0] ?? '';

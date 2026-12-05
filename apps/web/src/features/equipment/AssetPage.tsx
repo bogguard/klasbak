@@ -7,7 +7,7 @@ import {
   type Assignment,
 } from '@klasbak/shared';
 import { ArrowLeft, Save, Tags, TriangleAlert, Undo2, UserRoundCheck } from 'lucide-react';
-import { useMemo, useState, type FormEvent, type KeyboardEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router';
 import {
@@ -23,8 +23,7 @@ import { formatDate, formatTimestampDate } from '../../lib/format';
 import { useAsset, useAssignAsset, useRecipients, useReturnAsset, useUpdateAsset } from './api';
 import { assetDetails, AssetFields, type AssetFieldValues } from './AssetFields';
 import { AssetStatusBadge } from './EquipmentPage';
-
-const MAX_RESULTS = 8;
+import { ReaderPicker, readerSummaryLabel } from '../readers/ReaderPicker';
 
 export function AssetPage() {
   const { t } = useTranslation();
@@ -157,43 +156,14 @@ function TakeBack({ asset }: { asset: Asset }) {
   );
 }
 
-const recipientLabel = (r: AssetRecipient) =>
-  [`${r.firstName} ${r.lastName}`, r.group].filter(Boolean).join(' · ');
-
 function HandOut({ assetId }: { assetId: string }) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const recipients = useRecipients(open);
   const assign = useAssignAsset(assetId);
   const errorMessage = useErrorMessage();
-  const [query, setQuery] = useState('');
   const [chosen, setChosen] = useState<AssetRecipient>();
   const [dueDate, setDueDate] = useState('');
-
-  const matches = useMemo(() => {
-    const needle = query.trim().toLocaleLowerCase('nl');
-    if (!needle) return [];
-    return (recipients.data ?? [])
-      .filter((r) =>
-        [
-          `${r.firstName} ${r.lastName}`,
-          `${r.lastName} ${r.firstName}`,
-          r.group,
-          r.memberNumber,
-        ].some((value) => value?.toLocaleLowerCase('nl').includes(needle)),
-      )
-      .slice(0, MAX_RESULTS);
-  }, [recipients.data, query]);
-
-  // Scanning a reader card types the number and presses Enter.
-  function selectScanned(event: KeyboardEvent<HTMLInputElement>) {
-    if (event.key !== 'Enter') return;
-    event.preventDefault();
-    const code = query.trim().toUpperCase();
-    const card = recipients.data?.find((r) => r.memberNumber.toUpperCase() === code);
-    const only = matches.length === 1 ? matches[0] : undefined;
-    setChosen(card ?? only);
-  }
 
   return (
     <section
@@ -206,7 +176,7 @@ function HandOut({ assetId }: { assetId: string }) {
       {chosen ? (
         <div className="space-y-4">
           <p>
-            <span className="font-medium">{recipientLabel(chosen)}</span>{' '}
+            <span className="font-medium">{readerSummaryLabel(chosen)}</span>{' '}
             <button
               type="button"
               onClick={() => setChosen(undefined)}
@@ -241,41 +211,13 @@ function HandOut({ assetId }: { assetId: string }) {
           </Button>
         </div>
       ) : (
-        <div className="space-y-2">
-          <Field label={t('equipment.handOut.who')} hint={t('equipment.handOut.whoHint')}>
-            {(props) => (
-              <input
-                {...props}
-                type="search"
-                className={`${props.className} ${inputHeight}`}
-                value={query}
-                onFocus={() => setOpen(true)}
-                onChange={(e) => setQuery(e.target.value)}
-                onKeyDown={selectScanned}
-                autoComplete="off"
-              />
-            )}
-          </Field>
-          {recipients.isError && <Alert tone="danger">{errorMessage(recipients.error)}</Alert>}
-          {query.trim() && recipients.isSuccess && matches.length === 0 && (
-            <p className="text-sm text-muted">{t('equipment.handOut.noMatch')}</p>
-          )}
-          {matches.length > 0 && (
-            <ul className="divide-y divide-line rounded-lg border border-line">
-              {matches.map((r) => (
-                <li key={r.id}>
-                  <button
-                    type="button"
-                    onClick={() => setChosen(r)}
-                    className="min-h-11 w-full px-3 py-2 text-left hover:bg-surface-sunken"
-                  >
-                    {recipientLabel(r)}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
+        <ReaderPicker
+          label={t('equipment.handOut.who')}
+          hint={t('equipment.handOut.whoHint')}
+          readers={recipients}
+          onOpen={() => setOpen(true)}
+          onChoose={setChosen}
+        />
       )}
       {assign.isError && <Alert tone="danger">{errorMessage(assign.error)}</Alert>}
     </section>

@@ -1,5 +1,6 @@
 import { readerName, type CopyLabel, type Reader } from '@klasbak/shared';
 import type { jsPDF } from 'jspdf';
+import { encode } from 'uqr';
 import { code128, QUIET_ZONE_MODULES } from './barcode';
 import { CARD_SHEET, labelPositions, type SheetLayout } from './sheets';
 
@@ -85,6 +86,47 @@ function placeOnPage(doc: jsPDF, page: number) {
  * Book labels: title, barcode and number, plus the school's name (and logo on labels of
  * 30 mm and higher), so a lost book finds its way back.
  */
+/** A QR code of `size` mm square, black on white, without its own quiet zone. */
+/**
+ * A QR code, with the school logo in the middle when one is given. The logo hides part of the
+ * code, so the code then uses the highest error correction (up to 30% may be unreadable) and the
+ * logo covers at most 30% by 22% of it: about 7%, in the middle, away from the corner squares.
+ */
+export function drawQr(
+  doc: jsPDF,
+  text: string,
+  x: number,
+  y: number,
+  size: number,
+  logo?: PdfLogo,
+) {
+  const { data } = encode(text, { ecc: logo ? 'H' : 'M', border: 0 });
+  const module = size / data.length;
+  doc.setFillColor(0, 0, 0);
+  data.forEach((row, r) =>
+    row.forEach((dark, c) => {
+      // A hair larger than the module, so neighbouring squares print without white seams.
+      if (dark) doc.rect(x + c * module, y + r * module, module + 0.02, module + 0.02, 'F');
+    }),
+  );
+  if (logo) drawQrLogo(doc, logo, x, y, size, module);
+}
+
+/** The logo on a white plate with a module of white around it, so it stands apart from the code. */
+function drawQrLogo(doc: jsPDF, logo: PdfLogo, x: number, y: number, size: number, module: number) {
+  const ratio = logo.width / logo.height;
+  const width = Math.min(size * 0.3 - 2 * module, (size * 0.22 - 2 * module) * ratio);
+  const height = width / ratio;
+  const plateWidth = width + 2 * module;
+  const plateHeight = height + 2 * module;
+  const left = x + (size - plateWidth) / 2;
+  const top = y + (size - plateHeight) / 2;
+  doc.setFillColor(255, 255, 255);
+  doc.roundedRect(left, top, plateWidth, plateHeight, module, module, 'F');
+  const format = logo.dataUrl.startsWith('data:image/png') ? 'PNG' : 'JPEG';
+  doc.addImage(logo.dataUrl, format, left + module, top + module, width, height);
+}
+
 export async function bookLabelsPdf(
   labels: CopyLabel[],
   sheet: SheetLayout,

@@ -1,5 +1,6 @@
 import {
   EQUIPMENT_ROLES,
+  LOST_FOUND_ROLES,
   PHOTO_ROLES,
   STAFF_ROLES,
   type LibrarySettings,
@@ -13,6 +14,7 @@ import {
   ClipboardList,
   Laptop,
   Library,
+  PackageSearch,
   ScanBarcode,
   School,
   Settings2,
@@ -29,7 +31,7 @@ import { useAuth } from '../lib/auth';
 type Tab = { to: string; key: string; icon: typeof Users; roles: readonly Role[]; end?: boolean };
 
 type Section = {
-  key: 'library' | 'equipment' | 'photos' | 'school';
+  key: 'library' | 'equipment' | 'photos' | 'lostFound' | 'school';
   icon: typeof Users;
   /** Only while the school has this module switched on. */
   module?: keyof LibrarySettings['modules'];
@@ -71,6 +73,15 @@ const sections: Section[] = [
     module: 'photos',
     owns: /^\/manage\/photos(\/|$)/,
     tabs: [{ to: '/manage/photos', key: 'photos', icon: Camera, roles: PHOTO_ROLES }],
+  },
+  {
+    key: 'lostFound',
+    icon: PackageSearch,
+    module: 'lostFound',
+    owns: /^\/manage\/lost-found(\/|$)/,
+    tabs: [
+      { to: '/manage/lost-found', key: 'lostFound', icon: PackageSearch, roles: LOST_FOUND_ROLES },
+    ],
   },
   {
     key: 'school',

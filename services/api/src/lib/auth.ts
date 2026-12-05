@@ -1,5 +1,6 @@
 import {
   EQUIPMENT_ROLES,
+  LOST_FOUND_ROLES,
   MANAGEMENT_ROLES,
   PHOTO_ROLES,
   ROLES,
@@ -16,6 +17,7 @@ export type Actor = { userId: string; username?: string; roles: Role[] };
 export const STAFF = STAFF_ROLES;
 export const EQUIPMENT = EQUIPMENT_ROLES;
 export const PHOTOS = PHOTO_ROLES;
+export const LOST_FOUND = LOST_FOUND_ROLES;
 /** Every staff role: for what each management screen needs, like which modules are on. */
 export const MANAGEMENT = MANAGEMENT_ROLES;
 

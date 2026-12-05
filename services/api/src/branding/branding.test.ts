@@ -2,7 +2,7 @@ import { DeleteObjectCommand, PutObjectCommand, S3Client } from '@aws-sdk/client
 import { DynamoDBDocumentClient, GetCommand, PutCommand } from '@aws-sdk/lib-dynamodb';
 import { mockClient } from 'aws-sdk-client-mock';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { removeLogo, updateLibraryName, uploadLogo } from './service';
+import { republishBranding, removeLogo, updateLibraryName, uploadLogo } from './service';
 
 const ddb = mockClient(DynamoDBDocumentClient);
 const s3 = mockClient(S3Client);
@@ -33,6 +33,25 @@ describe('branding', () => {
     expect(JSON.parse(String(published()?.Body))).toEqual({
       libraryName: 'Bib De Regenboog',
       logoKey: 'branding/logo-1.png',
+      modules: { photos: false, lostFound: false },
+    });
+  });
+
+  it('says which modules with a public page are on, so the site can link to them', async () => {
+    ddb
+      .on(GetCommand)
+      .callsFake(({ Key }: { Key: { sk: string } }) =>
+        Key.sk === 'LIBRARY'
+          ? { Item: { modules: { equipment: true, photos: false, lostFound: true } } }
+          : { Item: { libraryName: 'Bib' } },
+      );
+
+    await republishBranding();
+
+    // Equipment has no public page, so it isn't mentioned.
+    expect(JSON.parse(String(published()?.Body)).modules).toEqual({
+      photos: false,
+      lostFound: true,
     });
   });
 
@@ -57,6 +76,6 @@ describe('branding', () => {
   it('removes the logo', async () => {
     ddb.on(GetCommand).resolves({ Item: { libraryName: 'Bib', logoKey: 'branding/logo-old.png' } });
     const branding = await removeLogo(admin);
-    expect(branding).toEqual({ libraryName: 'Bib', logoKey: undefined });
+    expect(branding).toMatchObject({ libraryName: 'Bib', logoKey: undefined });
   });
 });

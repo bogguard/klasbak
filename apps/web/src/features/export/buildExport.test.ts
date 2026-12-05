@@ -112,6 +112,7 @@ describe('buildExportZip', () => {
       'materiaal.csv',
       'titels.csv',
       'uitleningen.csv',
+      'verloren-voorwerpen.csv',
     ]);
     expect(files['exemplaren.csv']).toContain('00000001;T1;Dolfje;onLoan');
     expect(files['uitleningen.csv']).toContain('L000001;Lotte Peeters;;00000001;Dolfje');
@@ -176,5 +177,47 @@ describe('school photos in the export', () => {
     const all = JSON.parse(text('alles.json')) as { photoDays: unknown[]; photos: unknown[] };
     expect(all.photoDays).toHaveLength(1);
     expect(all.photos).toHaveLength(1);
+  });
+});
+
+describe('lost and found in the export', () => {
+  it('lists the found items with the card number of a known owner', () => {
+    const zip = buildExportZip(
+      [
+        {
+          kind: 'reader',
+          data: {
+            id: 'R1',
+            memberNumber: 'L123456000001',
+            firstName: 'Emma',
+            lastName: 'Peeters',
+            category: 'pupil',
+            active: true,
+            activeLoanCount: 0,
+            createdAt: '',
+            updatedAt: '',
+            version: 1,
+          },
+        },
+        {
+          kind: 'foundItem',
+          data: {
+            id: 'F1',
+            number: 7,
+            kind: 'Brooddoos',
+            foundOn: '2026-11-20',
+            public: false,
+            status: 'open',
+            owner: { readerId: 'R1', readerName: 'Emma Peeters', readerGroup: '2A' },
+            createdAt: '2026-11-20T10:00:00Z',
+            updatedAt: '2026-11-20T10:00:00Z',
+            version: 1,
+          },
+        },
+      ],
+      new Date('2026-12-05T10:00:00Z'),
+    );
+    const csv = strFromU8(unzipSync(zip)['verloren-voorwerpen.csv'] ?? new Uint8Array());
+    expect(csv).toContain('7;Brooddoos;;2026-11-20;;;open;nee;L123456000001;Emma Peeters;2A');
   });
 });

@@ -1,4 +1,4 @@
-import { BRANDING_PATH, type Branding } from '@klasbak/shared';
+import { BRANDING_PATH, type Branding, type PublicModules } from '@klasbak/shared';
 import { useQuery } from '@tanstack/react-query';
 
 /**
@@ -10,6 +10,8 @@ export type AppConfig = {
   libraryName: string;
   /** Path of the library's logo, if one was uploaded. */
   logoKey?: string;
+  /** Modules with a public page that the school switched on (from the branding file). */
+  modules: PublicModules;
   region?: string;
   userPoolId?: string;
   userPoolClientId?: string;
@@ -23,7 +25,7 @@ export type AppConfig = {
 
 export const configKey = ['config'];
 
-const fallback: AppConfig = { libraryName: 'Bibliotheek', loaded: false };
+const fallback: AppConfig = { libraryName: 'Bibliotheek', modules: {}, loaded: false };
 
 async function readJson<T>(path: string): Promise<Partial<T>> {
   try {
@@ -50,6 +52,7 @@ export function useConfig(): AppConfig {
         ...config,
         libraryName: branding.libraryName ?? fallback.libraryName,
         logoKey: branding.logoKey,
+        modules: branding.modules ?? {},
         loaded: true,
       };
     },

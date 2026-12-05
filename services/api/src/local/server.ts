@@ -8,6 +8,7 @@ import { ROLES, type Role } from '../lib/auth';
 import { app as catalog } from '../catalog/handler';
 import { app as circulation } from '../circulation/handler';
 import { app as equipment } from '../equipment/handler';
+import { app as lostFound } from '../lost-found/handler';
 import { app as photos } from '../photos/handler';
 import { app as readers } from '../readers/handler';
 import { app as staff } from '../staff/handler';
@@ -21,7 +22,7 @@ import { ensureLocalTable, migrateLocalData } from './table';
  * what AWS does around them:
  *   - API Gateway's JWT authorizer → a dev sign-in: "Authorization: Dev <role>"
  *   - the DynamoDB stream + indexer Lambda → rebuild the search index after each change
- *   - S3 + CloudFront → serve /search, /covers and /config.json from disk
+ *   - S3 + CloudFront → serve /search, /covers, /branding, /lost-found and /config.json from disk
  *   - signed links to the photos bucket → /local-photos, a folder on disk (no checks: local only)
  * It is never deployed: SAM only builds the Lambda handlers.
  */
@@ -68,6 +69,7 @@ server.use('/search/*', async (c, next) => {
 server.use('/search/*', serveStatic({ root: publicDir }));
 server.use('/covers/*', serveStatic({ root: publicDir }));
 server.use('/branding/*', serveStatic({ root: publicDir }));
+server.use('/lost-found/*', serveStatic({ root: publicDir }));
 
 server.all('/api/catalog/*', async (c) => {
   const response = await catalog.fetch(c.req.raw, fakeEvent(c.req.header('authorization')));
@@ -84,6 +86,9 @@ server.all('/api/staff', (c) => staff.fetch(c.req.raw, fakeEvent(c.req.header('a
 server.all('/api/staff/*', (c) => staff.fetch(c.req.raw, fakeEvent(c.req.header('authorization'))));
 server.all('/api/equipment/*', (c) =>
   equipment.fetch(c.req.raw, fakeEvent(c.req.header('authorization'))),
+);
+server.all('/api/lost-found/*', (c) =>
+  lostFound.fetch(c.req.raw, fakeEvent(c.req.header('authorization'))),
 );
 server.all('/api/photos/*', (c) =>
   photos.fetch(c.req.raw, fakeEvent(c.req.header('authorization'))),

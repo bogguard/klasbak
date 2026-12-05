@@ -19,7 +19,7 @@ import { env } from '../lib/aws';
 import { getCodePointer, nextCounterValue } from '../lib/dynamo';
 import { AppError, ConflictError, NotFoundError } from '../lib/errors';
 import { metrics } from '../lib/observability';
-import { getReader, listReaders } from '../readers/repository';
+import { getReader, listReaderSummaries } from '../readers/repository';
 import * as repository from './repository';
 
 const EDITABLE_FIELDS = [
@@ -138,18 +138,8 @@ export async function updateAsset(
 }
 
 /** Everyone who can receive something: the active readers, with no more than is needed. */
-export async function listRecipients(): Promise<AssetRecipient[]> {
-  const readers = await listReaders();
-  return readers
-    .filter((reader) => reader.active)
-    .map(({ id, firstName, lastName, group, memberNumber, category }) => ({
-      id,
-      firstName,
-      lastName,
-      group,
-      memberNumber,
-      category,
-    }));
+export function listRecipients(): Promise<AssetRecipient[]> {
+  return listReaderSummaries();
 }
 
 /** Safe to repeat: a double click that hands an item to the same reader changes nothing. */

@@ -9,6 +9,7 @@ import {
   type Asset,
   type CopyInput,
   type CreateAssetsRequest,
+  type FoundItemInput,
   type Reader,
   type ReaderInput,
   type TitleInput,
@@ -26,6 +27,7 @@ import {
   updateAsset,
 } from '../equipment/service';
 import { addExchangeBooks, createExchange, returnExchange } from '../exchange/service';
+import { createFoundItem, saveLostFoundSettings, setFoundItemStatus } from '../lost-found/service';
 import { createDay, setNoPhoto } from '../photos/service';
 import type { Actor } from '../lib/auth';
 import { db, env } from '../lib/aws';
@@ -95,6 +97,7 @@ async function wipe() {
   const publicDir = process.env.LOCAL_PUBLIC_DIR ?? '.local/public';
   await rm(join(publicDir, 'covers'), { recursive: true, force: true });
   await rm(join(publicDir, 'search'), { recursive: true, force: true });
+  await rm(join(publicDir, 'lost-found'), { recursive: true, force: true });
   await rm(process.env.LOCAL_PHOTOS_DIR ?? '.local/photos', { recursive: true, force: true });
   console.log(`Emptied the local database (${removed} items); name and logo kept.`);
 }
@@ -380,7 +383,7 @@ async function main() {
     actor,
     {
       ...DEFAULT_SETTINGS,
-      modules: { equipment: true, photos: true },
+      modules: { equipment: true, photos: true, lostFound: true },
       closedPeriods: [
         { from: on('2026-10-26'), to: on('2026-11-01'), label: 'Herfstvakantie' },
         { from: on('2026-12-21'), to: on('2027-01-03'), label: 'Kerstvakantie' },
@@ -662,6 +665,7 @@ async function main() {
 
   await addEquipment(pupils);
   await addPhotoDay(pupils);
+  await addFoundItems(pupils);
   console.log(`Search index: ${await rebuildSearchIndex()} titles.`);
 }
 
@@ -739,6 +743,117 @@ async function addEquipment(pupils: Reader[]) {
     await setStatus(third, 'repair', on('2026-10-06'), 'Scherm gebarsten, bij de leverancier');
   if (fourth) await setStatus(fourth, 'lost', on('2026-10-13'));
   console.log('Equipment: Chromebooks, tablets and chargers added.');
+}
+
+/**
+ * What a few weeks at a school leave behind: coats and lunch boxes, one with a name in it, a
+ * phone that isn't shown publicly, and some that already went back. Dated from today, since
+ * found items only live for weeks. No photos (the demo has no pictures).
+ */
+async function addFoundItems(pupils: Reader[]) {
+  const daysAgo = (days: number) => new Date(today.getTime() - days * 86_400_000);
+  const add = async (
+    days: number,
+    item: Omit<FoundItemInput, 'foundOn' | 'public'> & { public?: boolean },
+  ) =>
+    createFoundItem(
+      actor,
+      { item: { public: true, ...item, foundOn: localDate(daysAgo(days)) } },
+      daysAgo(days),
+    );
+  await saveLostFoundSettings(actor, {
+    pickupInfo:
+      'Ophalen aan het onthaal, elke schooldag van 8 tot 16 uur. Wat na een maand niet is opgehaald, gaat naar de kringwinkel.',
+  });
+  const owner = pupils[7];
+  const shelf = 'Rek aan het onthaal';
+  await add(41, {
+    kind: 'Jas',
+    description: 'Groene regenjas met kap, maat 140',
+    foundAt: 'Speelplaats',
+    storedAt: shelf,
+  });
+  await add(38, {
+    kind: 'Brooddoos',
+    description: 'Blauwe brooddoos met dinosaurussen',
+    foundAt: 'Refter',
+    storedAt: shelf,
+  });
+  await add(33, {
+    kind: 'Turnzak',
+    description: 'Zwarte turnzak met witte turnpantoffels',
+    foundAt: 'Turnzaal',
+    storedAt: 'Bak turnzaal',
+  });
+  await add(26, {
+    kind: 'Trui',
+    description: 'Grijze hoodie zonder opdruk, maat 152',
+    foundAt: 'Turnzaal',
+    storedAt: 'Bak turnzaal',
+  });
+  await add(19, {
+    kind: 'Drinkfles',
+    description: 'Roze drinkfles met vlinders',
+    foundAt: 'Speelplaats',
+    storedAt: shelf,
+  });
+  await add(12, {
+    kind: 'Muts',
+    description: 'Gebreide rode muts met pompon',
+    foundAt: 'Fietsenstalling',
+    storedAt: shelf,
+  });
+  await add(9, {
+    kind: 'Gsm',
+    description: 'Smartphone in een zwart hoesje',
+    foundAt: 'Gang eerste verdieping',
+    storedAt: 'Kluis secretariaat',
+    public: false,
+    note: 'Afgegeven door meester Tom',
+  });
+  await add(6, {
+    kind: 'Pennenzak',
+    description: 'Gele pennenzak met rits',
+    foundAt: 'Lokaal 12',
+    storedAt: shelf,
+    ownerId: owner?.id,
+    note: 'Naam staat binnenin',
+  });
+  await add(4, {
+    kind: 'Handschoenen',
+    description: 'Paar zwarte handschoenen, kindermaat',
+    foundAt: 'Speelplaats',
+    storedAt: shelf,
+  });
+  await add(2, {
+    kind: 'Sjaal',
+    description: 'Lange blauw-wit gestreepte sjaal',
+    foundAt: 'Refter',
+    storedAt: shelf,
+  });
+  // Two that already went back, and an old one that went to the kringwinkel.
+  const returned = await add(20, {
+    kind: 'Jas',
+    description: 'Rode winterjas, maat 128',
+    foundAt: 'Speelplaats',
+    storedAt: shelf,
+  });
+  await setFoundItemStatus(actor, returned.id, 'returned', daysAgo(18));
+  const bottle = await add(15, {
+    kind: 'Drinkfles',
+    description: 'Metalen drinkfles met stickers',
+    foundAt: 'Turnzaal',
+    storedAt: 'Bak turnzaal',
+  });
+  await setFoundItemStatus(actor, bottle.id, 'returned', daysAgo(14));
+  const scarf = await add(45, {
+    kind: 'Sjaal',
+    description: 'Bruine sjaal',
+    foundAt: 'Speelplaats',
+    storedAt: shelf,
+  });
+  await setFoundItemStatus(actor, scarf.id, 'donated', daysAgo(10));
+  console.log('Lost and found: 13 items, 10 still waiting.');
 }
 
 await main();
