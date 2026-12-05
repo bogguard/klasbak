@@ -122,7 +122,7 @@ export async function photoSlipsPdf(
     const until = (doc.splitTextToSize(pdfText(texts.until), width) as string[]).slice(0, 2);
     doc.text(until, left, top + SLIP_HEIGHT - 2 * PAD + 2 - (until.length - 1) * 8 * PT * 1.2);
 
-    drawQr(doc, slipUrl(origin, slip.code), left + width - QR_SIZE, top + 14, QR_SIZE);
+    drawQr(doc, slipUrl(origin, slip.code), left + width - QR_SIZE, top + 14, QR_SIZE, logo);
   });
   return doc;
 }

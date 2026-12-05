@@ -279,8 +279,8 @@ parents, who may not be photographed and the download codes are for administrato
   or delete it. Pupils without a photo are listed for a catch-up moment.
 - **For parents**: pick until when they can download (30 days by default, at the latest 31 August,
   the end of the school year), open the photo day and print the slips (eight per A4) for the class
-  teachers. A slip has a personal code and a QR code to `/fotos`; parents see their child’s
-  portraits and class photo and download the originals. A lost slip: **Nieuwe code** on the pupil.
+  teachers. A slip has a personal code and a QR code to `/fotos`, with the school logo in it;
+  parents see their child’s portraits and class photo and download the originals. A lost slip: **Nieuwe code** on the pupil.
 - **Privacy**: everything of a photo day (files, codes, entries) is deleted the night after its last
   day, or the night after the school deletes it; erasing a reader erases their photos.
 
@@ -305,8 +305,9 @@ administrators can keep it too. See [decision 042](docs/decisions.md).
 - **The public page**: `/verloren`, no sign-in. Parents and pupils see a photo, the kind, the
   description, where and when it was found, and the pickup text the school writes under **Publieke
   pagina** (where, when, what happens to what isn't picked up). Never who it belongs to, the note
-  or where it is kept. **Affiche afdrukken** makes an A4 poster with a QR code to the page.
-  Once the module is on, the public pages show tabs to it under the header (decision 043).
+  or where it is kept. **Affiche afdrukken** makes an A4 poster with a QR code to the page, with the
+  school logo in it. Once the module is on, the public pages show tabs to it under the header
+  (decision 043).
 - **Privacy**: closed items are deleted with their photo a month after closing, and every item a
   year after it was found at the latest (nightly job); erasing a reader takes them off the items
   they owned.

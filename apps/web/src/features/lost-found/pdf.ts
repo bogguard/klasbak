@@ -148,7 +148,7 @@ export async function posterPdf(
   y += body.length * 16 * PT * 1.3 + 10;
 
   const qrSize = 80;
-  drawQr(doc, url, (210 - qrSize) / 2, y, qrSize);
+  drawQr(doc, url, (210 - qrSize) / 2, y, qrSize, logo);
   y += qrSize + 10;
   doc.setFontSize(12).setTextColor(...MUTED);
   doc.text(pdfText(texts.scan), 105, y, { align: 'center' });
