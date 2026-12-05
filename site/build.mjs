@@ -235,6 +235,12 @@ function homePage(t, guide, lang) {
     'schoolfotos-webinar',
     t.video.photos,
   );
+  const lostFoundWebinar = moduleWebinar(
+    config.lostFoundYoutubeId,
+    'video-verloren',
+    'verloren-webinar',
+    t.video.lostFound,
+  );
 
   return `${top(t, lang, { title: t.meta.title, description: t.meta.description, alternates, current: true })}
 <main id="main">
@@ -299,6 +305,7 @@ function homePage(t, guide, lang) {
       </figure>
       ${equipmentWebinar}
       ${photosWebinar}
+      ${lostFoundWebinar}
     </div>
   </section>
 

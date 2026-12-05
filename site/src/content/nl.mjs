@@ -4,7 +4,7 @@ export default {
   meta: {
     title: 'Klasbak: degelijke, betaalbare software voor je school',
     description:
-      'Open-source software voor de school. Een schoolbib die vlot uitleent, met een catalogus met echte kaften, etiketten, lezerskaarten en statistieken. Een overzicht van de Chromebooks en ander materiaal. En schoolfoto’s in eigen beheer, betaalbaar voor school en ouders. In de browser, gegevens in de EU, €10 per maand; schoolfoto’s €50 per schooljaar extra.',
+      'Open-source software voor de school. Een schoolbib die vlot uitleent, met een catalogus met echte kaften, etiketten, lezerskaarten en statistieken. Een overzicht van de Chromebooks en ander materiaal. Schoolfoto’s in eigen beheer, betaalbaar voor school en ouders. En de verloren voorwerpen online, zodat ouders kunnen kijken. In de browser, gegevens in de EU, €10 per maand; schoolfoto’s €50 per schooljaar extra.',
   },
   nav: {
     features: 'Functies',
@@ -20,7 +20,7 @@ export default {
   hero: {
     eyebrow: 'Open source · Gemaakt in Vlaanderen',
     title: 'Software voor je school, degelijk en betaalbaar.',
-    lead: 'Klasbak begint met wat elke school nodig heeft: een schoolbib die uitleent in twee scans, een overzicht van de Chromebooks en ander materiaal, en schoolfoto’s in eigen beheer. Alles in de browser, klaar om te gebruiken, voor een vaste prijs per maand.',
+    lead: 'Klasbak begint met wat elke school nodig heeft: een schoolbib die uitleent in twee scans, een overzicht van de Chromebooks en ander materiaal, schoolfoto’s in eigen beheer en de verloren voorwerpen online. Alles in de browser, klaar om te gebruiken, voor een vaste prijs per maand.',
     primary: 'Starten met je school',
     secondary: 'Bekijk het in actie',
     facts: ['€10 per maand', 'Geen installatie', 'Gegevens in de EU'],
@@ -31,7 +31,7 @@ export default {
     badgeText: 'Vakanties tellen vanzelf niet mee',
   },
   strip: [
-    { value: '€10', label: 'per maand voor de schoolbib en het materiaal' },
+    { value: '€10', label: 'per maand, alles inbegrepen behalve schoolfoto’s' },
     { value: '0', label: 'installaties: het werkt in de browser' },
     { value: 'EU', label: 'gegevens in Europa, versleuteld' },
     { value: 'MIT', label: 'open source, zelf hosten mag' },
@@ -147,6 +147,27 @@ export default {
       guide: 'Zelf fotograferen? Lees de handleiding',
       alt: 'Een fotodag nakijken: per klas de voortgang, de klasfoto en de portretten van elke leerling.',
     },
+    {
+      id: 'verloren',
+      kicker: 'Aan het onthaal',
+      title: 'De verloren voorwerpen, online',
+      text: 'De bak met jassen, brooddozen en drinkflessen, maar dan online. Neem een foto met je gsm, tik aan wat het is, en schrijf het nummer op het zakje. Ouders en leerlingen kijken thuis op de site van de school of hun jas erbij ligt. Staat er een naam in? Dan gaat het gewoon terug naar die leerling.',
+      points: [
+        'Een voorwerp toevoegen in een paar tikken, met de gsm naast de bak',
+        'Een publieke pagina met foto’s en een zoekvak, en een affiche met een QR-code',
+        'Een naam erin? Een strookje voor de klasleerkracht',
+        'Een gsm of sleutels komen standaard niet op de site: de eigenaar beschrijft ze',
+        'Opruimen in één keer, en alles wordt vanzelf gewist',
+        'Zit in de prijs, met een eigen account voor het onthaal',
+      ],
+      image: 'lost-found',
+      video: {
+        config: 'lostFoundYoutubeId',
+        target: 'video-verloren',
+        label: 'Bekijk de korte video',
+      },
+      alt: 'De publieke pagina met de verloren voorwerpen: foto’s van jassen, een brooddoos en drinkflessen, met waar en wanneer ze gevonden zijn.',
+    },
   ],
   more: {
     title: 'En verder',
@@ -195,6 +216,11 @@ export default {
       text: 'Van klaslijst tot strookje: fotograferen, de hele geheugenkaart opladen, nakijken en openzetten voor de ouders.',
       play: 'Speel de webinar over Schoolfoto’s af',
     },
+    lostFound: {
+      title: 'Verloren voorwerpen, in een korte video',
+      text: 'Van de bak aan het onthaal tot de site van de school: een voorwerp toevoegen met de gsm, de eigenaar terugvinden, opruimen, en wat ouders thuis zien.',
+      play: 'Speel de webinar over Verloren voorwerpen af',
+    },
   },
   privacy: {
     kicker: 'Veilig en privacyvriendelijk',
@@ -203,7 +229,7 @@ export default {
       { title: 'In Europa', text: 'Alles staat in een datacenter in Ierland en is versleuteld.' },
       {
         title: 'Alleen het team',
-        text: 'Wie de bib, het materiaal of de schoolfoto’s beheert, meldt aan met een wachtwoord en een code op de gsm.',
+        text: 'Wie de bib, het materiaal, de schoolfoto’s of de verloren voorwerpen beheert, meldt aan met een wachtwoord en een code op de gsm.',
       },
       {
         title: 'Zo weinig mogelijk',
@@ -234,7 +260,7 @@ export default {
         'Een eigen installatie, met gegevens in de EU',
         'Updates en beveiligingsfixes',
         'Back-ups: elk moment van de laatste 35 dagen',
-        'De schoolbib en Materiaal',
+        'De schoolbib, Materiaal en Verloren voorwerpen',
         'Schoolfoto’s: €50 per schooljaar extra, als je de module gebruikt',
         'Geen limiet op leerlingen, boeken of toestellen',
         'Hulp per e-mail',
@@ -260,7 +286,7 @@ export default {
       },
       {
         title: 'Wij zetten Klasbak klaar',
-        text: 'Met de naam en het logo van je school, en een account voor wie de bib, het materiaal of de schoolfoto’s beheert.',
+        text: 'Met de naam en het logo van je school, en een account voor wie de bib, het materiaal, de schoolfoto’s of de verloren voorwerpen beheert.',
       },
       {
         title: 'Importeer en leen uit',
@@ -303,6 +329,10 @@ export default {
         guide: 'Zelf fotograferen? Lees de handleiding.',
       },
       {
+        q: 'Kunnen ouders online zien of hun jas op school ligt?',
+        a: 'Ja. Zet Verloren voorwerpen aan in de instellingen. Wie de bak beheert, neemt van elk voorwerp een foto. Ouders en leerlingen kijken op de site van de school, zonder account. Wat niemand komt halen, ruim je na een tijd in één keer op, en een maand later is het gewist. Het zit in de prijs.',
+      },
+      {
         q: 'Komt er nog meer bij?',
         a: 'Dat is de bedoeling. Klasbak bestaat uit modules die je aanzet als je ze nodig hebt. Wat er eerst komt, hangt af van wat scholen vragen. Een idee? Mail het ons.',
       },
@@ -323,7 +353,7 @@ export default {
   },
   footer: {
     tagline:
-      'Degelijke, betaalbare open-source software voor de school: de schoolbib, het materiaal, de schoolfoto’s en wat nog volgt.',
+      'Degelijke, betaalbare open-source software voor de school: de schoolbib, het materiaal, de schoolfoto’s, de verloren voorwerpen en wat nog volgt.',
     by: 'Een project van',
     vat: 'btw',
     source: 'Broncode',
