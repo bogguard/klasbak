@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { CodeSchema, text } from './catalog';
-import type { Reader } from './readers';
+import type { ReaderSummary } from './readers';
 
 /*
  * Materiaal (decision 039): the school's stock of Chromebooks, tablets, chargers and the like.
@@ -119,10 +119,7 @@ export type CreateAssetResult =
   { status: 'created'; asset: Asset } | { status: 'duplicate'; serialNumber: string };
 
 /** A reader to hand something to: no more than the person handing it out needs to see. */
-export type AssetRecipient = Pick<
-  Reader,
-  'id' | 'firstName' | 'lastName' | 'group' | 'memberNumber' | 'category'
->;
+export type AssetRecipient = ReaderSummary;
 
 export function isAssetOverdue(asset: Pick<Asset, 'holder'>, today: string): boolean {
   return Boolean(asset.holder?.dueDate && asset.holder.dueDate < today);

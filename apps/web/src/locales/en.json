@@ -7,7 +7,13 @@
     "navigation": "Main menu",
     "manage": "Manage",
     "signIn": "Sign in",
-    "signOut": "Sign out"
+    "signOut": "Sign out",
+    "publicNav": {
+      "label": "Sections",
+      "catalog": "Library",
+      "lostFound": "Lost and found",
+      "photos": "School photos"
+    }
   },
   "search": {
     "heading": "What would you like to read?",
@@ -138,7 +144,8 @@
     "teacher": "teacher",
     "reader": "reader",
     "equipment": "equipment manager",
-    "photographer": "photographer"
+    "photographer": "photographer",
+    "lostfound": "lost and found"
   },
   "auth": {
     "heading": "Sign in",
@@ -295,8 +302,10 @@
       "library": "Library",
       "equipment": "Equipment",
       "photos": "School photos",
-      "school": "School"
-    }
+      "school": "School",
+      "lostFound": "Lost and found"
+    },
+    "lostFound": "Lost and found"
   },
   "readers": {
     "heading": "Readers",
@@ -526,7 +535,9 @@
       "equipment": "Equipment",
       "equipmentHint": "Keep track of Chromebooks and other equipment: how many there are, where they are and who has what.",
       "photos": "School photos",
-      "photosHint": "Take school photos yourselves or with a photographer, and let parents download them with a code. Agree on this in the data processing agreement first."
+      "photosHint": "Take school photos yourselves or with a photographer, and let parents download them with a code. Agree on this in the data processing agreement first.",
+      "lostFound": "Lost and found",
+      "lostFoundHint": "Keep track of found items with a photo, and let parents and pupils look for them on a public page."
     }
   },
   "labels": {
@@ -612,19 +623,19 @@
     },
     "what": {
       "heading": "What data do we keep?",
-      "body": "Only what's needed to lend books: your first name, last name, class, card number and, if the school wants, an email address. We also keep track of which books you borrow and when they're due. If the school gives you equipment, such as a Chromebook, we also note which device you have and until when. If the school takes its school photos through this website, we keep those photos too, with your name and class. Location and camera details are removed. We don't ask for a date of birth or address."
+      "body": "Only what's needed to lend books: your first name, last name, class, card number and, if the school wants, an email address. We also keep track of which books you borrow and when they're due. If the school gives you equipment, such as a Chromebook, we also note which device you have and until when. If the school takes its school photos through this website, we keep those photos too, with your name and class. If you lose something with your name on it, we note with that item that it is yours. Location and camera details are removed from all photos. We don't ask for a date of birth or address."
     },
     "why": {
       "heading": "What do we use it for?",
-      "body": "To lend books, remind you when they're due and run the library well, to know where the school's equipment is, and to let your parents download the school photos. Not for advertising. We don't sell or share your data with anyone."
+      "body": "To lend books, remind you when they're due and run the library well, to know where the school's equipment is, to let your parents download the school photos, and to get your lost things back to you. Not for advertising. We don't sell or share your data with anyone."
     },
     "retention": {
       "heading": "How long do we keep it?",
-      "body": "What you read is private. A loan is deleted some time after the book is returned (by default after one year; the school can change this). The same goes for equipment you returned. For statistics we only count anonymously, like ‘120 books were lent in October’ or ‘class 3B borrowed 40 books’, never who read what. School photos are deleted after the date on the slip, at the latest at the end of the school year. When you leave the school, the school can delete all your data."
+      "body": "What you read is private. A loan is deleted some time after the book is returned (by default after one year; the school can change this). The same goes for equipment you returned. For statistics we only count anonymously, like ‘120 books were lent in October’ or ‘class 3B borrowed 40 books’, never who read what. School photos are deleted after the date on the slip, at the latest at the end of the school year. A found item is deleted, with its photo, a month after it was picked up or given away, and at the latest a year after it was found. When you leave the school, the school can delete all your data."
     },
     "where": {
       "heading": "Where is the data?",
-      "body": "Encrypted at Amazon Web Services, in a data centre in Ireland (European Union). Only the people who run the library, the equipment or the school photos can see it, and their access is protected with two-step verification. Apart from them, only someone with the code on your slip can see your school photos. We store book covers ourselves, so browsing the catalogue doesn't reach other companies."
+      "body": "Encrypted at Amazon Web Services, in a data centre in Ireland (European Union). Only the people who run the library, the equipment, the school photos or the lost and found can see it, and their access is protected with two-step verification. Apart from them, only someone with the code on your slip can see your school photos. The lost and found page only shows photos and a description of the items, never whose they are. We store book covers ourselves, so browsing the catalogue doesn't reach other companies."
     },
     "cookies": {
       "heading": "Cookies",
@@ -649,7 +660,7 @@
     "name": "Name",
     "role": "Role",
     "roleOf": "Role of {{name}}",
-    "roleHint": "Choose ‘equipment manager’ for people who only manage equipment, like the ICT coordinator, and ‘photographer’ for people who only upload and sort school photos (a hired photographer too). Choose ‘administrator’ only for people who also need to manage staff.",
+    "roleHint": "Choose ‘equipment manager’ for people who only manage equipment, like the ICT coordinator, ‘photographer’ for people who only upload and sort school photos (a hired photographer too), and ‘lost and found’ for people who only keep the lost and found, like the reception. Choose ‘administrator’ only for people who also need to manage staff.",
     "status": "Status",
     "you": "you",
     "active": "Active",
@@ -952,7 +963,6 @@
       "heading": "Hand out",
       "who": "To whom?",
       "whoHint": "Scan the card, or search by name or class.",
-      "noMatch": "Nobody found. Is this reader active?",
       "change": "Someone else",
       "dueDate": "Due",
       "dueHint": "Optional. Leave empty for a device someone keeps all year.",
@@ -1189,5 +1199,216 @@
     "add": "Add",
     "addFor": "Add photos for {{name}}",
     "moreFor": "More for {{name}}"
+  },
+  "lostFound": {
+    "heading": "Lost and found",
+    "back": "Back to lost and found",
+    "add": "Add an item",
+    "number": "no. {{number}}",
+    "search": "Search by kind, colour, place, name or number",
+    "kindFilter": "Kind",
+    "count_one": "{{count}} item",
+    "count_other": "{{count}} items",
+    "noMatch": "Nothing found. Try another word.",
+    "waiting_zero": "found today",
+    "waiting_one": "here for {{count}} day",
+    "waiting_other": "here for {{count}} days",
+    "notPublic": "Not public",
+    "kinds": [
+      "Coat",
+      "Sweater",
+      "Hat",
+      "Scarf",
+      "Gloves",
+      "Lunch box",
+      "Water bottle",
+      "Pencil case",
+      "PE bag",
+      "Backpack",
+      "Shoes",
+      "Glasses",
+      "Keys",
+      "Phone"
+    ],
+    "valuables": [
+      "Phone",
+      "Smartphone",
+      "Keys",
+      "Wallet",
+      "Purse",
+      "Jewellery",
+      "Watch",
+      "Smartwatch",
+      "Earbuds",
+      "Money",
+      "Bank card",
+      "ID card"
+    ],
+    "status": {
+      "open": "Not picked up yet",
+      "returned": "Returned",
+      "donated": "Given away",
+      "discarded": "Thrown away"
+    },
+    "views": {
+      "label": "Which items",
+      "open": "Not picked up yet",
+      "owner": "Owner known",
+      "closed": "Closed",
+      "all": "All"
+    },
+    "empty": {
+      "open": {
+        "title": "Nothing here",
+        "hint": "Add found items here, with a photo. Parents and pupils then see them on the public page."
+      },
+      "owner": {
+        "title": "No items with a name",
+        "hint": "When an item has a name on it, choose the pupil. They get a slip through their class teacher."
+      },
+      "closed": {
+        "title": "Nothing closed yet",
+        "hint": "What was returned, given away or thrown away stays here for a month."
+      },
+      "all": {
+        "title": "Nothing here",
+        "hint": "Add found items here, with a photo."
+      }
+    },
+    "photo": {
+      "take": "Take a photo",
+      "hint": "Put the item on a plain surface. Make sure no name is in the photo.",
+      "preparing": "Preparing the photo…",
+      "replace": "Another photo",
+      "discard": "Leave out",
+      "remove": "Remove photo",
+      "confirmRemove": "Remove the photo of this item?",
+      "preview": "Photo of the item"
+    },
+    "form": {
+      "kind": "What is it?",
+      "otherKind": "Or type it yourself",
+      "kindRequired": "Choose or type what it is.",
+      "description": "Description",
+      "descriptionHint": "Colour, brand, size… No names: this is on the public page.",
+      "foundOn": "Found on",
+      "dateRequired": "Fill in the date.",
+      "foundAt": "Found in",
+      "foundAtHint": "For example the playground or the gym. Shown on the public page.",
+      "storedAt": "Kept in",
+      "storedAtHint": "Where you keep it, so a colleague finds it. For staff only.",
+      "owner": "Is there a name on it?",
+      "ownerSearch": "Find the pupil",
+      "ownerHint": "Name, class or card number. The pupil gets a slip through their class teacher.",
+      "noOwner": "No owner",
+      "public": "Show on the public page",
+      "publicHint": "Not for valuables (phone, keys, wallet): the owner describes those themselves.",
+      "publicOwner": "An item with an owner isn't on the public page: it goes back to that pupil.",
+      "note": "Note",
+      "noteHint": "For staff only, for example who brought it in."
+    },
+    "new": {
+      "heading": "Add an item",
+      "save": "Save",
+      "saving": "Saving…",
+      "saved": "Saved as no. {{number}} ({{kind}}).",
+      "savedHint": "Write the number on the bag or tag. Add the next one below.",
+      "view": "View"
+    },
+    "item": {
+      "details": "Details",
+      "found": "Found:",
+      "storedAt": "Kept in:",
+      "owner": "Belongs to:",
+      "notPublic": "Not on the public page.",
+      "actions": "What happens to it?",
+      "markReturned": "Returned",
+      "markDonated": "Given away",
+      "markDiscarded": "Thrown away",
+      "closed": {
+        "returned": "Returned on {{date}}.",
+        "donated": "Given away on {{date}}.",
+        "discarded": "Thrown away on {{date}}."
+      },
+      "deletedOn": "It will be deleted on {{date}}, with its photo.",
+      "reopen": "Not picked up after all",
+      "save": "Save changes",
+      "saved": "Saved.",
+      "deleteHint": "Added by mistake? Then delete it. Close what was returned or given away instead: that is deleted by itself after a month.",
+      "delete": "Delete",
+      "confirmDelete": "Delete no. {{number}}, with its photo?"
+    },
+    "cleanup": {
+      "link": "Clean up",
+      "heading": "Clean up",
+      "intro": "Give what nobody came for in a long time to a good cause, or throw it away, in one go. Items with an owner aren't listed; tick valuables yourself.",
+      "before": "Found before",
+      "beforeHint": "Four weeks ago by default.",
+      "none": "Nothing here was found before that date.",
+      "valuable": "Valuable",
+      "chosen": "{{count}} of {{total}} ticked",
+      "donate_one": "Give away {{count}} item",
+      "donate_other": "Give away {{count}} items",
+      "discard_one": "Throw away {{count}} item",
+      "discard_other": "Throw away {{count}} items",
+      "confirm": {
+        "donated_one": "Close {{count}} item as given away?",
+        "donated_other": "Close {{count}} items as given away?",
+        "discarded_one": "Close {{count}} item as thrown away?",
+        "discarded_other": "Close {{count}} items as thrown away?"
+      },
+      "done_one": "{{count}} item closed. It stays under ‘Closed’ for a month.",
+      "done_other": "{{count}} items closed. They stay under ‘Closed’ for a month."
+    },
+    "slips": {
+      "explanation": "Pupils whose name is on an item get a slip through their class teacher.",
+      "print_one": "Print slip",
+      "print_other": "Print {{count}} slips",
+      "heading": "You lost something",
+      "intro": "We found something with your name on it. Come and pick it up, and ask for the number.",
+      "storedAt": "kept in: {{place}}",
+      "more_one": "and {{count}} more item",
+      "more_other": "and {{count}} more items",
+      "fileName": "lost-and-found-slips"
+    },
+    "public": {
+      "heading": "Public page",
+      "explanation": "Parents and pupils see what hasn't been picked up yet here, without signing in: photo, kind, description, where and when it was found. Not where it is kept, the note or the owner.",
+      "open": "View the page",
+      "copy": "Copy link",
+      "copied": "Link copied",
+      "poster": "Print a poster",
+      "pickupInfo": "Picking up",
+      "pickupInfoHint": "Shown at the top of the public page and on the poster. For example where and when, and what happens to what isn't picked up.",
+      "save": "Save",
+      "saved": "Saved."
+    },
+    "poster": {
+      "heading": "Lost something at school?",
+      "body": "See if it's in the lost and found. You'll see photos of everything that hasn't been picked up yet.",
+      "scan": "Scan the code with your phone or go to",
+      "fileName": "lost-and-found-poster"
+    },
+    "publicPage": {
+      "heading": "Lost and found",
+      "intro": "Lost something at school? See if it's here.",
+      "search": "Search, for example ‘blue coat’",
+      "noMatch": "Nothing found. Try another word, or look through all items.",
+      "empty": {
+        "title": "There are no lost items right now",
+        "hint": "Check again later, or ask at school."
+      },
+      "off": {
+        "title": "This page isn't in use",
+        "hint": "This school doesn't keep its lost and found on this website. Ask at school."
+      },
+      "valuables": "Valuables, like a phone or keys, aren't shown here. Missing one? Ask at school.",
+      "foundOn": "Found on {{date}}",
+      "askFor": "Is it yours? Ask at school for no. {{number}}.",
+      "close": "Close"
+    }
+  },
+  "readerPicker": {
+    "noMatch": "Nobody found. Is this reader active?"
   }
 }

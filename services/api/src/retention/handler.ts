@@ -7,6 +7,7 @@ import { getSettings } from '../circulation/repository';
 import { db, env } from '../lib/aws';
 import type { Item } from '../lib/dynamo';
 import { logger, metrics } from '../lib/observability';
+import { removeExpiredFoundItems } from '../lost-found/service';
 import { removeExpiredPhotoDays } from '../photos/service';
 
 /*
@@ -15,14 +16,15 @@ import { removeExpiredPhotoDays } from '../photos/service';
  * every loan was already counted anonymously when it was lent (decision 028). Who had which
  * piece of equipment follows the same rule (decision 039). School photos are deleted, files and
  * all, after the last day parents could download them, or when the school deleted the photo
- * day (decision 040).
+ * day (decision 040). Found items go a month after they were closed, and after a year at the latest,
+ * with their photo and owner (decision 042).
  *
  * A full table scan is fine at school scale (tens of thousands of items, a fraction of a cent).
  */
 export async function handler(
   _event: unknown,
   context?: Context,
-): Promise<{ removed: number; photoDaysRemoved: number }> {
+): Promise<{ removed: number; photoDaysRemoved: number; foundItemsRemoved: number }> {
   if (context) logger.addContext(context);
   const removed = await removeOldLoanHistory();
   logger.info('loan history cleaned up', { removed });
@@ -30,8 +32,11 @@ export async function handler(
   const photoDaysRemoved = await removeExpiredPhotoDays();
   logger.info('photo days cleaned up', { photoDaysRemoved });
   metrics.addMetric('PhotoDaysRemoved', MetricUnit.Count, photoDaysRemoved);
+  const foundItemsRemoved = await removeExpiredFoundItems();
+  logger.info('found items cleaned up', { foundItemsRemoved });
+  metrics.addMetric('FoundItemsRemoved', MetricUnit.Count, foundItemsRemoved);
   metrics.publishStoredMetrics();
-  return { removed, photoDaysRemoved };
+  return { removed, photoDaysRemoved, foundItemsRemoved };
 }
 
 export async function removeOldLoanHistory(now = new Date()): Promise<number> {

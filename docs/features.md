@@ -20,6 +20,7 @@ What Klasbak does and what's planned: first the school library, from cataloguing
 | Demo library for local development (`npm run demo`)                        | Built                         |
 | Equipment stock: items, handing out, labels (decision 039)                 | Built; not yet run on AWS     |
 | School photos: photo days, uploads, slips with codes, downloads (040)      | Built; not yet run on AWS     |
+| Lost and found: found items with photos, public page, owner slips (042)    | Built; not yet run on AWS     |
 
 ## Phase 1 — MVP: run a school library
 
@@ -139,3 +140,22 @@ The school takes its own school photos, or hires a photographer only to take the
 - An export of one portrait per pupil (by school number) for Smartschool, Informat or the pupil cards.
 - A catch-up day as a second round under the same photo day.
 - A link to order prints from a photographer of the school's choice (payments stay outside Klasbak).
+
+### Module 3 — Lost and found (`lost-found`, UI "Verloren voorwerpen")
+
+The box of coats, lunch boxes and drinking bottles: what was found, where it is kept, and whether it went back. Parents and pupils look through it on a public page. Switched on in Instellingen → Modules; decision 042.
+
+**Version 1 (built)**
+
+- Adding an item on a phone next to the box: photo, kind (quick choices or typed), description, where and when found, where it is kept, a note for staff. Each item gets a short number to write on the bag. The form starts again for the next one.
+- A name on the item: choose the pupil as owner. The item stays off the public page, and slips per pupil are printed for the class teacher.
+- Returned, given away or thrown away; a mistake is undone. A clean-up closes everything found before a date in one go (no items with an owner, valuables unticked).
+- `/verloren` for parents and pupils, without sign-in: photos, search, a filter per kind, a large photo on a tap, and the school's text about picking up. Valuables (phone, keys) are not shown by default. An A4 poster with a QR code to the page, and a tab to it on the school's public pages (decision 043).
+- Photos without location or camera details. Closed items are deleted with their photo after a month, every item after a year at the latest; erasing a reader takes them off their items.
+- Role `lostfound` for the reception or secretariat: only this module. Librarians and administrators can keep it too.
+
+**Next, when schools ask**
+
+- Anonymous counts per school year (found, returned, given away), for the report.
+- Labels with the number for the bags, on the existing sheets.
+- A way for parents to say "this is ours" on the public page (it would collect their contact details, so only if schools need it).

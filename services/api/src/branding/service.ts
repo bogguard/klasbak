@@ -3,6 +3,7 @@ import { BRANDING_PATH, LOGO_MAX_BYTES, type Branding } from '@klasbak/shared';
 import { ulid } from 'ulid';
 import { writeAudit } from '../lib/audit';
 import type { Actor } from '../lib/auth';
+import { getSettings } from '../circulation/repository';
 import { db, env } from '../lib/aws';
 import { getItem } from '../lib/dynamo';
 import { AppError } from '../lib/errors';
@@ -13,7 +14,8 @@ import { deletePublicFile, putPublicFile } from '../lib/public-files';
 
 /*
  * The library's own name and logo, set by an administrator. Stored in the table and published
- * as a small public file, so every page can show them without asking the API.
+ * as a small public file, so every page can show them without asking the API. The file also says
+ * which modules with a public page are on, so the site can link to them.
  */
 
 export async function getBranding(): Promise<Branding> {
@@ -24,10 +26,24 @@ async function save(branding: Branding): Promise<Branding> {
   await db.send(
     new PutCommand({ TableName: env.tableName, Item: { ...brandingKey, ...branding } }),
   );
-  const published: Branding = { libraryName: branding.libraryName, logoKey: branding.logoKey };
-  // no-cache: a new name or logo shows up on the next page load.
+  return publish(branding);
+}
+
+async function publish(branding: Branding): Promise<Branding> {
+  const { modules } = await getSettings();
+  const published: Branding = {
+    libraryName: branding.libraryName,
+    logoKey: branding.logoKey,
+    modules: { photos: modules.photos, lostFound: modules.lostFound },
+  };
+  // no-cache: a new name, logo or module shows up on the next page load.
   await putPublicFile(BRANDING_PATH, JSON.stringify(published), 'application/json', 'no-cache');
   return published;
+}
+
+/** After the settings changed: a module switched on or off changes the site's links. */
+export async function republishBranding(): Promise<void> {
+  await publish(await getBranding());
 }
 
 export async function updateLibraryName(actor: Actor, libraryName: string): Promise<Branding> {

@@ -20,6 +20,7 @@ import {
   type Title,
 } from '@klasbak/shared';
 import { ulid } from 'ulid';
+import { republishBranding } from '../branding/service';
 import { auditItem } from '../lib/audit';
 import type { Actor } from '../lib/auth';
 import { env } from '../lib/aws';
@@ -329,5 +330,6 @@ export async function updateSettings(
     expectedVersion,
     auditItem({ entity: 'SETTINGS#LIBRARY', action: 'settings.updated', actor }, now),
   );
+  await republishBranding();
   return settings;
 }

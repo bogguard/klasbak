@@ -7,10 +7,15 @@ export default defineConfig(({ mode }) => {
   const { VITE_PROXY_TARGET: target } = loadEnv(mode, process.cwd(), '');
   const proxy = target
     ? Object.fromEntries(
-        ['/api', '/search', '/covers', '/branding', '/config.json', '/local-photos'].map((path) => [
-          path,
-          { target, changeOrigin: true },
-        ]),
+        [
+          '/api',
+          '/search',
+          '/covers',
+          '/branding',
+          '/lost-found',
+          '/config.json',
+          '/local-photos',
+        ].map((path) => [path, { target, changeOrigin: true }]),
       )
     : undefined;
 

@@ -58,3 +58,14 @@ describe('the equipment role', () => {
     }
   });
 });
+
+describe('the lostfound role', () => {
+  it('has no rights in the library or the equipment', async () => {
+    const attempts = [
+      readers.request('/api/readers', {}, as('lostfound')),
+      circulation.request('/api/circulation/loans', {}, as('lostfound')),
+      equipment.request('/api/equipment/assets', {}, as('lostfound')),
+    ];
+    for (const response of await Promise.all(attempts)) expect(response.status).toBe(403);
+  });
+});

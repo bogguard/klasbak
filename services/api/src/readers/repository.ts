@@ -1,5 +1,11 @@
 import { BatchWriteCommand, TransactWriteCommand } from '@aws-sdk/lib-dynamodb';
-import { memberNumber, type Assignment, type Loan, type Reader } from '@klasbak/shared';
+import {
+  memberNumber,
+  type Assignment,
+  type Loan,
+  type Reader,
+  type ReaderSummary,
+} from '@klasbak/shared';
 import { db, env } from '../lib/aws';
 import {
   failedConditionAt,
@@ -56,6 +62,21 @@ export async function listReaders(): Promise<Reader[]> {
     ExpressionAttributeValues: { ':pk': READERS_INDEX_PK },
   });
   return items.map((item) => stripKeys<Reader>(item));
+}
+
+/** The active readers, with no more than another module needs to pick one (decision 042). */
+export async function listReaderSummaries(): Promise<ReaderSummary[]> {
+  const readers = await listReaders();
+  return readers
+    .filter((reader) => reader.active)
+    .map(({ id, firstName, lastName, group, memberNumber, category }) => ({
+      id,
+      firstName,
+      lastName,
+      group,
+      memberNumber,
+      category,
+    }));
 }
 
 export async function nextMemberNumber(): Promise<string> {

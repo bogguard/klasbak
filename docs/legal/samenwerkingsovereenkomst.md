@@ -2,7 +2,7 @@
 
 <!-- Bron: deze repository. Pas dit document aan in dezelfde wijziging die de dienst verandert, zoals een nieuwe module (zie CLAUDE.md, "Legal documents"). -->
 
-Versie van 24 november 2026.
+Versie van 5 december 2026.
 
 ITRW levert de school Klasbak, de software voor scholen, als online dienst voor 10 euro per maand (exclusief btw), en 50 euro per schooljaar extra (exclusief btw) voor de module Schoolfoto’s, jaarlijks geïndexeerd; nieuwe functies of maatwerk gebeuren op offerte. De [verwerkersovereenkomst](verwerkersovereenkomst.md) is de bijlage bij deze overeenkomst. Het is een ontwerp: velden tussen \[haken\] vult u in, en een jurist leest het best na vóór ondertekening.
 
@@ -19,8 +19,9 @@ ITRW stelt de school Klasbak ter beschikking, online software voor scholen die u
 - **Schoolbibliotheek:** de publieke catalogus, de uitleenbalie, het beheer van titels, exemplaren en lezers, etiketten en lezerskaarten.
 - **Materiaal:** een overzicht van het materiaal van de school, zoals Chromebooks en tablets: wat er is, waar het staat en aan wie het is uitgegeven.
 - **Schoolfoto’s:** schoolfoto’s opladen, aan leerlingen koppelen en ouders de originele bestanden laten downloaden met een persoonlijke code. Of ouders daarvoor betalen, en hoeveel, beslist de school; ITRW rekent hen niets aan.
+- **Verloren voorwerpen:** gevonden voorwerpen bijhouden met een foto, en ouders en leerlingen ze laten zoeken op een publieke pagina.
 
-De school zet zelf aan welke modules ze gebruikt, en kan dat op elk moment wijzigen. De schoolbibliotheek en Materiaal zitten in de vergoeding; Schoolfoto’s heeft een eigen vergoeding (artikel 4). Brengt ITRW later een module uit, dan meldt het vooraf of die in de vergoeding zit of wat ze kost; de school zet ze alleen aan als ze dat wil. ITRW zorgt voor de hosting, het onderhoud, de beveiliging, back-ups en ondersteuning. De school gebruikt het systeem via een webbrowser; er hoeft niets geïnstalleerd te worden.
+De school zet zelf aan welke modules ze gebruikt, en kan dat op elk moment wijzigen. De schoolbibliotheek, Materiaal en Verloren voorwerpen zitten in de vergoeding; Schoolfoto’s heeft een eigen vergoeding (artikel 4). Brengt ITRW later een module uit, dan meldt het vooraf of die in de vergoeding zit of wat ze kost; de school zet ze alleen aan als ze dat wil. ITRW zorgt voor de hosting, het onderhoud, de beveiliging, back-ups en ondersteuning. De school gebruikt het systeem via een webbrowser; er hoeft niets geïnstalleerd te worden.
 
 ## Artikel 3 – Duur en opzegging
 
@@ -40,7 +41,7 @@ Voor de module Schoolfoto’s komt daar 50 euro per schooljaar bij, exclusief bt
 | ----------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
 | Hosting in de Europese Unie en de technische kosten daarvan bij normaal gebruik door één school | Domeinnaam van de school, als die nog niet bestaat                                     |
 | Onderhoud, beveiligingsupdates en back-ups                                                      | Hardware zoals barcodescanners, tablets en etiketvellen                                |
-| De schoolbibliotheek en Materiaal, en verbeteringen voor alle gebruikers                        | Opleiding ter plaatse                                                                  |
+| De schoolbibliotheek, Materiaal en Verloren voorwerpen, en verbeteringen voor alle gebruikers   | Opleiding ter plaatse                                                                  |
 | Ondersteuning per e-mail (artikel 7)                                                            | Nieuwe functies of maatwerk op vraag van de school (artikel 6)                         |
 | Instellen van het eigen webadres van de school                                                  | Invoeren of omzetten van gegevens uit een ander systeem                                |
 |                                                                                                 | De module Schoolfoto’s (50 euro per schooljaar); een fotograaf en afdrukken van foto’s |

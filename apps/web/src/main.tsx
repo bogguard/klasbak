@@ -33,6 +33,14 @@ const router = createBrowserRouter([
           Component: (await import('./features/photos/PublicPhotosPage')).PublicPhotosPage,
         }),
       },
+      // Parents and pupils look for what their child lost (no sign-in).
+      {
+        path: 'verloren',
+        lazy: async () => ({
+          Component: (await import('./features/lost-found/PublicLostFoundPage'))
+            .PublicLostFoundPage,
+        }),
+      },
       {
         path: 'login',
         lazy: async () => ({ Component: (await import('./features/auth/LoginPage')).LoginPage }),
@@ -147,6 +155,30 @@ const router = createBrowserRouter([
             path: 'photos/:id/upload',
             lazy: async () => ({
               Component: (await import('./features/photos/UploadPhotosPage')).UploadPhotosPage,
+            }),
+          },
+          {
+            path: 'lost-found',
+            lazy: async () => ({
+              Component: (await import('./features/lost-found/LostFoundPage')).LostFoundPage,
+            }),
+          },
+          {
+            path: 'lost-found/new',
+            lazy: async () => ({
+              Component: (await import('./features/lost-found/NewFoundItemPage')).NewFoundItemPage,
+            }),
+          },
+          {
+            path: 'lost-found/cleanup',
+            lazy: async () => ({
+              Component: (await import('./features/lost-found/CleanUpPage')).CleanUpPage,
+            }),
+          },
+          {
+            path: 'lost-found/:id',
+            lazy: async () => ({
+              Component: (await import('./features/lost-found/FoundItemPage')).FoundItemPage,
             }),
           },
           {

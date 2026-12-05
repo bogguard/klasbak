@@ -62,6 +62,15 @@ export type Reader = Omit<ReaderInput, 'memberNumber'> & {
   version: number;
 };
 
+/**
+ * A reader to pick in another module (to hand equipment to, or as the owner of a found item):
+ * no more than is needed to choose the right one, so no email or school number.
+ */
+export type ReaderSummary = Pick<
+  Reader,
+  'id' | 'firstName' | 'lastName' | 'group' | 'memberNumber' | 'category'
+>;
+
 export function readerName(reader: Pick<Reader, 'firstName' | 'lastName'>): string {
   return `${reader.firstName} ${reader.lastName}`;
 }

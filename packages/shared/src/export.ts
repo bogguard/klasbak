@@ -1,6 +1,7 @@
 import type { Copy, Title } from './catalog';
 import type { LibrarySettings, Loan } from './circulation';
 import type { Asset, Assignment } from './equipment';
+import type { FoundItem } from './lostFound';
 import type { Photo, PhotoDay } from './photos';
 import type { Reader } from './readers';
 
@@ -14,6 +15,7 @@ export type ExportRecord =
   | { kind: 'assignment'; data: Assignment }
   | { kind: 'photoDay'; data: PhotoDay }
   | { kind: 'photo'; data: Photo }
+  | { kind: 'foundItem'; data: FoundItem }
   | { kind: 'settings'; data: LibrarySettings };
 
 /** The export comes in pages; `next` is passed back to get the following page. */

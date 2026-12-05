@@ -26,8 +26,12 @@
  *   Photo code    pk PHOTOCODE#<code>   sk PHOTOCODE      { photoDayId, readerId }
  *                 Everything of a photo day is in its partition, so deleting the day (and its
  *                 files, under <dayId>/ in the photos bucket) leaves nothing behind (decision 040).
+ *   Found item    pk FOUND#<itemId>     sk FOUND          gsi1: FOUNDITEMS / <itemId>
+ *                 Lost and found (decision 042). The owner is a snapshot on the item; its photo
+ *                 is a public file under lost-found/. Deleted some time after it was closed.
  *   Settings      pk SETTINGS           sk LIBRARY
  *   Branding      pk SETTINGS           sk BRANDING      name and logo, also published as a file
+ *   Lost & found  pk SETTINGS           sk LOSTFOUND     what the public page says about picking up
  *   Counter       pk COUNTER            sk <name>        last generated number
  *   Audit         pk AUDIT#<entity>     sk <timestamp>#<ulid>   (expires via TTL)
  *   Exchange      pk EXCHANGE           sk <exchangeId>  a public library's collection on loan
@@ -75,11 +79,14 @@ export const pupilPhotosIndexPk = (dayId: string, readerId: string) =>
   `PHOTOS#${dayId}#R#${readerId}`;
 export const classPhotosIndexPk = (dayId: string, group: string) => `PHOTOS#${dayId}#G#${group}`;
 
+export const foundItemKey = (itemId: string) => ({ pk: `FOUND#${itemId}`, sk: 'FOUND' });
+
 /** Counter for loans in a month (Brussels time), in total or per title or class. */
 export const statsKey = (month: string, sk: string) => ({ pk: `STATS#${month}`, sk });
 
 export const settingsKey = { pk: 'SETTINGS', sk: 'LIBRARY' };
 export const brandingKey = { pk: 'SETTINGS', sk: 'BRANDING' };
+export const lostFoundSettingsKey = { pk: 'SETTINGS', sk: 'LOSTFOUND' };
 
 /** Exchange collections: few per school, so one partition lists them all. */
 export const exchangeKey = (exchangeId: string) => ({ pk: 'EXCHANGE', sk: exchangeId });
@@ -88,6 +95,7 @@ export const exchangeCopiesIndexPk = (exchangeId: string) => `EXCHANGE#${exchang
 export const READERS_INDEX_PK = 'READERS';
 export const ASSETS_INDEX_PK = 'ASSETS';
 export const PHOTO_DAYS_INDEX_PK = 'PHOTODAYS';
+export const FOUND_ITEMS_INDEX_PK = 'FOUNDITEMS';
 export const ACTIVE_LOANS_INDEX_PK = 'LOANS#ACTIVE';
 export const PENDING_LABELS_INDEX_PK = 'LABELS#PENDING';
 export const GSI1 = 'gsi1';

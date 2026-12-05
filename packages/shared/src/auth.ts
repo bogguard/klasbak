@@ -3,6 +3,7 @@ export const ROLES = [
   'librarian',
   'equipment',
   'photographer',
+  'lostfound',
   'teacher',
   'reader',
 ] as const;
@@ -20,12 +21,19 @@ export const EQUIPMENT_ROLES: readonly Role[] = [...STAFF_ROLES, 'equipment'];
  */
 export const PHOTO_ROLES: readonly Role[] = ['admin', 'photographer'];
 
+/**
+ * Staff who keep the lost and found: often the secretariat or the reception, who need no rights
+ * in the library. Librarians too, since small schools often have one person for both.
+ */
+export const LOST_FOUND_ROLES: readonly Role[] = [...STAFF_ROLES, 'lostfound'];
+
 /** Everyone with a management screen. */
 export const MANAGEMENT_ROLES: readonly Role[] = [
   'admin',
   'librarian',
   'equipment',
   'photographer',
+  'lostfound',
 ];
 
 /** Anyone with a management screen: they see pupils' data, so they need two-step verification. */

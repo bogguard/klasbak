@@ -1,5 +1,6 @@
 import { readerName, type CopyLabel, type Reader } from '@klasbak/shared';
 import type { jsPDF } from 'jspdf';
+import { encode } from 'uqr';
 import { code128, QUIET_ZONE_MODULES } from './barcode';
 import { CARD_SHEET, labelPositions, type SheetLayout } from './sheets';
 
@@ -85,6 +86,19 @@ function placeOnPage(doc: jsPDF, page: number) {
  * Book labels: title, barcode and number, plus the school's name (and logo on labels of
  * 30 mm and higher), so a lost book finds its way back.
  */
+/** A QR code of `size` mm square, black on white, without its own quiet zone. */
+export function drawQr(doc: jsPDF, text: string, x: number, y: number, size: number) {
+  const { data } = encode(text, { ecc: 'M', border: 0 });
+  const module = size / data.length;
+  doc.setFillColor(0, 0, 0);
+  data.forEach((row, r) =>
+    row.forEach((dark, c) => {
+      // A hair larger than the module, so neighbouring squares print without white seams.
+      if (dark) doc.rect(x + c * module, y + r * module, module + 0.02, module + 0.02, 'F');
+    }),
+  );
+}
+
 export async function bookLabelsPdf(
   labels: CopyLabel[],
   sheet: SheetLayout,

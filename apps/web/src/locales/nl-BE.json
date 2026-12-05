@@ -7,7 +7,13 @@
     "navigation": "Hoofdmenu",
     "manage": "Beheer",
     "signIn": "Aanmelden",
-    "signOut": "Afmelden"
+    "signOut": "Afmelden",
+    "publicNav": {
+      "label": "Onderdelen",
+      "catalog": "Bibliotheek",
+      "lostFound": "Verloren voorwerpen",
+      "photos": "Schoolfoto’s"
+    }
   },
   "search": {
     "heading": "Wat wil je lezen?",
@@ -138,7 +144,8 @@
     "teacher": "leerkracht",
     "reader": "lezer",
     "equipment": "materiaalbeheerder",
-    "photographer": "fotograaf"
+    "photographer": "fotograaf",
+    "lostfound": "verloren voorwerpen"
   },
   "auth": {
     "heading": "Aanmelden",
@@ -295,8 +302,10 @@
       "library": "Bibliotheek",
       "equipment": "Materiaal",
       "photos": "Schoolfoto’s",
-      "school": "School"
-    }
+      "school": "School",
+      "lostFound": "Verloren voorwerpen"
+    },
+    "lostFound": "Verloren voorwerpen"
   },
   "readers": {
     "heading": "Lezers",
@@ -526,7 +535,9 @@
       "equipment": "Materiaal",
       "equipmentHint": "Chromebooks en ander materiaal bijhouden: hoeveel er zijn, waar ze staan en wie wat heeft.",
       "photos": "Schoolfoto’s",
-      "photosHint": "Schoolfoto’s zelf nemen of met een fotograaf, en ouders de foto’s laten downloaden met een code. Spreek dit eerst af in de verwerkersovereenkomst."
+      "photosHint": "Schoolfoto’s zelf nemen of met een fotograaf, en ouders de foto’s laten downloaden met een code. Spreek dit eerst af in de verwerkersovereenkomst.",
+      "lostFound": "Verloren voorwerpen",
+      "lostFoundHint": "Gevonden voorwerpen bijhouden met een foto, en ouders en leerlingen ze laten zoeken op een publieke pagina."
     }
   },
   "labels": {
@@ -612,19 +623,19 @@
     },
     "what": {
       "heading": "Welke gegevens bewaren we?",
-      "body": "Alleen wat nodig is om boeken uit te lenen: je voornaam, achternaam, klas, kaartnummer en, als de school dat wil, een e-mailadres. Daarnaast houden we bij welke boeken je leent en wanneer ze terug moeten. Krijg je van de school materiaal mee, zoals een Chromebook, dan noteren we ook welk toestel je hebt en tot wanneer. Neemt de school de schoolfoto’s via deze website, dan bewaren we die foto’s ook, met je naam en klas. Locatie- en cameragegevens halen we eruit. We vragen geen geboortedatum of adres."
+      "body": "Alleen wat nodig is om boeken uit te lenen: je voornaam, achternaam, klas, kaartnummer en, als de school dat wil, een e-mailadres. Daarnaast houden we bij welke boeken je leent en wanneer ze terug moeten. Krijg je van de school materiaal mee, zoals een Chromebook, dan noteren we ook welk toestel je hebt en tot wanneer. Neemt de school de schoolfoto’s via deze website, dan bewaren we die foto’s ook, met je naam en klas. Verlies je iets met je naam erop, dan noteren we bij dat voorwerp dat het van jou is. Locatie- en cameragegevens halen we uit alle foto’s. We vragen geen geboortedatum of adres."
     },
     "why": {
       "heading": "Waarvoor gebruiken we ze?",
-      "body": "Om boeken uit te lenen, eraan te herinneren als ze terug moeten en de bibliotheek goed te beheren. En om bij te houden waar het materiaal van de school is, en om je ouders de schoolfoto’s te laten downloaden. Niet voor reclame. We verkopen of delen je gegevens met niemand."
+      "body": "Om boeken uit te lenen, eraan te herinneren als ze terug moeten en de bibliotheek goed te beheren. En om bij te houden waar het materiaal van de school is, om je ouders de schoolfoto’s te laten downloaden, en om je verloren spullen terug te bezorgen. Niet voor reclame. We verkopen of delen je gegevens met niemand."
     },
     "retention": {
       "heading": "Hoe lang bewaren we ze?",
-      "body": "Wat je leest is privé. Een uitlening wordt een tijd na het terugbrengen gewist (standaard na één jaar; de school kan dat aanpassen). Hetzelfde geldt voor materiaal dat je terugbracht. Voor de statistieken tellen we alleen anoniem, zoals ‘in oktober werden 120 boeken uitgeleend’ of ‘klas 3B leende 40 boeken’, nooit wie wat las. Schoolfoto’s worden gewist na de datum op het strookje, ten laatste op het einde van het schooljaar. Verlaat je de school, dan kan de school al je gegevens wissen."
+      "body": "Wat je leest is privé. Een uitlening wordt een tijd na het terugbrengen gewist (standaard na één jaar; de school kan dat aanpassen). Hetzelfde geldt voor materiaal dat je terugbracht. Voor de statistieken tellen we alleen anoniem, zoals ‘in oktober werden 120 boeken uitgeleend’ of ‘klas 3B leende 40 boeken’, nooit wie wat las. Schoolfoto’s worden gewist na de datum op het strookje, ten laatste op het einde van het schooljaar. Een gevonden voorwerp wordt een maand nadat het is opgehaald of weggegeven gewist, met de foto, en ten laatste een jaar nadat het gevonden werd. Verlaat je de school, dan kan de school al je gegevens wissen."
     },
     "where": {
       "heading": "Waar staan de gegevens?",
-      "body": "Versleuteld bij Amazon Web Services, in een datacenter in Ierland (Europese Unie). Alleen wie de bibliotheek, het materiaal of de schoolfoto’s beheert, kan ze bekijken, en hun toegang is beveiligd met tweestapsverificatie. Je schoolfoto’s kan verder alleen bekijken wie de code van je strookje heeft. Boekomslagen bewaren we zelf, zodat wie de catalogus bekijkt niet bij andere bedrijven terechtkomt."
+      "body": "Versleuteld bij Amazon Web Services, in een datacenter in Ierland (Europese Unie). Alleen wie de bibliotheek, het materiaal, de schoolfoto’s of de verloren voorwerpen beheert, kan ze bekijken, en hun toegang is beveiligd met tweestapsverificatie. Je schoolfoto’s kan verder alleen bekijken wie de code van je strookje heeft. Op de pagina met verloren voorwerpen staan alleen foto’s en een beschrijving van de voorwerpen, nooit van wie ze zijn. Boekomslagen bewaren we zelf, zodat wie de catalogus bekijkt niet bij andere bedrijven terechtkomt."
     },
     "cookies": {
       "heading": "Cookies",
@@ -649,7 +660,7 @@
     "name": "Naam",
     "role": "Rol",
     "roleOf": "Rol van {{name}}",
-    "roleHint": "Kies ‘materiaalbeheerder’ voor wie alleen het materiaal beheert, zoals de ICT-coördinator, en ‘fotograaf’ voor wie alleen schoolfoto’s oplaadt en sorteert (ook een ingehuurde fotograaf). Kies ‘beheerder’ alleen voor wie ook medewerkers moet kunnen beheren.",
+    "roleHint": "Kies ‘materiaalbeheerder’ voor wie alleen het materiaal beheert, zoals de ICT-coördinator, ‘fotograaf’ voor wie alleen schoolfoto’s oplaadt en sorteert (ook een ingehuurde fotograaf), en ‘verloren voorwerpen’ voor wie alleen de verloren voorwerpen bijhoudt, zoals het onthaal. Kies ‘beheerder’ alleen voor wie ook medewerkers moet kunnen beheren.",
     "status": "Status",
     "you": "jij",
     "active": "Actief",
@@ -952,7 +963,6 @@
       "heading": "Uitgeven",
       "who": "Aan wie?",
       "whoHint": "Scan de kaart, of zoek op naam of klas.",
-      "noMatch": "Niemand gevonden. Is deze lezer actief?",
       "change": "Iemand anders",
       "dueDate": "Terug op",
       "dueHint": "Niet verplicht. Leeg laten voor een toestel dat iemand het hele jaar houdt.",
@@ -1189,5 +1199,216 @@
     "add": "Toevoegen",
     "addFor": "Foto’s toevoegen voor {{name}}",
     "moreFor": "Meer voor {{name}}"
+  },
+  "lostFound": {
+    "heading": "Verloren voorwerpen",
+    "back": "Terug naar de verloren voorwerpen",
+    "add": "Voorwerp toevoegen",
+    "number": "nr. {{number}}",
+    "search": "Zoek op soort, kleur, plaats, naam of nummer",
+    "kindFilter": "Soort",
+    "count_one": "{{count}} voorwerp",
+    "count_other": "{{count}} voorwerpen",
+    "noMatch": "Niets gevonden. Probeer een ander woord.",
+    "waiting_zero": "vandaag gevonden",
+    "waiting_one": "ligt er {{count}} dag",
+    "waiting_other": "ligt er {{count}} dagen",
+    "notPublic": "Niet publiek",
+    "kinds": [
+      "Jas",
+      "Trui",
+      "Muts",
+      "Sjaal",
+      "Handschoenen",
+      "Brooddoos",
+      "Drinkfles",
+      "Pennenzak",
+      "Turnzak",
+      "Rugzak",
+      "Schoenen",
+      "Bril",
+      "Sleutels",
+      "Gsm"
+    ],
+    "valuables": [
+      "Gsm",
+      "Smartphone",
+      "Sleutels",
+      "Portefeuille",
+      "Portemonnee",
+      "Juwelen",
+      "Horloge",
+      "Smartwatch",
+      "Oortjes",
+      "Geld",
+      "Bankkaart",
+      "Identiteitskaart"
+    ],
+    "status": {
+      "open": "Nog niet opgehaald",
+      "returned": "Teruggegeven",
+      "donated": "Weggegeven",
+      "discarded": "Weggegooid"
+    },
+    "views": {
+      "label": "Welke voorwerpen",
+      "open": "Nog niet opgehaald",
+      "owner": "Eigenaar bekend",
+      "closed": "Afgesloten",
+      "all": "Alles"
+    },
+    "empty": {
+      "open": {
+        "title": "Er ligt niets",
+        "hint": "Gevonden voorwerpen voeg je hier toe, met een foto. Ouders en leerlingen zien ze dan op de publieke pagina."
+      },
+      "owner": {
+        "title": "Geen voorwerpen met een naam",
+        "hint": "Staat er een naam op een voorwerp, kies dan de leerling. Die krijgt een strookje via de klasleerkracht."
+      },
+      "closed": {
+        "title": "Nog niets afgesloten",
+        "hint": "Wat teruggegeven, weggegeven of weggegooid is, staat hier nog een maand."
+      },
+      "all": {
+        "title": "Er ligt niets",
+        "hint": "Gevonden voorwerpen voeg je hier toe, met een foto."
+      }
+    },
+    "photo": {
+      "take": "Foto nemen",
+      "hint": "Leg het voorwerp op een effen ondergrond. Zorg dat er geen naam op de foto staat.",
+      "preparing": "Foto klaarmaken…",
+      "replace": "Andere foto",
+      "discard": "Weglaten",
+      "remove": "Foto verwijderen",
+      "confirmRemove": "De foto van dit voorwerp verwijderen?",
+      "preview": "Foto van het voorwerp"
+    },
+    "form": {
+      "kind": "Wat is het?",
+      "otherKind": "Of typ het zelf",
+      "kindRequired": "Kies of typ wat het is.",
+      "description": "Beschrijving",
+      "descriptionHint": "Kleur, merk, maat… Geen namen: dit staat op de publieke pagina.",
+      "foundOn": "Gevonden op",
+      "dateRequired": "Vul de datum in.",
+      "foundAt": "Gevonden in",
+      "foundAtHint": "Bijvoorbeeld speelplaats of turnzaal. Staat op de publieke pagina.",
+      "storedAt": "Ligt in",
+      "storedAtHint": "Waar je het bewaart, zodat een collega het vindt. Alleen voor medewerkers.",
+      "owner": "Staat er een naam op?",
+      "ownerSearch": "Zoek de leerling",
+      "ownerHint": "Naam, klas of kaartnummer. De leerling krijgt een strookje via de klasleerkracht.",
+      "noOwner": "Geen eigenaar",
+      "public": "Tonen op de publieke pagina",
+      "publicHint": "Niet voor waardevolle spullen (gsm, sleutels, portefeuille): de eigenaar beschrijft die zelf.",
+      "publicOwner": "Een voorwerp met een eigenaar staat niet op de publieke pagina: het gaat terug naar die leerling.",
+      "note": "Opmerking",
+      "noteHint": "Alleen voor medewerkers, bijvoorbeeld wie het binnenbracht."
+    },
+    "new": {
+      "heading": "Voorwerp toevoegen",
+      "save": "Opslaan",
+      "saving": "Opslaan…",
+      "saved": "Opgeslagen als nr. {{number}} ({{kind}}).",
+      "savedHint": "Schrijf het nummer op het zakje of etiket. Hieronder voeg je het volgende toe.",
+      "view": "Bekijken"
+    },
+    "item": {
+      "details": "Gegevens",
+      "found": "Gevonden:",
+      "storedAt": "Ligt in:",
+      "owner": "Van:",
+      "notPublic": "Niet op de publieke pagina.",
+      "actions": "Wat gebeurt ermee?",
+      "markReturned": "Teruggegeven",
+      "markDonated": "Weggegeven",
+      "markDiscarded": "Weggegooid",
+      "closed": {
+        "returned": "Teruggegeven op {{date}}.",
+        "donated": "Weggegeven op {{date}}.",
+        "discarded": "Weggegooid op {{date}}."
+      },
+      "deletedOn": "Het wordt op {{date}} gewist, met de foto.",
+      "reopen": "Toch nog niet opgehaald",
+      "save": "Wijzigingen opslaan",
+      "saved": "Opgeslagen.",
+      "deleteHint": "Per vergissing toegevoegd? Verwijder het dan. Wat teruggegeven of weggegeven is, sluit je beter af: dat wordt na een maand vanzelf gewist.",
+      "delete": "Verwijderen",
+      "confirmDelete": "Nr. {{number}} verwijderen, met de foto?"
+    },
+    "cleanup": {
+      "link": "Opruimen",
+      "heading": "Opruimen",
+      "intro": "Wat al lang niemand kwam halen, geef je weg aan een goed doel of gooi je weg, in één keer. Voorwerpen met een eigenaar staan er niet bij; waardevolle spullen vink je zelf aan.",
+      "before": "Gevonden vóór",
+      "beforeHint": "Standaard vier weken geleden.",
+      "none": "Er ligt niets dat vóór die datum gevonden werd.",
+      "valuable": "Waardevol",
+      "chosen": "{{count}} van {{total}} aangevinkt",
+      "donate_one": "{{count}} voorwerp weggeven",
+      "donate_other": "{{count}} voorwerpen weggeven",
+      "discard_one": "{{count}} voorwerp weggooien",
+      "discard_other": "{{count}} voorwerpen weggooien",
+      "confirm": {
+        "donated_one": "{{count}} voorwerp afsluiten als weggegeven?",
+        "donated_other": "{{count}} voorwerpen afsluiten als weggegeven?",
+        "discarded_one": "{{count}} voorwerp afsluiten als weggegooid?",
+        "discarded_other": "{{count}} voorwerpen afsluiten als weggegooid?"
+      },
+      "done_one": "{{count}} voorwerp afgesloten. Het staat nog een maand bij ‘Afgesloten’.",
+      "done_other": "{{count}} voorwerpen afgesloten. Ze staan nog een maand bij ‘Afgesloten’."
+    },
+    "slips": {
+      "explanation": "Leerlingen van wie de naam op een voorwerp staat, krijgen een strookje via hun klasleerkracht.",
+      "print_one": "Strookje afdrukken",
+      "print_other": "{{count}} strookjes afdrukken",
+      "heading": "Je bent iets verloren",
+      "intro": "We vonden iets met jouw naam erop. Kom het ophalen en vraag naar het nummer.",
+      "storedAt": "ligt in: {{place}}",
+      "more_one": "en nog {{count}} voorwerp",
+      "more_other": "en nog {{count}} voorwerpen",
+      "fileName": "strookjes-verloren-voorwerpen"
+    },
+    "public": {
+      "heading": "Publieke pagina",
+      "explanation": "Ouders en leerlingen zien hier zonder aan te melden wat nog niet is opgehaald: foto, soort, beschrijving, waar en wanneer het gevonden werd. Niet waar het ligt, de opmerking of de eigenaar.",
+      "open": "Pagina bekijken",
+      "copy": "Link kopiëren",
+      "copied": "Link gekopieerd",
+      "poster": "Affiche afdrukken",
+      "pickupInfo": "Ophalen",
+      "pickupInfoHint": "Staat bovenaan de publieke pagina en op de affiche. Bijvoorbeeld waar en wanneer, en wat er gebeurt met wat niet wordt opgehaald.",
+      "save": "Opslaan",
+      "saved": "Opgeslagen."
+    },
+    "poster": {
+      "heading": "Iets verloren op school?",
+      "body": "Kijk of het bij de verloren voorwerpen ligt. Je ziet foto’s van alles wat nog niet is opgehaald.",
+      "scan": "Scan de code met je gsm of ga naar",
+      "fileName": "affiche-verloren-voorwerpen"
+    },
+    "publicPage": {
+      "heading": "Verloren voorwerpen",
+      "intro": "Iets kwijt op school? Kijk of het hier ligt.",
+      "search": "Zoek, bijvoorbeeld ‘blauwe jas’",
+      "noMatch": "Niets gevonden. Probeer een ander woord, of kijk bij alle voorwerpen.",
+      "empty": {
+        "title": "Er liggen nu geen verloren voorwerpen",
+        "hint": "Kijk later nog eens, of vraag het op school."
+      },
+      "off": {
+        "title": "Deze pagina is niet in gebruik",
+        "hint": "Deze school houdt haar verloren voorwerpen niet op deze website bij. Vraag het op school."
+      },
+      "valuables": "Waardevolle spullen, zoals een gsm of sleutels, staan hier niet. Mis je zoiets, vraag het dan op school.",
+      "foundOn": "Gevonden op {{date}}",
+      "askFor": "Is het van jou? Vraag op school naar nr. {{number}}.",
+      "close": "Sluiten"
+    }
+  },
+  "readerPicker": {
+    "noMatch": "Niemand gevonden. Is deze lezer actief?"
   }
 }

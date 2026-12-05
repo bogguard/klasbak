@@ -3,6 +3,7 @@ import type {
   Assignment,
   Copy,
   ExportRecord,
+  FoundItem,
   Loan,
   Photo,
   PhotoDay,
@@ -54,6 +55,7 @@ export function buildExportZip(records: ExportRecord[], exportedAt: Date): Uint8
   const assignments = of('assignment') as Assignment[];
   const photoDays = of('photoDay') as PhotoDay[];
   const photos = of('photo') as Photo[];
+  const foundItems = of('foundItem') as FoundItem[];
   const photoDayById = new Map(photoDays.map((d) => [d.id, d.name]));
   const titleById = new Map(titles.map((t) => [t.id, t.title]));
   const memberNumberById = new Map(readers.map((r) => [r.id, r.memberNumber]));
@@ -145,6 +147,25 @@ export function buildExportZip(records: ExportRecord[], exportedAt: Date): Uint8
       ['bestand', (p) => p.fileName],
       ['genomen', (p) => p.takenAt],
     ]),
+    'verloren-voorwerpen.csv': toCsv(foundItems, [
+      ['nummer', (f) => f.number],
+      ['soort', (f) => f.kind],
+      ['beschrijving', (f) => f.description],
+      ['gevonden_op', (f) => f.foundOn],
+      ['gevonden_in', (f) => f.foundAt],
+      ['ligt_in', (f) => f.storedAt],
+      ['status', (f) => f.status],
+      ['publiek', (f) => (f.public ? 'ja' : 'nee')],
+      [
+        'kaartnummer_eigenaar',
+        (f) => (f.owner ? memberNumberById.get(f.owner.readerId) : undefined),
+      ],
+      ['eigenaar', (f) => f.owner?.readerName],
+      ['klas_eigenaar', (f) => f.owner?.readerGroup],
+      ['opmerking', (f) => f.note],
+      ['afgesloten', (f) => f.closedAt],
+      ['toegevoegd', (f) => f.createdAt],
+    ]),
     'alles.json': JSON.stringify(
       {
         exportedAt: exportedAt.toISOString(),
@@ -156,6 +177,7 @@ export function buildExportZip(records: ExportRecord[], exportedAt: Date): Uint8
         assignments,
         photoDays,
         photos,
+        foundItems,
         settings: of('settings')[0],
       },
       null,
