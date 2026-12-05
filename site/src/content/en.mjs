@@ -4,7 +4,7 @@ export default {
   meta: {
     title: 'Klasbak: solid, affordable software for your school',
     description:
-      'Open-source software for schools. A school library that lends in two scans, with a catalogue with real covers, labels, reader cards and statistics. An overview of your Chromebooks and other equipment. And school photos in your own hands, affordable for school and parents. In the browser, data in the EU, €10 a month; school photos €50 a school year extra.',
+      'Open-source software for schools. A school library that lends in two scans, with a catalogue with real covers, labels, reader cards and statistics. An overview of your Chromebooks and other equipment. School photos in your own hands, affordable for school and parents. And the lost and found online, so parents can look. In the browser, data in the EU, €10 a month; school photos €50 a school year extra.',
   },
   nav: {
     features: 'Features',
@@ -20,7 +20,7 @@ export default {
   hero: {
     eyebrow: 'Open source · Made in Flanders',
     title: 'Software for your school, solid and affordable.',
-    lead: 'Klasbak starts with what every school needs: a school library that lends in two scans, an overview of the Chromebooks and other equipment, and school photos in your own hands. All in the browser, ready to use, for a fixed monthly price.',
+    lead: 'Klasbak starts with what every school needs: a school library that lends in two scans, an overview of the Chromebooks and other equipment, school photos in your own hands and the lost and found online. All in the browser, ready to use, for a fixed monthly price.',
     primary: 'Get started with your school',
     secondary: 'See it in action',
     facts: ['€10 a month', 'Nothing to install', 'Data in the EU'],
@@ -30,7 +30,7 @@ export default {
     badgeText: 'Holidays are skipped automatically',
   },
   strip: [
-    { value: '€10', label: 'a month for the library and the equipment' },
+    { value: '€10', label: 'a month, everything included but school photos' },
     { value: '0', label: 'installs: it runs in the browser' },
     { value: 'EU', label: 'data in Europe, encrypted' },
     { value: 'MIT', label: 'open source, self-hosting welcome' },
@@ -146,6 +146,27 @@ export default {
       guide: 'Taking them yourselves? Read the guide',
       alt: 'Checking a photo day: the progress per class, the class photo and the portraits of each pupil.',
     },
+    {
+      id: 'lost-and-found',
+      kicker: 'At reception',
+      title: 'The lost and found, online',
+      text: 'The box of coats, lunch boxes and drinking bottles, but online. Take a photo with your phone, tap what it is, and write the number on the bag. Parents and pupils check from home, on the school’s site, whether their coat is there. A name inside? Then it simply goes back to that pupil.',
+      points: [
+        'Adding an item in a few taps, with your phone next to the box',
+        'A public page with photos and a search box, and a poster with a QR code',
+        'A name inside? A slip for the class teacher',
+        'A phone or keys stay off the site by default: the owner describes them',
+        'Clearing out in one go, and everything is deleted automatically',
+        'Included in the price, with an account of its own for reception',
+      ],
+      image: 'lost-found',
+      video: {
+        config: 'lostFoundYoutubeId',
+        target: 'video-verloren',
+        label: 'Watch the short video',
+      },
+      alt: 'The public lost and found page: photos of coats, a lunch box and drinking bottles, with where and when they were found.',
+    },
   ],
   more: {
     title: 'And also',
@@ -194,6 +215,11 @@ export default {
       text: 'From class list to slip: taking the photos, uploading the whole memory card, checking, and opening them to parents. In Dutch, with Dutch subtitles.',
       play: 'Play the webinar about school photos',
     },
+    lostFound: {
+      title: 'Lost and found, in a short video',
+      text: 'From the box at reception to the school’s site: adding an item with a phone, finding the owner, clearing out, and what parents see at home. In Dutch, with Dutch subtitles.',
+      play: 'Play the webinar about the lost and found',
+    },
   },
   privacy: {
     kicker: 'Safe and privacy-friendly',
@@ -202,7 +228,7 @@ export default {
       { title: 'In Europe', text: 'Everything is stored in a data centre in Ireland, encrypted.' },
       {
         title: 'Only the team',
-        text: 'Whoever runs the library, the equipment or the school photos signs in with a password and a code on their phone.',
+        text: 'Whoever runs the library, the equipment, the school photos or the lost and found signs in with a password and a code on their phone.',
       },
       {
         title: 'As little as possible',
@@ -233,7 +259,7 @@ export default {
         'Your own installation, with data in the EU',
         'Updates and security fixes',
         'Backups: any moment of the last 35 days',
-        'The school library and Equipment',
+        'The school library, Equipment and Lost and found',
         'School photos: €50 a school year extra, if you use the module',
         'No limit on pupils, books or devices',
         'Help by email',
@@ -259,7 +285,7 @@ export default {
       },
       {
         title: 'We set up Klasbak',
-        text: 'With your school’s name and logo, and an account for whoever runs the library, the equipment or the school photos.',
+        text: 'With your school’s name and logo, and an account for whoever runs the library, the equipment, the school photos or the lost and found.',
       },
       {
         title: 'Import and start lending',
@@ -302,6 +328,10 @@ export default {
         guide: 'Taking them yourselves? Read the guide.',
       },
       {
+        q: 'Can parents see online whether their coat is at school?',
+        a: 'Yes. Switch on Lost and found in the settings. Whoever keeps the box takes a photo of each item. Parents and pupils look on the school’s site, without an account. What nobody collects, you clear out in one go after a while, and a month later it is deleted. It is included in the price.',
+      },
+      {
         q: 'Will there be more?',
         a: 'That’s the plan. Klasbak is made of modules you switch on when you need them. What comes first depends on what schools ask for. Got an idea? Email us.',
       },
@@ -322,7 +352,7 @@ export default {
   },
   footer: {
     tagline:
-      'Solid, affordable open-source software for schools: the library, the equipment, the school photos and what comes next.',
+      'Solid, affordable open-source software for schools: the library, the equipment, the school photos, the lost and found and what comes next.',
     by: 'A project by',
     vat: 'VAT',
     source: 'Source code',

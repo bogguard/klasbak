@@ -5,6 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { chromium } from '@playwright/test';
+import { addFoundPhotos } from './found-photos.mjs';
 
 const BASE = process.env.APP_URL ?? 'http://localhost:5173';
 const LANG = process.env.SITE_LANG === 'en' ? 'en' : 'nl-BE';
@@ -213,6 +214,10 @@ await shot(await open(`/manage/titles/${damaged}`, { height: 700 }), 'copies');
 }
 
 await shot(await open('/manage/equipment', { role: 'equipment', height: 700 }), 'equipment');
+
+// Lost and found: the public page as parents see it, with the pictures of found-photos.mjs.
+await addFoundPhotos(BASE);
+await shot(await open('/verloren', { role: '', height: 900 }), 'lost-found');
 
 // School photos: made-up people (never real children), uploaded through the app to the demo's
 // photo day, which is then opened to parents. Pictures made with AI in video/photos (local, see

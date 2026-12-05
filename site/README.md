@@ -27,7 +27,9 @@ python3 -m http.server 8090 -d site/dist  # http://localhost:8090 and /en/
 New screenshots after an app change (with `npm run dev:local` running; macOS, uses Quick Look
 for the PDFs; book covers need an internet connection). The school photos shot uploads
 made-up portraits (never real children) to the demo's photo day: the AI pictures in `video/photos/`
-(kept locally, see `video/README.md`), or drawings without them:
+(kept locally, see `video/README.md`), or drawings without them. The lost and found shot puts the
+pictures of `video/photos/found/` on the demo's found items (`scripts/found-photos.mjs`); without
+them the items keep their coloured tiles:
 
 ```bash
 npm run demo && node site/scripts/screenshots.mjs
