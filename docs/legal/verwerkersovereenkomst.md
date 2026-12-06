@@ -2,7 +2,7 @@
 
 <!-- Bron: deze repository. Pas dit document aan in dezelfde wijziging die de verwerking van persoonsgegevens verandert (zie CLAUDE.md, "Legal documents"). -->
 
-Versie van 5 december 2026.
+Versie van 6 december 2026.
 
 Deze overeenkomst legt vast hoe ITRW als verwerker persoonsgegevens verwerkt voor de school wanneer het Klasbak levert, de software voor scholen, zoals artikel 28 van de AVG (GDPR) vereist. Het is een ontwerp: velden tussen \[haken\] vult u in, en de DPO van de school of een jurist leest het na vóór ondertekening.
 
@@ -163,4 +163,4 @@ Opgemaakt in twee exemplaren te \[plaats\] op \[datum\]; elke partij erkent een 
 | Functie: \[functie\] | Functie: \[functie\]   |
 | Handtekening:        | Handtekening:          |
 
-Contactpersoon gegevensbescherming bij de school (DPO): \[naam, e-mail\]. Contactpersoon bij ITRW voor datalekken en vragen: \[naam\], tim@itrw.be, \[telefoon\].
+Contactpersoon gegevensbescherming bij de school (DPO): \[naam, e-mail\]. Contactpersoon bij ITRW voor datalekken en vragen: \[naam\], klasbak@itrw.be, \[telefoon\].

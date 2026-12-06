@@ -2,7 +2,7 @@
 
 <!-- Bron: deze repository. Pas dit document aan in dezelfde wijziging die de dienst verandert, zoals een nieuwe module (zie CLAUDE.md, "Legal documents"). -->
 
-Versie van 5 december 2026.
+Versie van 6 december 2026.
 
 ITRW levert de school Klasbak, de software voor scholen, als online dienst voor 10 euro per maand (exclusief btw), en 50 euro per schooljaar extra (exclusief btw) voor de module Schoolfoto’s, jaarlijks geïndexeerd; nieuwe functies of maatwerk gebeuren op offerte. De [verwerkersovereenkomst](verwerkersovereenkomst.md) is de bijlage bij deze overeenkomst. Het is een ontwerp: velden tussen \[haken\] vult u in, en een jurist leest het best na vóór ondertekening.
 
@@ -68,7 +68,7 @@ Wil de school iets dat de software nog niet kan, dan maakt ITRW op verzoek een o
 
 ## Artikel 7 – Ondersteuning en beschikbaarheid
 
-- Ondersteuning gebeurt per e-mail op tim@itrw.be, op schooldagen. ITRW antwoordt binnen twee werkdagen.
+- Ondersteuning gebeurt per e-mail op klasbak@itrw.be, op schooldagen. ITRW antwoordt binnen twee werkdagen.
 - Is een module helemaal onbruikbaar (bijvoorbeeld de uitleenbalie of de catalogus werkt niet, of ouders kunnen geen schoolfoto’s downloaden), dan begint ITRW zo snel mogelijk aan een oplossing, en uiterlijk de volgende werkdag.
 - ITRW streeft naar een beschikbaarheid van 99,5% per maand tijdens de schooluren. Dat is een inspanningsverbintenis, geen resultaatsverbintenis: de toepassing draait op de infrastructuur van Amazon Web Services en ITRW heeft geen invloed op storingen daar.
 - Gepland onderhoud gebeurt zoveel mogelijk buiten de schooluren. Als het langer dan een kwartier duurt, verwittigt ITRW de school vooraf.
