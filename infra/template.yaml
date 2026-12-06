@@ -803,7 +803,7 @@ Resources:
     Type: AWS::CloudWatch::Alarm
     Properties:
       AlarmDescription: >-
-        The API returned server errors. Open the dashboard and the "Errors and warnings" query in
+        The API returned server errors. Run scripts/status.sh and the "Errors and warnings" query in
         CloudWatch Logs Insights (docs/runbook.md).
       Namespace: AWS/ApiGateway
       MetricName: 5xx
@@ -900,41 +900,6 @@ Resources:
       TreatMissingData: breaching
       AlarmActions: [!Ref AlarmTopic]
       OKActions: [!Ref AlarmTopic]
-
-  # One page to see how the installation is doing (free: up to three dashboards per account).
-  Dashboard:
-    Type: AWS::CloudWatch::Dashboard
-    Properties:
-      DashboardName: !Sub klasbak-${Environment}
-      DashboardBody: !Sub
-        - |
-          {
-            "widgets": [
-              { "type": "text", "x": 0, "y": 0, "width": 24, "height": 2, "properties": { "markdown": "## Klasbak (${Environment})  \nAlarms go to the address in Parameter Store (/klasbak/alarm-email). What to do per alarm: docs/runbook.md in the repository." } },
-              { "type": "alarm", "x": 0, "y": 2, "width": 24, "height": 3, "properties": { "title": "Alarms", "alarms": [ "${ApiAlarm}", "${IndexerAlarm}", "${RetentionAlarm}", "${DlqAlarm}", "${ThrottlesAlarm}", "${RetentionRunAlarm}" ] } },
-              { "type": "metric", "x": 0, "y": 5, "width": 12, "height": 6, "properties": { "title": "API requests and errors", "region": "${AWS::Region}", "stat": "Sum", "period": 300, "metrics": [ [ "AWS/ApiGateway", "Count", "ApiId", "${HttpApi}", "Stage", "$default", { "label": "requests" } ], [ ".", "4xx", ".", ".", ".", ".", { "label": "4xx (refused, e.g. validation)" } ], [ ".", "5xx", ".", ".", ".", ".", { "label": "5xx (server errors)", "color": "#d62728" } ] ] } },
-              { "type": "metric", "x": 12, "y": 5, "width": 12, "height": 6, "properties": { "title": "API response time (ms)", "region": "${AWS::Region}", "period": 300, "metrics": [ [ "AWS/ApiGateway", "Latency", "ApiId", "${HttpApi}", "Stage", "$default", { "stat": "p50", "label": "median" } ], [ "...", { "stat": "p95", "label": "95th percentile" } ] ] } },
-              { "type": "metric", "x": 0, "y": 11, "width": 12, "height": 6, "properties": { "title": "Function errors and throttles", "region": "${AWS::Region}", "stat": "Sum", "period": 300, "metrics": [ [ { "expression": "SEARCH('{AWS/Lambda,FunctionName} MetricName=\"Errors\" klasbak-${Environment}', 'Sum', 300)", "label": "", "id": "errors" } ], [ "AWS/Lambda", "Throttles", { "label": "throttles" } ], [ "AWS/SQS", "ApproximateNumberOfMessagesVisible", "QueueName", "${DlqName}", { "stat": "Maximum", "label": "search index dead-letter queue" } ] ] } },
-              { "type": "metric", "x": 12, "y": 11, "width": 12, "height": 6, "properties": { "title": "Library activity per day", "region": "${AWS::Region}", "stat": "Sum", "period": 86400, "view": "bar", "metrics": [ [ { "expression": "SEARCH('{Klasbak,service} MetricName=\"LoanCreated\" OR MetricName=\"LoanReturned\" OR MetricName=\"LoanReturnedOverdue\" OR MetricName=\"TitleCreated\" OR MetricName=\"ReaderCreated\"', 'Sum', 86400)", "label": "", "id": "activity" } ] ] } },
-              { "type": "log", "x": 0, "y": 17, "width": 24, "height": 8, "properties": { "title": "Latest errors and warnings", "region": "${AWS::Region}", "view": "table", "query": "SOURCE '${CatalogLogs}' | SOURCE '${ReadersLogs}' | SOURCE '${CirculationLogs}' | SOURCE '${EquipmentLogs}' | SOURCE '${PhotosLogs}' | SOURCE '${LostFoundLogs}' | SOURCE '${StaffLogs}' | SOURCE '${RetentionLogs}' | SOURCE '${IndexerLogs}' | fields @timestamp, level, message, function_name, error.message, function_request_id | filter level in ['ERROR', 'WARN'] | sort @timestamp desc | limit 50" } }
-            ]
-          }
-        - ApiAlarm: !GetAtt ApiServerErrorsAlarm.Arn
-          IndexerAlarm: !GetAtt SearchIndexerErrorsAlarm.Arn
-          RetentionAlarm: !GetAtt RetentionErrorsAlarm.Arn
-          DlqAlarm: !GetAtt SearchIndexerDlqAlarm.Arn
-          ThrottlesAlarm: !GetAtt LambdaThrottlesAlarm.Arn
-          RetentionRunAlarm: !GetAtt RetentionNotRunningAlarm.Arn
-          DlqName: !GetAtt SearchIndexerDlq.QueueName
-          CatalogLogs: !Ref CatalogLogGroup
-          ReadersLogs: !Ref ReadersLogGroup
-          EquipmentLogs: !Ref EquipmentLogGroup
-          PhotosLogs: !Ref PhotosLogGroup
-          LostFoundLogs: !Ref LostFoundLogGroup
-          CirculationLogs: !Ref CirculationLogGroup
-          StaffLogs: !Ref StaffLogGroup
-          RetentionLogs: !Ref RetentionLogGroup
-          IndexerLogs: !Ref SearchIndexerLogGroup
 
   # Ready-made searches in CloudWatch Logs Insights (free to keep; a search costs fractions of a cent).
   ErrorsQuery:
@@ -1052,9 +1017,6 @@ Resources:
             - { SubscriptionType: EMAIL, Address: !Ref AlarmEmail }
 
 Outputs:
-  DashboardUrl:
-    Description: How the installation is doing (CloudWatch dashboard)
-    Value: !Sub https://${AWS::Region}.console.aws.amazon.com/cloudwatch/home?region=${AWS::Region}#dashboards/dashboard/klasbak-${Environment}
   AppUrl:
     Value: !If
       - HasCustomDomain

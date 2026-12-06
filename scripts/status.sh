@@ -40,7 +40,6 @@ sum() { # namespace metric dimensions... -> total over the last 24 hours
 
 echo "Klasbak ${env} — account ${account} — $(date '+%a %d %b %Y %H:%M')"
 echo "  App:       $(output AppUrl)"
-echo "  Dashboard: $(output DashboardUrl)"
 
 echo
 echo "Alarms"
