@@ -185,7 +185,7 @@ renew the certificate.
   npm run deploy:prod && scripts/deploy-web.sh prod
   ```
 
-## Following up: alarms, logs and the dashboard
+## Following up: alarms and logs
 
 How to know the library is doing well, and what to do when it isn't, is in
 [docs/runbook.md](docs/runbook.md). In short:
@@ -196,8 +196,7 @@ How to know the library is doing well, and what to do when it isn't, is in
 - **Weekly check:** `scripts/status.sh prod` prints the alarms, the last 24 hours (requests,
   errors, loans), whether the nightly job ran, the costs so far and the latest errors and warnings.
   It needs `jq`.
-- **Dashboard:** CloudWatch → Dashboards → `klasbak-prod` (link in the stack output
-  `DashboardUrl`), with ready-made searches under Logs Insights → Saved queries.
+- **Ready-made searches:** CloudWatch → Logs Insights → Saved queries, folder `klasbak-prod`.
 - **A user reports an error:** the app shows a reference ("referentie: abc12345") on unexpected
   errors; the saved query "Find an error by its reference" finds it.
 

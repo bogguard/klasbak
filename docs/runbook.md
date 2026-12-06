@@ -19,8 +19,7 @@ days in prod, 7 in dev.
 
 ## Routine
 
-- **Weekly, 5 minutes per installation:** `scripts/status.sh prod` (or the dashboard, see the stack's
-  `DashboardUrl` output). It shows the alarms, traffic, errors, the nightly job, costs and the latest
+- **Weekly, 5 minutes per installation:** `scripts/status.sh prod`. It shows the alarms, traffic, errors, the nightly job, costs and the latest
   warnings, and exits with an error when an alarm is on. Merge or close Dependabot pull requests.
 - **Monthly:** costs (the budget emails warn, `status.sh` shows the month so far); the "ISBN sources
   failing" query (a book source that keeps failing makes adding books harder); AWS Health notices.
@@ -53,7 +52,8 @@ Each alarm email has the alarm's description; the matching section is below.
 At least 5 requests ended in a server error (HTTP 5xx) within 5 minutes: users saw "Er ging iets mis
 bij ons" with a reference.
 
-1. Dashboard: is it one moment or ongoing, and which function has errors?
+1. `scripts/status.sh`, or CloudWatch → Alarms → the alarm's graph: is it one moment or ongoing,
+   and which function has errors?
 2. Logs Insights → saved query **"Errors and warnings"** (or `status.sh`): the error messages, with
    their reference (`function_request_id`).
 3. If a user gave a reference: query **"Find an error by its reference"**, replace `REFERENCE`.
@@ -89,7 +89,8 @@ On a new installation this alarm is on ("did not run") until the first night: th
 AWS refused to start more function instances (the account's concurrency limit, 1,000 by default; new
 accounts sometimes start lower). Users may have seen errors.
 
-1. Dashboard: which moment and how much traffic? A sudden peak can be misuse (the API also limits
+1. CloudWatch → Alarms → the alarm's graph, and Metrics → `AWS/ApiGateway`: which moment and how
+   much traffic? A sudden peak can be misuse (the API also limits
    traffic to 50 requests/second).
 2. Service Quotas → AWS Lambda → "Concurrent executions": ask for an increase if it's low.
 
@@ -100,8 +101,9 @@ volume, many requests (misuse), or resources created by hand outside the stack.
 
 ## Investigating
 
-- **Dashboard** `klasbak-<env>` (CloudWatch → Dashboards): alarms, requests and errors, response
-  times, errors per function, library activity per day, latest errors and warnings.
+- **`scripts/status.sh <env>`**: alarms, the last 24 hours, the nightly job, costs and the latest
+  errors and warnings. There is no CloudWatch dashboard (decision 044); for a graph, open the alarm
+  or CloudWatch → Metrics (`AWS/ApiGateway`, `AWS/Lambda`, `Klasbak`).
 - **Saved queries** (CloudWatch → Logs Insights → Saved queries, folder `klasbak-<env>`):
   "Errors and warnings", "Find an error by its reference", "Slow requests", "Requests per route and
   status", "ISBN sources failing".
