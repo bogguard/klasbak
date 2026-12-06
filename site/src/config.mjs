@@ -1,7 +1,7 @@
 // Everything about the offer that may change, in one place.
 export const config = {
   siteUrl: 'https://klasbak.itrw.be',
-  email: 'tim@itrw.be',
+  email: 'klasbak@itrw.be',
   price: '€10',
   // The source code; shown as soon as the repository is public.
   github: 'https://github.com/bogguard/klasbak',
