@@ -26,7 +26,7 @@ What Klasbak does and what's planned: first the school library, from cataloguing
 
 **Catalogue (staff)**
 
-- Create/edit titles: type (book, magazine, audio, video, game, score, other), title, authors, publisher, year, ISBN, language, subjects/tags, summary, cover image, reading level (AVI/ZIZO), age range.
+- Create/edit titles: type (book, comic, magazine, audio, video, game, score, other), title, authors, publisher, year, ISBN, language, subjects/tags, summary, cover image, reading level (AVI/ZIZO), age range.
 - ISBN lookup: scan or type an ISBN → fetch metadata + cover from open sources (Open Library, Google Books); manual entry as fallback.
 - Copies: barcode, collection/location, status (available, on loan, lost, damaged, withdrawn), acquisition date.
 - Collections (sub-collections per campus or class library).
