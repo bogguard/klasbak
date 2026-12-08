@@ -53,6 +53,7 @@
   },
   "types": {
     "book": "Book",
+    "comic": "Comic",
     "magazine": "Magazine",
     "audio": "Audio",
     "video": "Video",

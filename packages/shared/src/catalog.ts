@@ -3,6 +3,7 @@ import { isValidIsbn, toIsbn13 } from './isbn';
 
 export const TITLE_TYPES = [
   'book',
+  'comic',
   'magazine',
   'audio',
   'video',

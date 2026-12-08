@@ -4,6 +4,7 @@ import {
   Disc3,
   Film,
   Gamepad2,
+  MessageCircleMore,
   Music,
   Newspaper,
   Package,
@@ -13,6 +14,7 @@ import { useState } from 'react';
 
 const TYPE_ICONS: Record<TitleType, LucideIcon> = {
   book: BookOpen,
+  comic: MessageCircleMore,
   magazine: Newspaper,
   audio: Disc3,
   video: Film,

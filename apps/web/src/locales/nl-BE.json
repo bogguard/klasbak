@@ -53,6 +53,7 @@
   },
   "types": {
     "book": "Boek",
+    "comic": "Strip",
     "magazine": "Tijdschrift",
     "audio": "Audio",
     "video": "Video",
