@@ -8,13 +8,14 @@ import {
   TransactWriteCommand,
   UpdateCommand,
 } from '@aws-sdk/lib-dynamodb';
+import { accessFromGroups } from '@klasbak/shared';
 import { mockClient } from 'aws-sdk-client-mock';
 import { beforeEach, describe, expect, it } from 'vitest';
 import type { Actor } from '../lib/auth';
 import { addExchangeBooks, getExchange, returnExchange } from './service';
 
 const ddb = mockClient(DynamoDBDocumentClient);
-const librarian: Actor = { userId: 'lib-1', roles: ['librarian'] };
+const librarian: Actor = { userId: 'lib-1', access: accessFromGroups(['library:manage']) };
 const exchange = {
   pk: 'EXCHANGE',
   sk: 'X1',

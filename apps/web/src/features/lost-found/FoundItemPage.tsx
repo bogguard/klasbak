@@ -14,6 +14,7 @@ import { useTranslation } from 'react-i18next';
 import { Link, useNavigate, useParams } from 'react-router';
 import { Button, Skeleton, StatusMessage, useErrorMessage } from '../../components/ui/Feedback';
 import { Alert } from '../../components/ui/Form';
+import { useCan } from '../../lib/auth';
 import { formatDate, formatTimestampDate } from '../../lib/format';
 import {
   useDeleteFoundItem,
@@ -40,6 +41,7 @@ const smallAction =
 export function FoundItemPage() {
   const { t } = useTranslation();
   const { id = '' } = useParams();
+  const manage = useCan('lostFound', 'manage');
   const query = useFoundItem(id);
   const errorMessage = useErrorMessage();
 
@@ -71,17 +73,23 @@ export function FoundItemPage() {
     <div className="max-w-3xl space-y-8">
       {back}
       <div className="grid gap-6 sm:grid-cols-[minmax(0,16rem)_1fr]">
-        <ItemPhoto item={item} />
+        {manage ? <ItemPhoto item={item} /> : <FoundItemPhoto item={item} size="large" />}
         <Summary item={item} />
       </div>
-      <StatusActions item={item} />
-      <section aria-labelledby="found-item-details" className="space-y-4">
-        <h2 id="found-item-details" className="text-xl font-semibold">
-          {t('lostFound.item.details')}
-        </h2>
-        <Details item={item} />
-      </section>
-      <DeleteItem item={item} />
+      {manage ? (
+        <>
+          <StatusActions item={item} />
+          <section aria-labelledby="found-item-details" className="space-y-4">
+            <h2 id="found-item-details" className="text-xl font-semibold">
+              {t('lostFound.item.details')}
+            </h2>
+            <Details item={item} />
+          </section>
+          <DeleteItem item={item} />
+        </>
+      ) : (
+        item.note && <p className="whitespace-pre-line">{item.note}</p>
+      )}
     </div>
   );
 }

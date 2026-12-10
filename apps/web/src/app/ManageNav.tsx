@@ -1,11 +1,4 @@
-import {
-  EQUIPMENT_ROLES,
-  LOST_FOUND_ROLES,
-  PHOTO_ROLES,
-  STAFF_ROLES,
-  type LibrarySettings,
-  type Role,
-} from '@klasbak/shared';
+import { can, type Access, type Level, type LibrarySettings, type Module } from '@klasbak/shared';
 import {
   ArrowLeftRight,
   BarChart3,
@@ -28,7 +21,13 @@ import { Link, NavLink, useLocation } from 'react-router';
 import { useSettings } from '../features/circulation/api';
 import { useAuth } from '../lib/auth';
 
-type Tab = { to: string; key: string; icon: typeof Users; roles: readonly Role[]; end?: boolean };
+type Tab = {
+  to: string;
+  key: string;
+  icon: typeof Users;
+  visibleTo: (access: Access) => boolean;
+  end?: boolean;
+};
 
 type Section = {
   key: 'library' | 'equipment' | 'photos' | 'lostFound' | 'school';
@@ -40,7 +39,11 @@ type Section = {
   tabs: Tab[];
 };
 
-const ADMIN: readonly Role[] = ['admin'];
+const who =
+  <M extends Module>(module: M, level: Level<M>) =>
+  (access: Access) =>
+    can(access, module, level);
+const admins = (access: Access) => access.admin;
 
 /*
  * Two levels: the sections (each module, and the school's own settings) and the tabs of the
@@ -52,12 +55,28 @@ const sections: Section[] = [
     icon: Library,
     owns: /^\/manage(\/(desk|loans|titles|exchanges|labels|statistics)(\/|$)|\/?$)/,
     tabs: [
-      { to: '/manage/desk', key: 'desk', icon: ScanBarcode, roles: STAFF_ROLES },
-      { to: '/manage/loans', key: 'loans', icon: ClipboardList, roles: STAFF_ROLES },
-      { to: '/manage', key: 'collection', icon: BookCopy, roles: STAFF_ROLES, end: true },
-      { to: '/manage/exchanges', key: 'exchanges', icon: ArrowLeftRight, roles: STAFF_ROLES },
-      { to: '/manage/labels', key: 'labels', icon: Tags, roles: STAFF_ROLES },
-      { to: '/manage/statistics', key: 'statistics', icon: BarChart3, roles: STAFF_ROLES },
+      { to: '/manage/desk', key: 'desk', icon: ScanBarcode, visibleTo: who('library', 'manage') },
+      { to: '/manage/loans', key: 'loans', icon: ClipboardList, visibleTo: who('library', 'view') },
+      {
+        to: '/manage',
+        key: 'collection',
+        icon: BookCopy,
+        visibleTo: who('library', 'manage'),
+        end: true,
+      },
+      {
+        to: '/manage/exchanges',
+        key: 'exchanges',
+        icon: ArrowLeftRight,
+        visibleTo: who('library', 'view'),
+      },
+      { to: '/manage/labels', key: 'labels', icon: Tags, visibleTo: who('library', 'manage') },
+      {
+        to: '/manage/statistics',
+        key: 'statistics',
+        icon: BarChart3,
+        visibleTo: who('library', 'view'),
+      },
     ],
   },
   {
@@ -65,14 +84,23 @@ const sections: Section[] = [
     icon: Laptop,
     module: 'equipment',
     owns: /^\/manage\/equipment(\/|$)/,
-    tabs: [{ to: '/manage/equipment', key: 'equipment', icon: Laptop, roles: EQUIPMENT_ROLES }],
+    tabs: [
+      {
+        to: '/manage/equipment',
+        key: 'equipment',
+        icon: Laptop,
+        visibleTo: who('equipment', 'view'),
+      },
+    ],
   },
   {
     key: 'photos',
     icon: Camera,
     module: 'photos',
     owns: /^\/manage\/photos(\/|$)/,
-    tabs: [{ to: '/manage/photos', key: 'photos', icon: Camera, roles: PHOTO_ROLES }],
+    tabs: [
+      { to: '/manage/photos', key: 'photos', icon: Camera, visibleTo: who('photos', 'upload') },
+    ],
   },
   {
     key: 'lostFound',
@@ -80,7 +108,12 @@ const sections: Section[] = [
     module: 'lostFound',
     owns: /^\/manage\/lost-found(\/|$)/,
     tabs: [
-      { to: '/manage/lost-found', key: 'lostFound', icon: PackageSearch, roles: LOST_FOUND_ROLES },
+      {
+        to: '/manage/lost-found',
+        key: 'lostFound',
+        icon: PackageSearch,
+        visibleTo: who('lostFound', 'view'),
+      },
     ],
   },
   {
@@ -88,22 +121,22 @@ const sections: Section[] = [
     icon: School,
     owns: /^\/manage\/(readers|settings|staff)(\/|$)/,
     tabs: [
-      { to: '/manage/readers', key: 'readers', icon: Users, roles: STAFF_ROLES },
-      { to: '/manage/settings', key: 'settings', icon: Settings2, roles: ADMIN },
-      { to: '/manage/staff', key: 'staff', icon: UserCog, roles: ADMIN },
+      { to: '/manage/readers', key: 'readers', icon: Users, visibleTo: who('library', 'view') },
+      { to: '/manage/settings', key: 'settings', icon: Settings2, visibleTo: admins },
+      { to: '/manage/staff', key: 'staff', icon: UserCog, visibleTo: admins },
     ],
   },
 ];
 
 /** The sections this person can use, each with the tabs they may see. */
 export function useManageSections() {
-  const roles = useAuth().session?.roles ?? [];
+  const access = useAuth().session?.access;
   const modules = useSettings().data?.modules;
   return sections
     .filter((section) => !section.module || (modules?.[section.module] ?? false))
     .map((section) => ({
       ...section,
-      tabs: section.tabs.filter((tab) => tab.roles.some((role) => roles.includes(role))),
+      tabs: section.tabs.filter((tab) => access && tab.visibleTo(access)),
     }))
     .filter((section) => section.tabs.length > 0);
 }

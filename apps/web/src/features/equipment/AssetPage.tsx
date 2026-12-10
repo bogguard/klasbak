@@ -7,7 +7,7 @@ import {
   type Assignment,
 } from '@klasbak/shared';
 import { ArrowLeft, Save, Tags, TriangleAlert, Undo2, UserRoundCheck } from 'lucide-react';
-import { useState, type FormEvent } from 'react';
+import { useState, type FormEvent, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router';
 import {
@@ -18,7 +18,7 @@ import {
   useErrorMessage,
 } from '../../components/ui/Feedback';
 import { Alert, Field, inputHeight } from '../../components/ui/Form';
-import { useIsLibraryStaff } from '../../lib/auth';
+import { useCan } from '../../lib/auth';
 import { formatDate, formatTimestampDate } from '../../lib/format';
 import { useAsset, useAssignAsset, useRecipients, useReturnAsset, useUpdateAsset } from './api';
 import { assetDetails, AssetFields, type AssetFieldValues } from './AssetFields';
@@ -28,6 +28,7 @@ import { ReaderPicker, readerSummaryLabel } from '../readers/ReaderPicker';
 export function AssetPage() {
   const { t } = useTranslation();
   const { id = '' } = useParams();
+  const manage = useCan('equipment', 'manage');
   const detail = useAsset(id);
   const errorMessage = useErrorMessage();
 
@@ -65,36 +66,38 @@ export function AssetPage() {
           <AssetStatusBadge asset={asset} />
           <span className="font-mono text-muted">{asset.barcode}</span>
         </p>
-        <Link
-          to={`/manage/equipment/labels?id=${asset.id}`}
-          className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-accent underline underline-offset-4"
-        >
-          <Tags className="size-4" aria-hidden="true" />
-          {t('equipment.labels.printOne')}
-        </Link>
+        {manage && (
+          <Link
+            to={`/manage/equipment/labels?id=${asset.id}`}
+            className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-accent underline underline-offset-4"
+          >
+            <Tags className="size-4" aria-hidden="true" />
+            {t('equipment.labels.printOne')}
+          </Link>
+        )}
       </header>
 
       {asset.holder ? (
-        <TakeBack asset={asset} />
+        <Holder asset={asset}>{manage && <TakeBack assetId={asset.id} />}</Holder>
       ) : (
-        asset.status === 'available' && <HandOut assetId={asset.id} />
+        manage && asset.status === 'available' && <HandOut assetId={asset.id} />
       )}
 
       <section aria-labelledby="asset-details" className="space-y-4">
         <h2 id="asset-details" className="text-xl font-semibold">
           {t('equipment.details')}
         </h2>
-        <AssetDetails asset={asset} />
+        {manage ? <AssetDetails asset={asset} /> : <AssetFacts asset={asset} />}
       </section>
 
-      <History history={history} />
+      {manage && <History history={history} />}
     </div>
   );
 }
 
-/** The reader's page belongs to the library: an equipment manager just sees the name. */
+/** The reader's page belongs to the library: without access to it you just see the name. */
 function ReaderLink({ readerId, children }: { readerId: string; children: string }) {
-  if (!useIsLibraryStaff()) return children;
+  if (!useCan('library', 'view')) return children;
   return (
     <Link to={`/manage/readers/${readerId}`} className="hover:text-accent hover:underline">
       {children}
@@ -102,11 +105,8 @@ function ReaderLink({ readerId, children }: { readerId: string; children: string
   );
 }
 
-function TakeBack({ asset }: { asset: Asset }) {
+function Holder({ asset, children }: { asset: Asset; children: ReactNode }) {
   const { t, i18n } = useTranslation();
-  const takeBack = useReturnAsset(asset.id);
-  const errorMessage = useErrorMessage();
-  const [state, setState] = useState<'available' | 'repair' | 'lost'>('available');
   const holder = asset.holder;
   if (!holder) return null;
 
@@ -131,6 +131,19 @@ function TakeBack({ asset }: { asset: Asset }) {
           {isAssetOverdue(asset, localDate()) && <Badge tone="danger">{t('loans.late')}</Badge>}
         </p>
       </div>
+      {children}
+    </section>
+  );
+}
+
+function TakeBack({ assetId }: { assetId: string }) {
+  const { t } = useTranslation();
+  const takeBack = useReturnAsset(assetId);
+  const errorMessage = useErrorMessage();
+  const [state, setState] = useState<'available' | 'repair' | 'lost'>('available');
+
+  return (
+    <>
       <div className="flex flex-wrap items-end gap-3">
         <Field label={t('equipment.holder.condition')}>
           {(props) => (
@@ -152,7 +165,30 @@ function TakeBack({ asset }: { asset: Asset }) {
         </Button>
       </div>
       {takeBack.isError && <Alert tone="danger">{errorMessage(takeBack.error)}</Alert>}
-    </section>
+    </>
+  );
+}
+
+/** The details to read, for who may look but not change them. */
+function AssetFacts({ asset }: { asset: Asset }) {
+  const { t, i18n } = useTranslation();
+  const date = (value?: string) => value && formatDate(value, i18n.language);
+  const facts = [
+    [t('equipment.location'), asset.location],
+    [t('equipment.form.serialNumber'), asset.serialNumber],
+    [t('equipment.form.purchasedOn'), date(asset.purchasedOn)],
+    [t('equipment.form.warrantyUntil'), date(asset.warrantyUntil)],
+    [t('equipment.form.note'), asset.note],
+  ] as const;
+  return (
+    <dl className="grid gap-4 sm:grid-cols-2">
+      {facts.map(([label, value]) => (
+        <div key={label}>
+          <dt className="text-sm text-muted">{label}</dt>
+          <dd className="whitespace-pre-line">{value ?? '—'}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 

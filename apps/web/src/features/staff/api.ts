@@ -1,7 +1,7 @@
 import type {
+  Access,
   CreateStaffRequest,
   StaffMember,
-  StaffRole,
   TemporaryCredentials,
 } from '@klasbak/shared';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -40,7 +40,7 @@ export function useCreateStaff() {
 export function useUpdateStaff() {
   const api = useAuthorizedApi();
   return useStaffMutation(
-    ({ username, ...changes }: { username: string; role?: StaffRole; enabled?: boolean }) =>
+    ({ username, ...changes }: { username: string; access?: Access; enabled?: boolean }) =>
       api<StaffMember>(`/api/staff/${encodeURIComponent(username)}`, {
         method: 'PATCH',
         body: changes,

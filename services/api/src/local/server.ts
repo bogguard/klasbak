@@ -4,7 +4,6 @@ import { serveStatic } from '@hono/node-server/serve-static';
 import { readFile } from 'node:fs/promises';
 import { Hono } from 'hono';
 import type { LambdaEvent } from 'hono/aws-lambda';
-import { ROLES, type Role } from '../lib/auth';
 import { app as catalog } from '../catalog/handler';
 import { app as circulation } from '../circulation/handler';
 import { app as equipment } from '../equipment/handler';
@@ -20,7 +19,7 @@ import { ensureLocalTable, migrateLocalData } from './table';
 /*
  * Local development server. It runs the same Hono apps as the Lambdas and stands in for
  * what AWS does around them:
- *   - API Gateway's JWT authorizer → a dev sign-in: "Authorization: Dev <role>"
+ *   - API Gateway's JWT authorizer → a dev sign-in: "Authorization: Dev <groups>"
  *   - the DynamoDB stream + indexer Lambda → rebuild the search index after each change
  *   - S3 + CloudFront → serve /search, /covers, /branding, /lost-found and /config.json from disk
  *   - signed links to the photos bucket → /local-photos, a folder on disk (no checks: local only)
@@ -32,15 +31,19 @@ const publicDir = process.env.LOCAL_PUBLIC_DIR ?? '.local/public';
 const photosDir = process.env.LOCAL_PHOTOS_DIR ?? '.local/photos';
 
 function fakeEvent(authorization: string | undefined): { event: LambdaEvent } {
-  const role = authorization?.match(/^Dev (\w+)$/)?.[1] as Role | undefined;
-  const authorizer =
-    role && ROLES.includes(role)
-      ? {
-          jwt: {
-            claims: { sub: `dev-${role}`, username: `dev-${role}`, 'cognito:groups': `[${role}]` },
+  // One or more access groups: "admin", or "library:manage,photos:upload".
+  const groups = authorization?.match(/^Dev ([\w:,]+)$/)?.[1];
+  const authorizer = groups
+    ? {
+        jwt: {
+          claims: {
+            sub: `dev-${groups}`,
+            username: `dev-${groups}`,
+            'cognito:groups': `[${groups}]`,
           },
-        }
-      : undefined;
+        },
+      }
+    : undefined;
   return {
     event: {
       requestContext: { requestId: crypto.randomUUID(), authorizer },

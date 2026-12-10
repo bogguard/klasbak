@@ -294,7 +294,7 @@ export default {
           items: [
             {
               title: 'Create a photo day',
-              text: 'An administrator creates a photo day under Management → School photos. Mark straight away who **may not be photographed**: those children are skipped.',
+              text: 'Whoever manages the school photos creates a photo day under Management → School photos. Mark straight away who **may not be photographed**: those children are skipped.',
             },
             {
               title: 'Print the class lists',
@@ -314,14 +314,14 @@ export default {
             },
             {
               title: 'Open up and print slips',
-              text: 'An administrator picks until when parents can download (30 days by default, at the latest 31 August) and prints the slips per class. Parents scan the QR code and save the original photos. Afterwards everything is deleted.',
+              text: 'Whoever manages the school photos picks until when parents can download (30 days by default, at the latest 31 August) and prints the slips per class. Parents scan the QR code and save the original photos. Afterwards everything is deleted.',
             },
           ],
         },
         {
           type: 'tip',
           title: 'A photographer or a parent helping?',
-          text: 'Give them their own account with the **Photographer** role. They can upload and sort photos, but don’t see codes and can’t open anything to parents.',
+          text: 'Give them their own account with the access **School photos: upload**. They can upload and sort photos, but don’t see codes and can’t open anything to parents.',
         },
       ],
     },

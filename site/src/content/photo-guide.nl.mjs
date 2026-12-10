@@ -297,7 +297,7 @@ export default {
           items: [
             {
               title: 'Fotodag aanmaken',
-              text: 'Een beheerder maakt in Beheer → Schoolfoto’s een fotodag aan. Duid meteen aan wie **niet op de foto mag**: die kinderen slaan we over.',
+              text: 'Wie de schoolfoto’s beheert, maakt in Beheer → Schoolfoto’s een fotodag aan. Duid meteen aan wie **niet op de foto mag**: die kinderen slaan we over.',
             },
             {
               title: 'Klaslijsten afdrukken',
@@ -317,14 +317,14 @@ export default {
             },
             {
               title: 'Openzetten en strookjes',
-              text: 'Een beheerder kiest tot wanneer ouders kunnen downloaden (standaard 30 dagen, ten laatste 31 augustus) en drukt per klas de strookjes af. Ouders scannen de QR-code en bewaren de originele foto’s. Daarna wordt alles gewist.',
+              text: 'Wie de schoolfoto’s beheert, kiest tot wanneer ouders kunnen downloaden (standaard 30 dagen, ten laatste 31 augustus) en drukt per klas de strookjes af. Ouders scannen de QR-code en bewaren de originele foto’s. Daarna wordt alles gewist.',
             },
           ],
         },
         {
           type: 'tip',
           title: 'Een fotograaf of een ouder die helpt?',
-          text: 'Geef die een eigen account met de rol **Fotograaf**. Die kan foto’s opladen en sorteren, maar ziet geen codes en zet niets open voor de ouders.',
+          text: 'Geef die een eigen account met de toegang **Schoolfoto’s: opladen**. Die kan foto’s opladen en sorteren, maar ziet geen codes en zet niets open voor de ouders.',
         },
       ],
     },

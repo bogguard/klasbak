@@ -2,7 +2,7 @@
 
 <!-- Bron: deze repository. Pas dit document aan in dezelfde wijziging die de dienst verandert, zoals een nieuwe module (zie CLAUDE.md, "Legal documents"). -->
 
-Versie van 6 december 2026.
+Versie van 10 december 2026.
 
 ITRW levert de school Klasbak, de software voor scholen, als online dienst voor 10 euro per maand (exclusief btw), en 50 euro per schooljaar extra (exclusief btw) voor de module Schoolfoto’s, jaarlijks geïndexeerd; nieuwe functies of maatwerk gebeuren op offerte. De [verwerkersovereenkomst](verwerkersovereenkomst.md) is de bijlage bij deze overeenkomst. Het is een ontwerp: velden tussen \[haken\] vult u in, en een jurist leest het best na vóór ondertekening.
 
@@ -78,7 +78,7 @@ Wil de school iets dat de software nog niet kan, dan maakt ITRW op verzoek een o
 De school:
 
 - duidt een contactpersoon aan voor Klasbak en meldt het als die verandert;
-- beheert zelf wie toegang krijgt (beheerders, bibliothecarissen, materiaalbeheerders en fotografen) en trekt de toegang in van wie de school verlaat;
+- bepaalt zelf wie toegang krijgt, tot welke modules, en of die ze alleen bekijkt of ook beheert, en trekt de toegang in van wie de school verlaat;
 - zorgt dat medewerkers met een account de tweestapsverificatie gebruiken en hun aanmeldgegevens niet delen;
 - is verantwoordelijk voor de juistheid van de gegevens die ze invoert, en voor het informeren van leerlingen en ouders over de verwerking van hun gegevens;
 - voor schoolfoto’s: zorgt voor een rechtsgrond (zoals de toestemming van ouders), duidt in de software aan welke leerlingen niet gefotografeerd mogen worden, en maakt zelf afspraken met een fotograaf die ze inhuurt;

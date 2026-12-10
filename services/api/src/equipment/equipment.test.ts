@@ -6,7 +6,7 @@ import {
   TransactWriteCommand,
   UpdateCommand,
 } from '@aws-sdk/lib-dynamodb';
-import type { Asset } from '@klasbak/shared';
+import { accessFromGroups, type Asset } from '@klasbak/shared';
 import { mockClient } from 'aws-sdk-client-mock';
 import type { LambdaEvent } from 'hono/aws-lambda';
 import { beforeEach, describe, expect, it } from 'vitest';
@@ -22,7 +22,7 @@ import {
 } from './service';
 
 const ddb = mockClient(DynamoDBDocumentClient);
-const actor = { userId: 'u1', roles: ['equipment' as const] };
+const actor = { userId: 'u1', access: accessFromGroups(['equipment:manage']) };
 const now = new Date('2026-11-05T09:00:00Z');
 const details = { kind: 'Chromebook', name: 'Acer 314' };
 

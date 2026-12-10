@@ -16,6 +16,7 @@ import {
   StatusMessage,
   useErrorMessage,
 } from '../../components/ui/Feedback';
+import { useCan } from '../../lib/auth';
 import { formatDate } from '../../lib/format';
 import { useAssets } from './api';
 import { findByCode, matchesSearch, matchesStatus, suggestions, summariseStock } from './stock';
@@ -39,6 +40,7 @@ export function AssetStatusBadge({ asset }: { asset: Asset }) {
 /** The school's stock: how much of each kind, and where every item is. */
 export function EquipmentPage() {
   const { t } = useTranslation();
+  const manage = useCan('equipment', 'manage');
   const assets = useAssets();
   const errorMessage = useErrorMessage();
   const navigate = useNavigate();
@@ -92,22 +94,24 @@ export function EquipmentPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-3xl font-semibold tracking-tight">{t('equipment.heading')}</h1>
-        <div className="flex flex-wrap gap-2">
-          <Link
-            to="/manage/equipment/labels"
-            className={`${linkButton} border border-line bg-surface hover:bg-surface-sunken`}
-          >
-            <Tags className="size-4" aria-hidden="true" />
-            {t('equipment.labels.link', { count: labelsWaiting })}
-          </Link>
-          <Link
-            to="/manage/equipment/new"
-            className={`${linkButton} bg-accent text-accent-ink hover:opacity-90`}
-          >
-            <Plus className="size-4" aria-hidden="true" />
-            {t('equipment.add')}
-          </Link>
-        </div>
+        {manage && (
+          <div className="flex flex-wrap gap-2">
+            <Link
+              to="/manage/equipment/labels"
+              className={`${linkButton} border border-line bg-surface hover:bg-surface-sunken`}
+            >
+              <Tags className="size-4" aria-hidden="true" />
+              {t('equipment.labels.link', { count: labelsWaiting })}
+            </Link>
+            <Link
+              to="/manage/equipment/new"
+              className={`${linkButton} bg-accent text-accent-ink hover:opacity-90`}
+            >
+              <Plus className="size-4" aria-hidden="true" />
+              {t('equipment.add')}
+            </Link>
+          </div>
+        )}
       </div>
 
       {assets.isPending ? (
@@ -120,7 +124,7 @@ export function EquipmentPage() {
         />
       ) : all.length === 0 ? (
         <StatusMessage icon={<Laptop className="size-6" />} title={t('equipment.empty.title')}>
-          {t('equipment.empty.hint')}
+          {manage && t('equipment.empty.hint')}
         </StatusMessage>
       ) : (
         <>

@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { CameraScanner } from '../../components/CameraScanner';
 import { Badge, Button, useErrorMessage } from '../../components/ui/Feedback';
+import { useCan } from '../../lib/auth';
 import { cameraAvailable } from '../../lib/barcodeScanner';
 import { useConfig } from '../../lib/config';
 import { daysBetween, formatDate } from '../../lib/format';
@@ -19,6 +20,7 @@ const SHOW_FOR_MS = 20_000;
  */
 export function MyBooksPage() {
   const { t, i18n } = useTranslation();
+  const manage = useCan('library', 'manage');
   const { libraryName, logoKey } = useConfig();
   const lookUp = useMyBooks();
   const errorMessage = useErrorMessage();
@@ -191,7 +193,7 @@ export function MyBooksPage() {
 
       <footer className="flex justify-end px-6 py-4">
         <Link
-          to="/manage/desk"
+          to={manage ? '/manage/desk' : '/manage'}
           className="inline-flex min-h-11 items-center gap-2 text-sm text-muted hover:text-ink"
         >
           <LogOut className="size-4" aria-hidden="true" />

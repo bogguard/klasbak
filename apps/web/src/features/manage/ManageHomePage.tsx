@@ -1,24 +1,17 @@
-import { Plus } from 'lucide-react';
+import { Plus, TriangleAlert } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link, Navigate } from 'react-router';
-import { useAuth, useIsLibraryStaff } from '../../lib/auth';
+import { NoAccess } from '../../app/NoAccess';
+import { useManageSections } from '../../app/ManageNav';
+import { Button, Skeleton, StatusMessage, useErrorMessage } from '../../components/ui/Feedback';
+import { useCan } from '../../lib/auth';
 import { SearchPage } from '../catalog/SearchPage';
+import { useSettings } from '../circulation/api';
 
 /** The staff starting point: find a title to manage, or add a new one. */
 export function ManageHomePage() {
   const { t } = useTranslation();
-  const isLibraryStaff = useIsLibraryStaff();
-  const roles = useAuth().session?.roles ?? [];
-  // The ICT coordinator starts at the stock, the photographer at the photo days, the reception
-  // at the lost and found.
-  if (!isLibraryStaff) {
-    const start = roles.includes('photographer')
-      ? '/manage/photos'
-      : roles.includes('lostfound')
-        ? '/manage/lost-found'
-        : '/manage/equipment';
-    return <Navigate to={start} replace />;
-  }
+  if (!useCan('library', 'manage')) return <FirstPage />;
   return (
     <SearchPage
       heading={t('manage.heading')}
@@ -34,4 +27,25 @@ export function ManageHomePage() {
       }
     />
   );
+}
+
+/** Everyone else starts at the first page of their menu: the stock, the photo days, the loans… */
+function FirstPage() {
+  const { t } = useTranslation();
+  const settings = useSettings();
+  const errorMessage = useErrorMessage();
+  const start = useManageSections()[0]?.tabs[0]?.to;
+  if (start) return <Navigate to={start} replace />;
+  if (settings.isPending) return <Skeleton className="h-40 w-full" />;
+  if (settings.isError) {
+    return (
+      <StatusMessage
+        icon={<TriangleAlert className="size-6" />}
+        title={errorMessage(settings.error)}
+        action={<Button onClick={() => void settings.refetch()}>{t('errors.retry')}</Button>}
+      />
+    );
+  }
+  // Their only module is switched off.
+  return <NoAccess>{t('errors.MODULE_OFF')}</NoAccess>;
 }

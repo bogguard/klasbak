@@ -1,12 +1,12 @@
 import {
+  AccessSchema,
   CreateStaffRequestSchema,
-  STAFF_MEMBER_ROLES,
+  type Access,
   type StaffMember,
-  type StaffRole,
   type TemporaryCredentials,
 } from '@klasbak/shared';
 import { Copy, KeyRound, ShieldOff, TriangleAlert, UserPlus } from 'lucide-react';
-import { useState, type FormEvent } from 'react';
+import { Fragment, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   Badge,
@@ -18,9 +18,11 @@ import {
 import { Alert, Field, inputHeight } from '../../components/ui/Form';
 import { AdminOnly } from '../../app/AdminOnly';
 import { useAuth } from '../../lib/auth';
+import { AccessFields } from './AccessFields';
+import { useAccessLabels } from './accessLabels';
 import { useCreateStaff, useResetMfa, useResetPassword, useStaff, useUpdateStaff } from './api';
 
-/** Admins add and manage the people who run the library. */
+/** Admins add colleagues and decide which modules each may see or manage (decision 045). */
 export function StaffPage() {
   return (
     <AdminOnly>
@@ -73,6 +75,8 @@ function StaffTable({
 }) {
   const { t } = useTranslation();
   const { session } = useAuth();
+  const accessLabels = useAccessLabels();
+  const [editing, setEditing] = useState<string>();
   const update = useUpdateStaff();
   const resetPassword = useResetPassword();
   const resetMfa = useResetMfa();
@@ -92,7 +96,7 @@ function StaffTable({
                 {t('staff.name')}
               </th>
               <th scope="col" className="px-4 py-3 font-medium">
-                {t('staff.role')}
+                {t('access.label')}
               </th>
               <th scope="col" className="px-4 py-3 font-medium">
                 {t('staff.status')}
@@ -106,108 +110,124 @@ function StaffTable({
             {members.map((member) => {
               const self = member.username === session?.username;
               return (
-                <tr key={member.username} className={member.enabled ? undefined : 'text-muted'}>
-                  <td className="px-4 py-3">
-                    <p className="font-medium">
-                      {member.name ?? member.username}
-                      {self && <span className="font-normal text-muted"> ({t('staff.you')})</span>}
-                    </p>
-                    <p className="text-muted">
-                      <span className="font-mono">{member.username}</span>
-                      {member.email && ` · ${member.email}`}
-                    </p>
-                  </td>
-                  <td className="px-4 py-3">
-                    <select
-                      aria-label={t('staff.roleOf', { name: member.name ?? member.username })}
-                      value={member.role}
-                      disabled={self || update.isPending}
-                      onChange={(e) =>
-                        update.mutate({
-                          username: member.username,
-                          role: e.target.value as StaffRole,
-                        })
-                      }
-                      className={`${inputHeight} rounded-lg border border-line bg-surface px-3 disabled:opacity-60`}
-                    >
-                      {STAFF_MEMBER_ROLES.map((role) => (
-                        <option key={role} value={role}>
-                          {t(`roles.${role}`)}
-                        </option>
-                      ))}
-                    </select>
-                  </td>
-                  <td className="space-x-1 px-4 py-3">
-                    {!member.enabled ? (
-                      <Badge tone="danger">{t('staff.disabled')}</Badge>
-                    ) : member.status === 'invited' ? (
-                      <Badge tone="warning">{t('staff.invited')}</Badge>
-                    ) : (
-                      <Badge tone="success">{t('staff.active')}</Badge>
-                    )}
-                    {member.enabled && member.status === 'active' && !member.mfaEnabled && (
-                      <Badge tone="warning">{t('staff.noMfa')}</Badge>
-                    )}
-                  </td>
-                  <td className="px-4 py-2">
-                    {!self && (
-                      <div className="flex flex-wrap justify-end gap-2">
-                        <Button
-                          variant="secondary"
-                          disabled={resetPassword.isPending}
-                          onClick={() => {
-                            if (
-                              !window.confirm(
-                                t('staff.confirmPassword', {
-                                  name: member.name ?? member.username,
-                                }),
-                              )
-                            )
-                              return;
-                            resetPassword.mutate(member.username, { onSuccess: onCredentials });
-                          }}
+                <Fragment key={member.username}>
+                  <tr className={member.enabled ? undefined : 'text-muted'}>
+                    <td className="px-4 py-3">
+                      <p className="font-medium">
+                        {member.name ?? member.username}
+                        {self && (
+                          <span className="font-normal text-muted"> ({t('staff.you')})</span>
+                        )}
+                      </p>
+                      <p className="text-muted">
+                        <span className="font-mono">{member.username}</span>
+                        {member.email && ` · ${member.email}`}
+                      </p>
+                    </td>
+                    <td className="px-4 py-3">
+                      <div className="flex flex-wrap items-center gap-1">
+                        {accessLabels(member.access).map((label) => (
+                          <Badge key={label}>{label}</Badge>
+                        ))}
+                      </div>
+                      {!self && (
+                        <button
+                          type="button"
+                          aria-expanded={editing === member.username}
+                          aria-label={t('access.changeFor', {
+                            name: member.name ?? member.username,
+                          })}
+                          onClick={() =>
+                            setEditing(editing === member.username ? undefined : member.username)
+                          }
+                          className="min-h-11 text-sm font-medium text-accent underline underline-offset-4"
                         >
-                          <KeyRound className="size-4" aria-hidden="true" />
-                          {t('staff.newPassword')}
-                        </Button>
-                        {member.mfaEnabled && (
+                          {t('access.change')}
+                        </button>
+                      )}
+                    </td>
+                    <td className="space-x-1 px-4 py-3">
+                      {!member.enabled ? (
+                        <Badge tone="danger">{t('staff.disabled')}</Badge>
+                      ) : member.status === 'invited' ? (
+                        <Badge tone="warning">{t('staff.invited')}</Badge>
+                      ) : (
+                        <Badge tone="success">{t('staff.active')}</Badge>
+                      )}
+                      {member.enabled && member.status === 'active' && !member.mfaEnabled && (
+                        <Badge tone="warning">{t('staff.noMfa')}</Badge>
+                      )}
+                    </td>
+                    <td className="px-4 py-2">
+                      {!self && (
+                        <div className="flex flex-wrap justify-end gap-2">
                           <Button
                             variant="secondary"
-                            disabled={resetMfa.isPending}
+                            disabled={resetPassword.isPending}
                             onClick={() => {
                               if (
-                                window.confirm(
-                                  t('staff.confirmMfa', { name: member.name ?? member.username }),
+                                !window.confirm(
+                                  t('staff.confirmPassword', {
+                                    name: member.name ?? member.username,
+                                  }),
                                 )
-                              ) {
-                                resetMfa.mutate(member.username);
-                              }
+                              )
+                                return;
+                              resetPassword.mutate(member.username, { onSuccess: onCredentials });
                             }}
                           >
-                            <ShieldOff className="size-4" aria-hidden="true" />
-                            {t('staff.resetMfa')}
+                            <KeyRound className="size-4" aria-hidden="true" />
+                            {t('staff.newPassword')}
                           </Button>
-                        )}
-                        <Button
-                          variant="secondary"
-                          disabled={update.isPending}
-                          className={member.enabled ? 'text-danger' : undefined}
-                          onClick={() => {
-                            const name = member.name ?? member.username;
-                            if (
-                              member.enabled &&
-                              !window.confirm(t('staff.confirmDisable', { name }))
-                            )
-                              return;
-                            update.mutate({ username: member.username, enabled: !member.enabled });
-                          }}
-                        >
-                          {member.enabled ? t('staff.disable') : t('staff.enable')}
-                        </Button>
-                      </div>
-                    )}
-                  </td>
-                </tr>
+                          {member.mfaEnabled && (
+                            <Button
+                              variant="secondary"
+                              disabled={resetMfa.isPending}
+                              onClick={() => {
+                                if (
+                                  window.confirm(
+                                    t('staff.confirmMfa', { name: member.name ?? member.username }),
+                                  )
+                                ) {
+                                  resetMfa.mutate(member.username);
+                                }
+                              }}
+                            >
+                              <ShieldOff className="size-4" aria-hidden="true" />
+                              {t('staff.resetMfa')}
+                            </Button>
+                          )}
+                          <Button
+                            variant="secondary"
+                            disabled={update.isPending}
+                            className={member.enabled ? 'text-danger' : undefined}
+                            onClick={() => {
+                              const name = member.name ?? member.username;
+                              if (
+                                member.enabled &&
+                                !window.confirm(t('staff.confirmDisable', { name }))
+                              )
+                                return;
+                              update.mutate({
+                                username: member.username,
+                                enabled: !member.enabled,
+                              });
+                            }}
+                          >
+                            {member.enabled ? t('staff.disable') : t('staff.enable')}
+                          </Button>
+                        </div>
+                      )}
+                    </td>
+                  </tr>
+                  {editing === member.username && (
+                    <tr>
+                      <td colSpan={4} className="bg-surface-sunken px-4 py-4">
+                        <AccessForm member={member} onClose={() => setEditing(undefined)} />
+                      </td>
+                    </tr>
+                  )}
+                </Fragment>
               );
             })}
           </tbody>
@@ -218,6 +238,53 @@ function StaffTable({
   );
 }
 
+/** Saved in one go: halfway through a change nobody has too much or too little access. */
+function AccessForm({ member, onClose }: { member: StaffMember; onClose: () => void }) {
+  const { t } = useTranslation();
+  const update = useUpdateStaff();
+  const errorMessage = useErrorMessage();
+  const [access, setAccess] = useState(member.access);
+  const [invalid, setInvalid] = useState(false);
+
+  function submit(event: FormEvent) {
+    event.preventDefault();
+    const parsed = AccessSchema.safeParse(access);
+    setInvalid(!parsed.success);
+    if (!parsed.success) return;
+    update.mutate({ username: member.username, access: parsed.data }, { onSuccess: onClose });
+  }
+
+  return (
+    // The table scrolls sideways on a phone; the form stays in view and fits the screen.
+    <form
+      onSubmit={submit}
+      className="sticky left-4 w-[calc(100vw-4.25rem)] max-w-2xl space-y-3 text-base"
+    >
+      <AccessFields
+        access={access}
+        onChange={(next) => {
+          setAccess(next);
+          setInvalid(false);
+        }}
+        error={invalid ? t('staff.errors.access') : undefined}
+      />
+      <p className="text-sm text-muted">{t('access.delay')}</p>
+      {update.isError && <Alert tone="danger">{errorMessage(update.error)}</Alert>}
+      <div className="flex flex-wrap gap-2">
+        <Button type="submit" disabled={update.isPending}>
+          {t('access.save')}
+        </Button>
+        <Button type="button" variant="secondary" onClick={onClose}>
+          {t('access.cancel')}
+        </Button>
+      </div>
+    </form>
+  );
+}
+
+/** Most new accounts are for the library. */
+const NEW_ACCESS: Access = { admin: false, modules: { library: 'manage' } };
+
 function NewStaffForm({ onCreated }: { onCreated: (credentials: TemporaryCredentials) => void }) {
   const { t } = useTranslation();
   const create = useCreateStaff();
@@ -226,7 +293,7 @@ function NewStaffForm({ onCreated }: { onCreated: (credentials: TemporaryCredent
     username: '',
     name: '',
     email: '',
-    role: 'librarian' as StaffRole,
+    access: NEW_ACCESS,
   });
   const [errors, setErrors] = useState<Partial<Record<keyof typeof values, string>>>({});
 
@@ -241,7 +308,7 @@ function NewStaffForm({ onCreated }: { onCreated: (credentials: TemporaryCredent
       username: values.username,
       name: values.name.trim(),
       email: values.email.trim() || undefined,
-      role: values.role,
+      access: values.access,
     });
     if (!parsed.success) {
       const next: typeof errors = {};
@@ -255,7 +322,7 @@ function NewStaffForm({ onCreated }: { onCreated: (credentials: TemporaryCredent
     try {
       const { credentials } = await create.mutateAsync(parsed.data);
       onCreated(credentials);
-      setValues({ username: '', name: '', email: '', role: 'librarian' });
+      setValues({ username: '', name: '', email: '', access: NEW_ACCESS });
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch {
       // Shown below the form.
@@ -312,22 +379,13 @@ function NewStaffForm({ onCreated }: { onCreated: (credentials: TemporaryCredent
             />
           )}
         </Field>
-        <Field label={t('staff.role')} hint={t('staff.roleHint')}>
-          {(props) => (
-            <select
-              {...props}
-              className={`${props.className} ${inputHeight}`}
-              value={values.role}
-              onChange={(e) => set('role', e.target.value as StaffRole)}
-            >
-              {STAFF_MEMBER_ROLES.map((role) => (
-                <option key={role} value={role}>
-                  {t(`roles.${role}`)}
-                </option>
-              ))}
-            </select>
-          )}
-        </Field>
+        <div className="sm:col-span-2">
+          <AccessFields
+            access={values.access}
+            onChange={(access) => set('access', access)}
+            error={errors.access}
+          />
+        </div>
         <div className="sm:col-span-2">
           {create.isError && <Alert tone="danger">{errorMessage(create.error)}</Alert>}
           <Button type="submit" disabled={create.isPending} className="mt-2">

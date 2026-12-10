@@ -22,7 +22,8 @@ import {
 } from '../../components/ui/Feedback';
 import { Alert, Field, inputHeight } from '../../components/ui/Form';
 import { formatDate, formatTimestampDate } from '../../lib/format';
-import { useIsAdmin } from '../../lib/auth';
+import { useCan, useIsAdmin } from '../../lib/auth';
+import { TitleLink } from '../catalog/TitleLink';
 import { useRenew } from '../circulation/api';
 import { useCreateReader, useDeleteReader, useReader, useReaders, useUpdateReader } from './api';
 
@@ -97,6 +98,7 @@ export function ReaderPage() {
   const { id } = useParams();
   const existing = useReader(id ?? '');
   const isAdmin = useIsAdmin();
+  const manage = useCan('library', 'manage');
   const errorMessage = useErrorMessage();
 
   const back = (
@@ -141,22 +143,26 @@ export function ReaderPage() {
           {[reader.group, t(`readers.categories.${reader.category}`)].filter(Boolean).join(' · ')} ·{' '}
           <span className="font-mono">{reader.memberNumber}</span>
         </p>
-        <Link
-          to={`/manage/labels?type=cards&readers=${reader.id}`}
-          className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-accent underline underline-offset-4"
-        >
-          <IdCard className="size-4" aria-hidden="true" />
-          {t('labels.printCard')}
-        </Link>
+        {manage && (
+          <Link
+            to={`/manage/labels?type=cards&readers=${reader.id}`}
+            className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-accent underline underline-offset-4"
+          >
+            <IdCard className="size-4" aria-hidden="true" />
+            {t('labels.printCard')}
+          </Link>
+        )}
       </header>
       <LoansSection loans={loans} />
       <EquipmentSection assignments={assignments} />
-      <section aria-labelledby="reader-details" className="space-y-4">
-        <h2 id="reader-details" className="text-xl font-semibold">
-          {t('readers.details')}
-        </h2>
-        <ReaderForm reader={reader} />
-      </section>
+      {manage && (
+        <section aria-labelledby="reader-details" className="space-y-4">
+          <h2 id="reader-details" className="text-xl font-semibold">
+            {t('readers.details')}
+          </h2>
+          <ReaderForm reader={reader} />
+        </section>
+      )}
       {isAdmin && <PrivacyActions reader={reader} loans={loans} assignments={assignments} />}
     </div>
   );
@@ -457,6 +463,7 @@ function EquipmentSection({ assignments }: { assignments: Assignment[] }) {
 
 function LoansSection({ loans }: { loans: Loan[] }) {
   const { t, i18n } = useTranslation();
+  const manage = useCan('library', 'manage');
   const renew = useRenew();
   const errorMessage = useErrorMessage();
   const today = localDate();
@@ -477,23 +484,25 @@ function LoansSection({ loans }: { loans: Loan[] }) {
               key={loan.id}
               className="flex flex-wrap items-center justify-between gap-2 px-4 py-3"
             >
-              <Link to={`/manage/titles/${loan.titleId}`} className="font-medium hover:underline">
+              <TitleLink id={loan.titleId} className="font-medium hover:underline">
                 {loan.titleTitle}
-              </Link>
+              </TitleLink>
               <span className="flex flex-wrap items-center gap-2 text-sm">
                 {t('readers.loans.due', { date: formatDate(loan.dueDate, i18n.language) })}
                 {isOverdue(loan, today) && <Badge tone="danger">{t('loans.late')}</Badge>}
                 {(loan.renewals ?? 0) > 0 && (
                   <span className="text-muted">{t('loans.renewed', { count: loan.renewals })}</span>
                 )}
-                <Button
-                  variant="secondary"
-                  disabled={renew.isPending}
-                  onClick={() => renew.mutate({ readerId: loan.readerId, loanId: loan.id })}
-                  aria-label={t('desk.renewLabel', { title: loan.titleTitle })}
-                >
-                  {t('desk.renew')}
-                </Button>
+                {manage && (
+                  <Button
+                    variant="secondary"
+                    disabled={renew.isPending}
+                    onClick={() => renew.mutate({ readerId: loan.readerId, loanId: loan.id })}
+                    aria-label={t('desk.renewLabel', { title: loan.titleTitle })}
+                  >
+                    {t('desk.renew')}
+                  </Button>
+                )}
               </span>
             </li>
           ))}

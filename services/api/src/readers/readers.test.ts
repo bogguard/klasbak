@@ -7,12 +7,13 @@ import {
   TransactWriteCommand,
   UpdateCommand,
 } from '@aws-sdk/lib-dynamodb';
+import { accessFromGroups, ADMIN_ACCESS } from '@klasbak/shared';
 import { mockClient } from 'aws-sdk-client-mock';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { deactivateReaders, deleteReader, importReaders } from './service';
+import { deactivateReaders, deleteReader, importReaders, viewReader } from './service';
 
 const ddb = mockClient(DynamoDBDocumentClient);
-const admin = { userId: 'a1', roles: ['admin' as const] };
+const admin = { userId: 'a1', access: ADMIN_ACCESS };
 const reader = {
   pk: 'READER#R1',
   sk: 'READER',
@@ -42,6 +43,43 @@ function storedReader(items: object[]) {
     Items: input.IndexName ? [] : items,
   }));
 }
+
+describe('a reader seen by who may only look', () => {
+  it('leaves out the contact details and the reading history', async () => {
+    const borrowed = { ...returnedLoan, sk: 'LOAN#L2', id: 'L2', returnedAt: undefined };
+    storedReader([
+      { ...reader, email: 'lotte@example.org', schoolNumber: '123' },
+      returnedLoan,
+      borrowed,
+    ]);
+    const viewer = { userId: 'v1', access: accessFromGroups(['library:view']) };
+
+    const seen = await viewReader(viewer, 'R1');
+    expect(seen.reader).toMatchObject({ firstName: 'Lotte' });
+    expect(seen.reader).not.toHaveProperty('email');
+    expect(seen.reader).not.toHaveProperty('schoolNumber');
+    expect(seen.loans.map((loan) => loan.id)).toEqual(['L2']);
+
+    const managed = await viewReader(admin, 'R1');
+    expect(managed.reader).toMatchObject({ email: 'lotte@example.org', schoolNumber: '123' });
+    expect(managed.loans).toHaveLength(2);
+  });
+
+  it('shows their equipment only to who has access to that module', async () => {
+    const assignment = { pk: 'READER#R1', sk: 'ASSIGNMENT#S1', id: 'S1' };
+    storedReader([{ ...reader, activeAssetCount: 1 }, assignment]);
+    const library = { userId: 'l1', access: accessFromGroups(['library:manage']) };
+    const both = {
+      userId: 'b1',
+      access: accessFromGroups(['library:manage', 'equipment:view']),
+    };
+
+    const hidden = await viewReader(library, 'R1');
+    expect(hidden.assignments).toEqual([]);
+    expect(hidden.reader).not.toHaveProperty('activeAssetCount');
+    expect((await viewReader(both, 'R1')).assignments).toHaveLength(1);
+  });
+});
 
 describe('deleting a reader', () => {
   it('removes the reader, the card number and the reading history', async () => {

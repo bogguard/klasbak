@@ -1,14 +1,14 @@
-import { ShieldX } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Navigate, Outlet, useLocation } from 'react-router';
-import { Skeleton, StatusMessage } from '../components/ui/Feedback';
+import { Skeleton } from '../components/ui/Feedback';
 import { useAuth, useIsStaff } from '../lib/auth';
 import { MfaSetup } from '../features/auth/MfaSetup';
 import { ManageNav } from './ManageNav';
+import { NoAccess } from './NoAccess';
 
 /**
  * Guards the management pages in the browser for a friendly experience.
- * The real protection is the API, which checks the role on every request.
+ * The real protection is the API, which checks the access on every request.
  * Without `nav` (the kiosk), the management menu stays hidden.
  */
 export function RequireStaff({ nav = true }: { nav?: boolean }) {
@@ -23,11 +23,7 @@ export function RequireStaff({ nav = true }: { nav?: boolean }) {
     return <Navigate to={`/login?next=${next}`} replace />;
   }
   if (!staff) {
-    return (
-      <StatusMessage icon={<ShieldX className="size-6" />} title={t('auth.forbidden.title')}>
-        {t('auth.forbidden.body')}
-      </StatusMessage>
-    );
+    return <NoAccess>{t('auth.forbidden.body')}</NoAccess>;
   }
   // The API refuses staff without two-step verification, so set it up first.
   if (!session.mfaEnabled) return <MfaSetup />;

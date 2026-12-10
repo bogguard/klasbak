@@ -1,4 +1,4 @@
-import { isStaff, ROLES, type Role } from '@klasbak/shared';
+import { ADMIN_ACCESS, isStaff, MODULE_LEVELS, MODULES, type Access } from '@klasbak/shared';
 import { KeyRound, LogIn, Wrench } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -6,6 +6,7 @@ import { Navigate, useSearchParams } from 'react-router';
 import { Button } from '../../components/ui/Feedback';
 import { Alert, Field, inputHeight } from '../../components/ui/Form';
 import { useAuth, type SignInStep } from '../../lib/auth';
+import { useAccessLabels } from '../staff/accessLabels';
 
 /** Only same-site paths, so a crafted link can't send people elsewhere after signing in. */
 function safeNext(next: string | null): string | undefined {
@@ -19,7 +20,7 @@ export function LoginPage() {
   const next = safeNext(params.get('next'));
 
   if (auth.session) {
-    return <Navigate to={next ?? (isStaff(auth.session.roles) ? '/manage' : '/')} replace />;
+    return <Navigate to={next ?? (isStaff(auth.session.access) ? '/manage' : '/')} replace />;
   }
 
   return (
@@ -35,25 +36,40 @@ export function LoginPage() {
   );
 }
 
+/** An administrator, someone who runs several modules, and every level on its own. */
+const DEV_ACCESS: Access[] = [
+  ADMIN_ACCESS,
+  { admin: false, modules: { library: 'manage', equipment: 'manage', lostFound: 'manage' } },
+  ...MODULES.flatMap((module) =>
+    [...MODULE_LEVELS[module]]
+      .reverse()
+      .map((level): Access => ({ admin: false, modules: { [module]: level } })),
+  ),
+];
+
 function DevSignIn() {
   const { t } = useTranslation();
-  const { signInAsDevRole } = useAuth();
+  const { signInAsDev } = useAuth();
+  const accessLabels = useAccessLabels();
   return (
     <div className="space-y-4">
       <Alert tone="info">{t('auth.dev.notice')}</Alert>
       <ul className="space-y-2">
-        {ROLES.map((role: Role) => (
-          <li key={role}>
-            <Button
-              variant="secondary"
-              className="w-full justify-start"
-              onClick={() => signInAsDevRole(role)}
-            >
-              <Wrench className="size-4" aria-hidden="true" />
-              {t('auth.dev.signInAs', { role: t(`roles.${role}`) })}
-            </Button>
-          </li>
-        ))}
+        {DEV_ACCESS.map((access) => {
+          const label = accessLabels(access).join(', ');
+          return (
+            <li key={label}>
+              <Button
+                variant="secondary"
+                className="w-full justify-start py-2 text-left"
+                onClick={() => signInAsDev(access)}
+              >
+                <Wrench className="size-4 shrink-0" aria-hidden="true" />
+                {label}
+              </Button>
+            </li>
+          );
+        })}
       </ul>
     </div>
   );

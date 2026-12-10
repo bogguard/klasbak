@@ -5,6 +5,7 @@ import { createBrowserRouter, RouterProvider } from 'react-router';
 import { Layout } from './app/Layout';
 import { NotFoundPage } from './app/NotFoundPage';
 import { PrivacyPage } from './app/PrivacyPage';
+import { RequireAccess } from './app/RequireAccess';
 import { RequireStaff } from './app/RequireStaff';
 import { SearchPage } from './features/catalog/SearchPage';
 import { TitlePage } from './features/catalog/TitlePage';
@@ -55,52 +56,11 @@ const router = createBrowserRouter([
               Component: (await import('./features/manage/ManageHomePage')).ManageHomePage,
             }),
           },
-          {
-            path: 'titles/new',
-            lazy: async () => ({
-              Component: (await import('./features/manage/NewTitlePage')).NewTitlePage,
-            }),
-          },
-          {
-            path: 'titles/:id',
-            lazy: async () => ({
-              Component: (await import('./features/manage/EditTitlePage')).EditTitlePage,
-            }),
-          },
-          {
-            path: 'desk',
-            lazy: async () => ({
-              Component: (await import('./features/circulation/DeskPage')).DeskPage,
-            }),
-          },
-          {
-            path: 'loans',
-            lazy: async () => ({
-              Component: (await import('./features/circulation/LoansPage')).LoansPage,
-            }),
-          },
+          // These check for an administrator themselves.
           {
             path: 'settings',
             lazy: async () => ({
               Component: (await import('./features/circulation/SettingsPage')).SettingsPage,
-            }),
-          },
-          {
-            path: 'readers',
-            lazy: async () => ({
-              Component: (await import('./features/readers/ReadersPage')).ReadersPage,
-            }),
-          },
-          {
-            path: 'readers/new',
-            lazy: async () => ({
-              Component: (await import('./features/readers/ReaderPage')).ReaderPage,
-            }),
-          },
-          {
-            path: 'readers/import',
-            lazy: async () => ({
-              Component: (await import('./features/readers/ImportReadersPage')).ImportReadersPage,
             }),
           },
           {
@@ -110,100 +70,178 @@ const router = createBrowserRouter([
             }),
           },
           {
-            path: 'labels',
+            path: 'readers/import',
             lazy: async () => ({
-              Component: (await import('./features/labels/LabelsPage')).LabelsPage,
+              Component: (await import('./features/readers/ImportReadersPage')).ImportReadersPage,
             }),
           },
           {
-            path: 'equipment',
-            lazy: async () => ({
-              Component: (await import('./features/equipment/EquipmentPage')).EquipmentPage,
-            }),
+            element: <RequireAccess module="library" level="view" />,
+            children: [
+              {
+                path: 'loans',
+                lazy: async () => ({
+                  Component: (await import('./features/circulation/LoansPage')).LoansPage,
+                }),
+              },
+              {
+                path: 'statistics',
+                lazy: async () => ({
+                  Component: (await import('./features/statistics/StatisticsPage')).StatisticsPage,
+                }),
+              },
+              {
+                path: 'exchanges',
+                lazy: async () => ({
+                  Component: (await import('./features/exchange/ExchangesPage')).ExchangesPage,
+                }),
+              },
+              {
+                path: 'exchanges/:id',
+                lazy: async () => ({
+                  Component: (await import('./features/exchange/ExchangePage')).ExchangePage,
+                }),
+              },
+              {
+                path: 'readers',
+                lazy: async () => ({
+                  Component: (await import('./features/readers/ReadersPage')).ReadersPage,
+                }),
+              },
+              {
+                path: 'readers/:id',
+                lazy: async () => ({
+                  Component: (await import('./features/readers/ReaderPage')).ReaderPage,
+                }),
+              },
+            ],
           },
           {
-            path: 'equipment/new',
-            lazy: async () => ({
-              Component: (await import('./features/equipment/NewAssetsPage')).NewAssetsPage,
-            }),
+            element: <RequireAccess module="library" level="manage" />,
+            children: [
+              {
+                path: 'titles/new',
+                lazy: async () => ({
+                  Component: (await import('./features/manage/NewTitlePage')).NewTitlePage,
+                }),
+              },
+              {
+                path: 'titles/:id',
+                lazy: async () => ({
+                  Component: (await import('./features/manage/EditTitlePage')).EditTitlePage,
+                }),
+              },
+              {
+                path: 'desk',
+                lazy: async () => ({
+                  Component: (await import('./features/circulation/DeskPage')).DeskPage,
+                }),
+              },
+              {
+                path: 'labels',
+                lazy: async () => ({
+                  Component: (await import('./features/labels/LabelsPage')).LabelsPage,
+                }),
+              },
+              {
+                path: 'readers/new',
+                lazy: async () => ({
+                  Component: (await import('./features/readers/ReaderPage')).ReaderPage,
+                }),
+              },
+            ],
           },
           {
-            path: 'equipment/labels',
-            lazy: async () => ({
-              Component: (await import('./features/equipment/AssetLabelsPage')).AssetLabelsPage,
-            }),
+            element: <RequireAccess module="equipment" level="view" />,
+            children: [
+              {
+                path: 'equipment',
+                lazy: async () => ({
+                  Component: (await import('./features/equipment/EquipmentPage')).EquipmentPage,
+                }),
+              },
+              {
+                path: 'equipment/:id',
+                lazy: async () => ({
+                  Component: (await import('./features/equipment/AssetPage')).AssetPage,
+                }),
+              },
+            ],
           },
           {
-            path: 'equipment/:id',
-            lazy: async () => ({
-              Component: (await import('./features/equipment/AssetPage')).AssetPage,
-            }),
+            element: <RequireAccess module="equipment" level="manage" />,
+            children: [
+              {
+                path: 'equipment/new',
+                lazy: async () => ({
+                  Component: (await import('./features/equipment/NewAssetsPage')).NewAssetsPage,
+                }),
+              },
+              {
+                path: 'equipment/labels',
+                lazy: async () => ({
+                  Component: (await import('./features/equipment/AssetLabelsPage')).AssetLabelsPage,
+                }),
+              },
+            ],
           },
           {
-            path: 'photos',
-            lazy: async () => ({
-              Component: (await import('./features/photos/PhotoDaysPage')).PhotoDaysPage,
-            }),
+            element: <RequireAccess module="photos" level="upload" />,
+            children: [
+              {
+                path: 'photos',
+                lazy: async () => ({
+                  Component: (await import('./features/photos/PhotoDaysPage')).PhotoDaysPage,
+                }),
+              },
+              {
+                path: 'photos/:id',
+                lazy: async () => ({
+                  Component: (await import('./features/photos/PhotoDayPage')).PhotoDayPage,
+                }),
+              },
+              {
+                path: 'photos/:id/upload',
+                lazy: async () => ({
+                  Component: (await import('./features/photos/UploadPhotosPage')).UploadPhotosPage,
+                }),
+              },
+            ],
           },
           {
-            path: 'photos/:id',
-            lazy: async () => ({
-              Component: (await import('./features/photos/PhotoDayPage')).PhotoDayPage,
-            }),
+            element: <RequireAccess module="lostFound" level="view" />,
+            children: [
+              {
+                path: 'lost-found',
+                lazy: async () => ({
+                  Component: (await import('./features/lost-found/LostFoundPage')).LostFoundPage,
+                }),
+              },
+              {
+                path: 'lost-found/:id',
+                lazy: async () => ({
+                  Component: (await import('./features/lost-found/FoundItemPage')).FoundItemPage,
+                }),
+              },
+            ],
           },
           {
-            path: 'photos/:id/upload',
-            lazy: async () => ({
-              Component: (await import('./features/photos/UploadPhotosPage')).UploadPhotosPage,
-            }),
-          },
-          {
-            path: 'lost-found',
-            lazy: async () => ({
-              Component: (await import('./features/lost-found/LostFoundPage')).LostFoundPage,
-            }),
-          },
-          {
-            path: 'lost-found/new',
-            lazy: async () => ({
-              Component: (await import('./features/lost-found/NewFoundItemPage')).NewFoundItemPage,
-            }),
-          },
-          {
-            path: 'lost-found/cleanup',
-            lazy: async () => ({
-              Component: (await import('./features/lost-found/CleanUpPage')).CleanUpPage,
-            }),
-          },
-          {
-            path: 'lost-found/:id',
-            lazy: async () => ({
-              Component: (await import('./features/lost-found/FoundItemPage')).FoundItemPage,
-            }),
-          },
-          {
-            path: 'exchanges',
-            lazy: async () => ({
-              Component: (await import('./features/exchange/ExchangesPage')).ExchangesPage,
-            }),
-          },
-          {
-            path: 'exchanges/:id',
-            lazy: async () => ({
-              Component: (await import('./features/exchange/ExchangePage')).ExchangePage,
-            }),
-          },
-          {
-            path: 'statistics',
-            lazy: async () => ({
-              Component: (await import('./features/statistics/StatisticsPage')).StatisticsPage,
-            }),
-          },
-          {
-            path: 'readers/:id',
-            lazy: async () => ({
-              Component: (await import('./features/readers/ReaderPage')).ReaderPage,
-            }),
+            element: <RequireAccess module="lostFound" level="manage" />,
+            children: [
+              {
+                path: 'lost-found/new',
+                lazy: async () => ({
+                  Component: (await import('./features/lost-found/NewFoundItemPage'))
+                    .NewFoundItemPage,
+                }),
+              },
+              {
+                path: 'lost-found/cleanup',
+                lazy: async () => ({
+                  Component: (await import('./features/lost-found/CleanUpPage')).CleanUpPage,
+                }),
+              },
+            ],
           },
         ],
       },
@@ -216,10 +254,15 @@ const router = createBrowserRouter([
     element: <RequireStaff nav={false} />,
     children: [
       {
-        index: true,
-        lazy: async () => ({
-          Component: (await import('./features/circulation/MyBooksPage')).MyBooksPage,
-        }),
+        element: <RequireAccess module="library" level="view" />,
+        children: [
+          {
+            index: true,
+            lazy: async () => ({
+              Component: (await import('./features/circulation/MyBooksPage')).MyBooksPage,
+            }),
+          },
+        ],
       },
     ],
   },

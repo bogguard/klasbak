@@ -5,6 +5,7 @@ import {
   QueryCommand,
   TransactWriteCommand,
 } from '@aws-sdk/lib-dynamodb';
+import { accessFromGroups } from '@klasbak/shared';
 import { mockClient } from 'aws-sdk-client-mock';
 import { beforeEach, describe, expect, it } from 'vitest';
 import type { Actor } from '../lib/auth';
@@ -12,7 +13,7 @@ import { codeKey, copyKey, loanKey, readerKey, titleKey } from '../lib/keys';
 import { myBooks, renewLoan, scan, statistics } from './service';
 
 const ddb = mockClient(DynamoDBDocumentClient);
-const librarian: Actor = { userId: 'lib-1', roles: ['librarian'] };
+const librarian: Actor = { userId: 'lib-1', access: accessFromGroups(['library:manage']) };
 
 // Thursday 15 October 2026, 10:00 in Brussels.
 const NOW = new Date('2026-10-15T08:00:00Z');

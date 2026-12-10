@@ -1,5 +1,22 @@
-import { isLibraryStaff, isStaff, ROLES, type Role } from '@klasbak/shared';
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import {
+  accessFromGroups,
+  can,
+  groupsFromAccess,
+  isStaff,
+  type Access,
+  type Level,
+  type Module,
+} from '@klasbak/shared';
+import { useQueryClient } from '@tanstack/react-query';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import type { ReactNode } from 'react';
 import { apiRequest } from './api';
 import { useConfig, type AppConfig } from './config';
@@ -9,12 +26,12 @@ import type * as AmplifyAuth from 'aws-amplify/auth';
  * Sign-in for the web app. Two modes, chosen by /config.json:
  *  - cognito: our own sign-in screen talking to Cognito via Amplify (decision 006).
  *    Amplify is loaded on demand so the public catalogue doesn't download it.
- *  - dev: only on the local server; pick a role, sent as "Authorization: Dev <role>".
+ *  - dev: only on the local server; pick an access, sent as "Authorization: Dev <groups>".
  */
 
 export type Session = {
   username: string;
-  roles: Role[];
+  access: Access;
   /** Whether an authenticator app is linked; staff must have one (the API enforces it). */
   mfaEnabled: boolean;
 };
@@ -28,7 +45,7 @@ type AuthContextValue = {
   session: Session | null | undefined;
   signIn: (username: string, password: string) => Promise<SignInStep>;
   confirmSignIn: (response: string) => Promise<SignInStep>;
-  signInAsDevRole: (role: Role) => void;
+  signInAsDev: (access: Access) => void;
   signOut: () => Promise<void>;
   /** Starts linking an authenticator app: returns what to put in a QR code. */
   startTotpSetup: () => Promise<{ uri: string; secret: string }>;
@@ -40,7 +57,7 @@ type AuthContextValue = {
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
-const DEV_STORAGE_KEY = 'dev-role';
+const DEV_STORAGE_KEY = 'dev-access';
 
 let amplify: Promise<typeof AmplifyAuth> | undefined;
 function loadAmplify(config: AppConfig): Promise<typeof AmplifyAuth> {
@@ -78,7 +95,7 @@ async function readCognitoSession(auth: typeof AmplifyAuth): Promise<Session | n
     const mfa = await auth.fetchMFAPreference();
     return {
       username: String(payload.username ?? ''),
-      roles: groups.filter((g): g is Role => ROLES.includes(g as Role)),
+      access: accessFromGroups(groups),
       mfaEnabled: Boolean(mfa.enabled?.includes('TOTP')),
     };
   } catch {
@@ -87,14 +104,19 @@ async function readCognitoSession(auth: typeof AmplifyAuth): Promise<Session | n
 }
 
 // Local development has no Cognito, so two-step verification counts as done.
-function devSessionFor(role: Role): Session {
-  return { username: `dev-${role}`, roles: [role], mfaEnabled: true };
+// `groups` is comma-separated, as the local server reads it: "library:manage,photos:upload".
+function devSessionFor(groups: string): Session {
+  return {
+    username: `dev-${groups}`,
+    access: accessFromGroups(groups.split(',')),
+    mfaEnabled: true,
+  };
 }
 
 function readDevSession(): Session | null {
   try {
-    const role = sessionStorage.getItem(DEV_STORAGE_KEY) as Role | null;
-    return role && ROLES.includes(role) ? devSessionFor(role) : null;
+    const groups = sessionStorage.getItem(DEV_STORAGE_KEY);
+    return groups ? devSessionFor(groups) : null;
   } catch {
     return null;
   }
@@ -123,6 +145,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         : null;
   const setSession = mode === 'dev' ? setDevSession : setCognitoSession;
 
+  // What one person loaded is never shown to the next on a shared computer: answers differ per
+  // access, and saving a reader without the details a colleague may not see would erase them.
+  const queryClient = useQueryClient();
+  const lastUser = useRef<string>(undefined);
+  const user = session?.username;
+  useEffect(() => {
+    if (lastUser.current && lastUser.current !== user) queryClient.clear();
+    lastUser.current = user;
+  }, [queryClient, user]);
+
   const signIn = useCallback(
     async (username: string, password: string) => {
       const auth = await loadAmplify(config);
@@ -145,13 +177,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [config],
   );
 
-  const signInAsDevRole = useCallback((role: Role) => {
+  const signInAsDev = useCallback((access: Access) => {
+    const groups = groupsFromAccess(access).join(',');
     try {
-      sessionStorage.setItem(DEV_STORAGE_KEY, role);
+      sessionStorage.setItem(DEV_STORAGE_KEY, groups);
     } catch {
       // Without storage the dev session lasts until reload; fine for local use.
     }
-    setDevSession(devSessionFor(role));
+    setDevSession(devSessionFor(groups));
   }, []);
 
   const signOut = useCallback(async () => {
@@ -188,8 +221,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const authorization = useCallback(async () => {
     if (mode === 'dev') {
-      const role = readDevSession()?.roles[0];
-      return role ? `Dev ${role}` : undefined;
+      const access = readDevSession()?.access;
+      return access && `Dev ${groupsFromAccess(access).join(',')}`;
     }
     const { tokens } = await (await loadAmplify(config)).fetchAuthSession();
     return tokens?.accessToken ? `Bearer ${tokens.accessToken.toString()}` : undefined;
@@ -201,7 +234,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       session,
       signIn,
       confirmSignIn,
-      signInAsDevRole,
+      signInAsDev,
       signOut,
       startTotpSetup,
       finishTotpSetup,
@@ -212,7 +245,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       session,
       signIn,
       confirmSignIn,
-      signInAsDevRole,
+      signInAsDev,
       signOut,
       startTotpSetup,
       finishTotpSetup,
@@ -231,17 +264,18 @@ export function useAuth(): AuthContextValue {
 
 export function useIsStaff(): boolean {
   const { session } = useAuth();
-  return Boolean(session && isStaff(session.roles));
+  return Boolean(session && isStaff(session.access));
 }
 
-export function useIsLibraryStaff(): boolean {
+/** What to show: the API checks the same on every request. */
+export function useCan<M extends Module>(module: M, level: Level<M>): boolean {
   const { session } = useAuth();
-  return Boolean(session && isLibraryStaff(session.roles));
+  return Boolean(session && can(session.access, module, level));
 }
 
 export function useIsAdmin(): boolean {
   const { session } = useAuth();
-  return Boolean(session?.roles.includes('admin'));
+  return Boolean(session?.access.admin);
 }
 
 /** API calls on behalf of the signed-in user. */

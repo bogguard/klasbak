@@ -23,6 +23,7 @@ import {
   useErrorMessage,
 } from '../../components/ui/Feedback';
 import { Alert, Field } from '../../components/ui/Form';
+import { useCan } from '../../lib/auth';
 import { useConfig } from '../../lib/config';
 import { formatDate } from '../../lib/format';
 import { loadLogo } from '../labels/pdf';
@@ -52,6 +53,7 @@ const MAX_KIND_CHIPS = 8;
 /** Where the people who keep the lost and found start: what is waiting, and for whom. */
 export function LostFoundPage() {
   const { t } = useTranslation();
+  const manage = useCan('lostFound', 'manage');
   const items = useFoundItems();
   const errorMessage = useErrorMessage();
   const [params, setParams] = useSearchParams();
@@ -82,22 +84,24 @@ export function LostFoundPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-3xl font-semibold tracking-tight">{t('lostFound.heading')}</h1>
-        <div className="flex flex-wrap gap-2">
-          <Link
-            to="/manage/lost-found/cleanup"
-            className={`${linkButton} border border-line bg-surface hover:bg-surface-sunken`}
-          >
-            <Sparkles className="size-4" aria-hidden="true" />
-            {t('lostFound.cleanup.link')}
-          </Link>
-          <Link
-            to="/manage/lost-found/new"
-            className={`${linkButton} bg-accent text-accent-ink hover:opacity-90`}
-          >
-            <Plus className="size-4" aria-hidden="true" />
-            {t('lostFound.add')}
-          </Link>
-        </div>
+        {manage && (
+          <div className="flex flex-wrap gap-2">
+            <Link
+              to="/manage/lost-found/cleanup"
+              className={`${linkButton} border border-line bg-surface hover:bg-surface-sunken`}
+            >
+              <Sparkles className="size-4" aria-hidden="true" />
+              {t('lostFound.cleanup.link')}
+            </Link>
+            <Link
+              to="/manage/lost-found/new"
+              className={`${linkButton} bg-accent text-accent-ink hover:opacity-90`}
+            >
+              <Plus className="size-4" aria-hidden="true" />
+              {t('lostFound.add')}
+            </Link>
+          </div>
+        )}
       </div>
 
       {items.isPending ? (
@@ -240,12 +244,13 @@ function ItemCard({ item, today }: { item: FoundItem; today: string }) {
 
 function EmptyView({ view }: { view: FoundItemView }) {
   const { t } = useTranslation();
+  const manage = useCan('lostFound', 'manage');
   return (
     <StatusMessage
       icon={<PackageSearch className="size-6" />}
       title={t(`lostFound.empty.${view}.title`)}
       action={
-        view === 'open' || view === 'all' ? (
+        manage && (view === 'open' || view === 'all') ? (
           <Link
             to="/manage/lost-found/new"
             className={`${linkButton} bg-accent text-accent-ink hover:opacity-90`}
@@ -256,7 +261,8 @@ function EmptyView({ view }: { view: FoundItemView }) {
         ) : undefined
       }
     >
-      {t(`lostFound.empty.${view}.hint`)}
+      {/* The other hints say how to add or change something. */}
+      {(manage || view === 'closed') && t(`lostFound.empty.${view}.hint`)}
     </StatusMessage>
   );
 }
@@ -315,6 +321,7 @@ function OwnerSlips({ items }: { items: FoundItem[] }) {
 /** The page for parents and pupils: where it is, how to share it, and what it says. */
 function PublicPage() {
   const { t } = useTranslation();
+  const manage = useCan('lostFound', 'manage');
   const { libraryName, logoKey } = useConfig();
   const settings = useLostFoundSettings();
   const save = useSaveLostFoundSettings();
@@ -386,7 +393,7 @@ function PublicPage() {
       </div>
       {posterFailed && <Alert tone="danger">{t('errors.UNKNOWN')}</Alert>}
       {/* Remounted with what was saved; the feedback lives out here so it survives that. */}
-      {settings.isSuccess && (
+      {manage && settings.isSuccess && (
         <PickupInfoForm
           key={settings.data.pickupInfo ?? ''}
           initial={settings.data.pickupInfo}

@@ -1,7 +1,9 @@
 import { MetricUnit } from '@aws-lambda-powertools/metrics';
 import {
+  can,
   matchReader,
   ReaderInputSchema,
+  type Access,
   type ImportRowResult,
   type Reader,
   type ReaderInput,
@@ -16,8 +18,39 @@ import { AppError, ConflictError, NotFoundError } from '../lib/errors';
 import { metrics } from '../lib/observability';
 import * as repository from './repository';
 
+/**
+ * What this person may see of a reader (decision 045). Who may only look at the library gets no
+ * email, school number or reading history: they can't do anything with those. The reader's
+ * equipment is for who has access to that module.
+ */
+function visibleReader(access: Access, reader: Reader): Reader {
+  const { email, schoolNumber, activeAssetCount, ...basics } = reader;
+  return {
+    ...basics,
+    ...(can(access, 'library', 'manage') && { email, schoolNumber }),
+    ...(can(access, 'equipment', 'view') && { activeAssetCount }),
+  };
+}
+
 export function listReaders(): Promise<Reader[]> {
   return repository.listReaders();
+}
+
+export async function viewReaders({ access }: Actor): Promise<Reader[]> {
+  const readers = await listReaders();
+  return readers.map((reader) => visibleReader(access, reader));
+}
+
+export async function viewReader({ access }: Actor, readerId: string) {
+  const { reader, loans, assignments } = await getReader(readerId);
+  const history = can(access, 'library', 'manage');
+  return {
+    reader: visibleReader(access, reader),
+    loans: loans.filter((loan) => history || !loan.returnedAt),
+    assignments: can(access, 'equipment', 'view')
+      ? assignments.filter((assignment) => history || !assignment.returnedAt)
+      : [],
+  };
 }
 
 export async function getReader(readerId: string) {
