@@ -11,6 +11,7 @@ import {
 import { ulid } from 'ulid';
 import { forgetOwner } from '../lost-found/service';
 import { deleteReaderPhotos } from '../photos/service';
+import { forgetPupil } from '../safety/service';
 import { auditItem } from '../lib/audit';
 import type { Actor } from '../lib/auth';
 import { getCodePointer } from '../lib/dynamo';
@@ -126,10 +127,11 @@ export async function deleteReader(
   if (assignments.some((assignment) => !assignment.returnedAt)) {
     throw new ConflictError('READER_HAS_EQUIPMENT', 'This reader still has equipment');
   }
-  // Photos and found items first: if this fails the reader is still there, and erasing again
+  // Photos, found items and evacuations first: if this fails the reader is still there, and erasing again
   // finishes it.
   await deleteReaderPhotos(readerId);
   await forgetOwner(readerId);
+  await forgetPupil(readerId);
   await repository.deleteReaderAndHistory(
     reader,
     loans,

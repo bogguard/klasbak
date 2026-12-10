@@ -133,7 +133,11 @@
     "PHOTO_DATE_OUT_OF_RANGE": "Kies een datum vanaf vandaag tot en met het einde van het schooljaar.",
     "NO_PHOTO_CONSENT": "Deze leerling mag niet op de foto. Geef de foto aan iemand anders of verwijder ze.",
     "PUPIL_HAS_PHOTOS": "Deze leerling heeft al foto’s. Verwijder ze eerst.",
-    "PHOTO_NOT_UPLOADED": "De foto kwam niet volledig aan. Probeer opnieuw."
+    "PHOTO_NOT_UPLOADED": "De foto kwam niet volledig aan. Probeer opnieuw.",
+    "CLASS_CODE_UNKNOWN": "Deze code kennen we niet (meer). Controleer de code op het klasblad, of vraag een nieuw blad aan de school.",
+    "CHECK_TOO_OLD": "Deze controle was van vóór het alarm. Controleer de klas opnieuw.",
+    "NO_EVACUATION": "Er is geen evacuatie (meer) bezig.",
+    "EVACUATION_ACTIVE": "Deze evacuatie is nog bezig. Beëindig ze eerst."
   },
   "notFound": {
     "title": "Deze pagina bestaat niet",
@@ -172,6 +176,10 @@
       "lostFound": {
         "view": "Ziet alle voorwerpen, ook de eigenaar en waar ze bewaard worden.",
         "manage": "Voegt voorwerpen toe, geeft ze terug en ruimt op, bijvoorbeeld aan het onthaal."
+      },
+      "safety": {
+        "view": "Volgt een evacuatie mee, met wie vermist is, en leest de verslagen en de controlelijst.",
+        "manage": "Start en beëindigt evacuaties, vult klassen in, drukt klasbladen af en bewaart de evaluatie."
       }
     }
   },
@@ -330,9 +338,13 @@
       "equipment": "Materiaal",
       "photos": "Schoolfoto’s",
       "school": "School",
-      "lostFound": "Verloren voorwerpen"
+      "lostFound": "Verloren voorwerpen",
+      "safety": "Veiligheid"
     },
-    "lostFound": "Verloren voorwerpen"
+    "lostFound": "Verloren voorwerpen",
+    "evacuation": "Evacuatie",
+    "safetyPrepare": "Voorbereiden",
+    "safetyGuide": "Zo oefen je"
   },
   "readers": {
     "heading": "Lezers",
@@ -564,7 +576,9 @@
       "photos": "Schoolfoto’s",
       "photosHint": "Schoolfoto’s zelf nemen of met een fotograaf, en ouders de foto’s laten downloaden met een code. Spreek dit eerst af in de verwerkersovereenkomst.",
       "lostFound": "Verloren voorwerpen",
-      "lostFoundHint": "Gevonden voorwerpen bijhouden met een foto, en ouders en leerlingen ze laten zoeken op een publieke pagina."
+      "lostFoundHint": "Gevonden voorwerpen bijhouden met een foto, en ouders en leerlingen ze laten zoeken op een publieke pagina.",
+      "safety": "Veiligheid en preventie",
+      "safetyHint": "Evacuaties voorbereiden, oefenen en opvolgen: leerkrachten controleren hun klas met de code op een klasblad. Spreek dit eerst af in de verwerkersovereenkomst."
     }
   },
   "labels": {
@@ -650,23 +664,23 @@
     },
     "what": {
       "heading": "Welke gegevens bewaren we?",
-      "body": "Alleen wat nodig is om boeken uit te lenen: je voornaam, achternaam, klas, kaartnummer en, als de school dat wil, een e-mailadres. Daarnaast houden we bij welke boeken je leent en wanneer ze terug moeten. Krijg je van de school materiaal mee, zoals een Chromebook, dan noteren we ook welk toestel je hebt en tot wanneer. Neemt de school de schoolfoto’s via deze website, dan bewaren we die foto’s ook, met je naam en klas. Verlies je iets met je naam erop, dan noteren we bij dat voorwerp dat het van jou is. Locatie- en cameragegevens halen we uit alle foto’s. We vragen geen geboortedatum of adres."
+      "body": "Alleen wat nodig is om boeken uit te lenen: je voornaam, achternaam, klas, kaartnummer en, als de school dat wil, een e-mailadres. Daarnaast houden we bij welke boeken je leent en wanneer ze terug moeten. Krijg je van de school materiaal mee, zoals een Chromebook, dan noteren we ook welk toestel je hebt en tot wanneer. Neemt de school de schoolfoto’s via deze website, dan bewaren we die foto’s ook, met je naam en klas. Verlies je iets met je naam erop, dan noteren we bij dat voorwerp dat het van jou is. Gebruikt de school deze website bij een evacuatie of een oefening, dan noteren we per klas wie vermist of afwezig was. Locatie- en cameragegevens halen we uit alle foto’s. We vragen geen geboortedatum of adres."
     },
     "why": {
       "heading": "Waarvoor gebruiken we ze?",
-      "body": "Om boeken uit te lenen, eraan te herinneren als ze terug moeten en de bibliotheek goed te beheren. En om bij te houden waar het materiaal van de school is, om je ouders de schoolfoto’s te laten downloaden, en om je verloren spullen terug te bezorgen. Niet voor reclame. We verkopen of delen je gegevens met niemand."
+      "body": "Om boeken uit te lenen, eraan te herinneren als ze terug moeten en de bibliotheek goed te beheren. En om bij te houden waar het materiaal van de school is, om je ouders de schoolfoto’s te laten downloaden, om je verloren spullen terug te bezorgen, en om bij een evacuatie snel te weten of iedereen veilig is. Niet voor reclame. We verkopen of delen je gegevens met niemand."
     },
     "retention": {
       "heading": "Hoe lang bewaren we ze?",
-      "body": "Wat je leest is privé. Een uitlening wordt een tijd na het terugbrengen gewist (standaard na één jaar; de school kan dat aanpassen). Hetzelfde geldt voor materiaal dat je terugbracht. Voor de statistieken tellen we alleen anoniem, zoals ‘in oktober werden 120 boeken uitgeleend’ of ‘klas 3B leende 40 boeken’, nooit wie wat las. Schoolfoto’s worden gewist na de datum op het strookje, ten laatste op het einde van het schooljaar. Een gevonden voorwerp wordt een maand nadat het is opgehaald of weggegeven gewist, met de foto, en ten laatste een jaar nadat het gevonden werd. Verlaat je de school, dan kan de school al je gegevens wissen."
+      "body": "Wat je leest is privé. Een uitlening wordt een tijd na het terugbrengen gewist (standaard na één jaar; de school kan dat aanpassen). Hetzelfde geldt voor materiaal dat je terugbracht. Voor de statistieken tellen we alleen anoniem, zoals ‘in oktober werden 120 boeken uitgeleend’ of ‘klas 3B leende 40 boeken’, nooit wie wat las. Schoolfoto’s worden gewist na de datum op het strookje, ten laatste op het einde van het schooljaar. Een gevonden voorwerp wordt een maand nadat het is opgehaald of weggegeven gewist, met de foto, en ten laatste een jaar nadat het gevonden werd. De namen van wie bij een evacuatie vermist of afwezig was, worden na 30 dagen gewist; alleen de aantallen blijven. Verlaat je de school, dan kan de school al je gegevens wissen."
     },
     "where": {
       "heading": "Waar staan de gegevens?",
-      "body": "Versleuteld bij Amazon Web Services, in een datacenter in Ierland (Europese Unie). Alleen medewerkers die van de school toegang kregen tot de bibliotheek, het materiaal, de schoolfoto’s of de verloren voorwerpen, kunnen de gegevens daarvan bekijken, en hun toegang is beveiligd met tweestapsverificatie. Je schoolfoto’s kan verder alleen bekijken wie de code van je strookje heeft. Op de pagina met verloren voorwerpen staan alleen foto’s en een beschrijving van de voorwerpen, nooit van wie ze zijn. Boekomslagen bewaren we zelf, zodat wie de catalogus bekijkt niet bij andere bedrijven terechtkomt."
+      "body": "Versleuteld bij Amazon Web Services, in een datacenter in Ierland (Europese Unie). Alleen medewerkers die van de school toegang kregen tot de bibliotheek, het materiaal, de schoolfoto’s, de verloren voorwerpen of de evacuaties, kunnen de gegevens daarvan bekijken, en hun toegang is beveiligd met tweestapsverificatie. Je schoolfoto’s kan verder alleen bekijken wie de code van je strookje heeft. Op de pagina met verloren voorwerpen staan alleen foto’s en een beschrijving van de voorwerpen, nooit van wie ze zijn. Voor een evacuatie heeft elke klas een blad met een code. Wie die code heeft, ziet de namen van die ene klas. De gsm van de leerkracht onthoudt die lijst ten hoogste 30 dagen, zodat ze ook zonder internet werkt. Boekomslagen bewaren we zelf, zodat wie de catalogus bekijkt niet bij andere bedrijven terechtkomt."
     },
     "cookies": {
       "heading": "Cookies",
-      "body": "We gebruiken geen tracking- of reclamecookies. Je browser onthoudt alleen je taalkeuze en, als je aanmeldt, dat je aangemeld bent."
+      "body": "We gebruiken geen tracking- of reclamecookies. Je browser onthoudt alleen je taalkeuze en, als je aanmeldt, dat je aangemeld bent. Opent een leerkracht een klas voor een evacuatie, dan onthoudt die browser ook de klaslijst, de controle en de naam die de leerkracht invult."
     },
     "rights": {
       "heading": "Jouw rechten",
@@ -1434,5 +1448,500 @@
   },
   "readerPicker": {
     "noMatch": "Niemand gevonden. Is deze lezer actief?"
+  },
+  "safety": {
+    "heading": "Evacuatie",
+    "intro": "Iedereen veilig buiten, en snel weten wie er nog ontbreekt. Leerkrachten controleren hun klas met de code op het klasblad; hier zie je wie gemeld heeft.",
+    "kinds": {
+      "drill": "Evacuatieoefening",
+      "real": "Evacuatie"
+    },
+    "pupils_one": "{{count}} leerling",
+    "pupils_other": "{{count}} leerlingen",
+    "active": {
+      "drill": "Oefening bezig sinds {{time}}",
+      "real": "Evacuatie bezig sinds {{time}}",
+      "open": "Naar het overzicht"
+    },
+    "start": {
+      "heading": "Evacuatie starten",
+      "body": "Vanaf nu kunnen de klassen doorgeven wie er is. Ben je later aan een scherm geraakt? Duid dan aan wanneer het alarm ging: controles van vóór dat moment tellen niet mee.",
+      "when": "Wanneer ging het alarm?",
+      "now": "Nu",
+      "minutesAgo_one": "{{count}} minuut geleden",
+      "minutesAgo_other": "{{count}} minuten geleden",
+      "drill": "Start oefening",
+      "real": "Start echte evacuatie",
+      "alarm": "Klasbak geeft geen alarm en verwittigt de hulpdiensten niet. Bel bij brand of gevaar altijd eerst 112."
+    },
+    "readiness": {
+      "drilled": "Dit schooljaar al geoefend",
+      "notDrilled": "Dit schooljaar nog niet geoefend",
+      "lastDrill": "Laatste oefening: {{date}}.",
+      "law": "De wet vraagt minstens één evacuatieoefening per jaar.",
+      "guide": "Zo hou je een oefening",
+      "prepared": "Alle verplichte punten zijn in orde",
+      "toDo_one": "Nog {{count}} verplicht punt te doen",
+      "toDo_other": "Nog {{count}} verplichte punten te doen",
+      "total": "{{done}} van {{total}} punten in orde",
+      "prepare": "Naar Voorbereiden"
+    },
+    "history": {
+      "heading": "Vorige evacuaties",
+      "empty": "Nog geen. Na een oefening vind je hier het verslag voor het brandpreventiedossier.",
+      "allReported": "Alle klassen gemeld na {{time}} min",
+      "reported": "{{reported}} van {{total}} klassen gemeld",
+      "evaluated": "Geëvalueerd",
+      "notEvaluated": "Nog te evalueren",
+      "openActions_one": "{{count}} actiepunt open",
+      "openActions_other": "{{count}} actiepunten open"
+    },
+    "badges": {
+      "complete": "Niemand vermist",
+      "missing": "{{count}} vermist",
+      "absent": "{{count}} afwezig",
+      "found": "{{count}} terecht"
+    },
+    "board": {
+      "since": "Alarm om {{time}}",
+      "elapsed": "Verstreken tijd",
+      "noConnection": "Geen verbinding. Dit is de toestand van {{time}}. Werk intussen verder met het coördinatorblad op papier.",
+      "reported": "Klassen gemeld",
+      "missing": "Vermist",
+      "absent": "Vandaag afwezig",
+      "noClasses": "Er zijn geen klassen met leerlingen in Klasbak. Werk met de lijsten op papier.",
+      "everyoneSafe": "Alle klassen zijn gemeld en geen enkele leerling is vermist.",
+      "missingHeading_one": "{{count}} leerling vermist",
+      "missingHeading_other": "{{count}} leerlingen vermist",
+      "by": "gemeld door {{name}}",
+      "found": "Terecht",
+      "notes": "Opmerkingen van de klassen",
+      "silentHeading_one": "{{count}} klas nog niet gemeld",
+      "silentHeading_other": "{{count}} klassen nog niet gemeld",
+      "enter": "Invullen",
+      "reportedHeading_one": "{{count}} klas gemeld",
+      "reportedHeading_other": "{{count}} klassen gemeld",
+      "source": {
+        "class": "door de klas om {{time}}",
+        "desk": "ingevuld om {{time}}"
+      },
+      "change": "Aanpassen",
+      "enterHint": "Neem over wat de leerkracht op papier of mondeling doorgeeft.",
+      "loadingClass": "De klaslijst wordt geladen…",
+      "saveComplete": "Niemand vermist",
+      "cleared": "Gebouwen zijn leeg",
+      "clearedAt": "Gebouwen leeg om {{time}}",
+      "end": {
+        "drill": "Oefening beëindigen",
+        "real": "Evacuatie beëindigen"
+      },
+      "confirmEnd": "De evacuatie beëindigen? Klassen kunnen daarna niets meer doorgeven.",
+      "confirmEndMissing_one": "Er is nog {{count}} leerling vermist. Toch beëindigen?",
+      "confirmEndMissing_other": "Er zijn nog {{count}} leerlingen vermist. Toch beëindigen?",
+      "confirmEndSilent_one": "{{count}} klas heeft nog niet gemeld. Toch beëindigen?",
+      "confirmEndSilent_other": "{{count}} klassen hebben nog niet gemeld. Toch beëindigen?"
+    },
+    "report": {
+      "back": "Terug naar Evacuatie",
+      "title": {
+        "drill": "Verslag van de evacuatieoefening",
+        "real": "Verslag van de evacuatie"
+      },
+      "download": "Verslag als pdf",
+      "start": "Alarm",
+      "cleared": "Gebouwen leeg na",
+      "allReported": "Alle klassen gemeld na",
+      "end": "Einde",
+      "classes": "Klassen gemeld",
+      "pupils": "Leerlingen",
+      "absent": "Afwezig",
+      "found": "Terecht",
+      "missing": "Vermist bij het einde",
+      "perClass": "Per klas",
+      "class": "Klas",
+      "reportedAfter": "Gemeld na",
+      "after": "gemeld na {{time}}",
+      "notReported": "Niet gemeld",
+      "names": {
+        "missing": "{{name}} (vermist)",
+        "found": "{{name}} (was vermist, terecht)",
+        "absent": "{{name}} (afwezig)"
+      },
+      "namesKept": "De namen van leerlingen en leerkrachten en de opmerkingen per klas worden {{count}} dagen na de evacuatie gewist. De cijfers en de evaluatie blijven. In de pdf staan geen namen van leerlingen uit deze lijst.",
+      "namesRemoved": "De namen en opmerkingen per klas zijn gewist. De cijfers en de evaluatie blijven.",
+      "footer": "Opgemaakt met Klasbak op {{date}}. Voor het brandpreventiedossier.",
+      "page": "{{page}}/{{pages}}",
+      "fileName": "evacuatie",
+      "delete": "Verwijderen",
+      "deleteHint": "Alleen voor een evacuatie die per ongeluk gestart werd. De vaststellingen van een oefening moet de school bewaren.",
+      "confirmDelete": "Deze evacuatie met haar verslag definitief verwijderen?"
+    },
+    "evaluation": {
+      "heading": "Evaluatie",
+      "intro": "Vul dit dezelfde dag nog in, samen met wie meehielp. Bewaar het verslag in het brandpreventiedossier.",
+      "announced": "Was de oefening aangekondigd?",
+      "questions": {
+        "alarm": "Was het alarm overal goed te horen?",
+        "routes": "Waren de evacuatiewegen en nooduitgangen vrij?",
+        "instructions": "Wist iedereen wat te doen?",
+        "assembly": "Verliep het opstellen op de verzamelplaats vlot?",
+        "attendance": "Kwamen de aanwezigheden snel en volledig door?",
+        "assistance": "Kreeg iedereen die hulp nodig had die ook?",
+        "outside": "Bleef iedereen buiten tot het eindsignaal?",
+        "allClear": "Was het duidelijk wanneer het voorbij was?"
+      },
+      "yes": "Ja",
+      "no": "Nee",
+      "noAnswer": "Niet ingevuld",
+      "remarks": "Vaststellingen",
+      "remarksHint": "Wat ging goed, wat kan beter? Dit blijft bewaard: schrijf geen namen van leerlingen.",
+      "actions": "Actiepunten",
+      "noActions": "Geen actiepunten.",
+      "action": "Wat moet er gebeuren?",
+      "owner": "Wie?",
+      "done": "Klaar",
+      "addAction": "Actiepunt toevoegen",
+      "removeAction": "Actiepunt {{number}} verwijderen",
+      "save": "Evaluatie bewaren",
+      "saved": "Bewaard"
+    },
+    "prepare": {
+      "heading": "Voorbereiden",
+      "intro": "Wat er klaar moet zijn vóór er iets gebeurt. Vink af wat in orde is; het wordt meteen bewaard.",
+      "checklist": "Controlelijst",
+      "required": "Verplicht",
+      "requiredHint": "Gevraagd door de Codex over het welzijn op het werk, boek III, titel 3 (brandpreventie op de arbeidsplaatsen). Het artikel staat erbij.",
+      "recommended": "Aanbevolen",
+      "recommendedHint": "Geen aparte wettelijke plicht, wel wat een evacuatie vlot doet verlopen.",
+      "article": "art. {{article}}",
+      "source": "Deze lijst helpt je op weg, maar is niet volledig: ook andere regels gelden, zoals die van je brandweerzone, je onderwijsnet en de basisnormen voor gebouwen. Je preventieadviseur kent ze en heeft het laatste woord.",
+      "save": "Bewaren",
+      "saved": "Bewaard",
+      "printFailed": "De pdf maken lukte niet. Probeer opnieuw."
+    },
+    "preparation": {
+      "plan": {
+        "title": "Evacuatieplan aan de ingang en op elke verdieping",
+        "body": "Met de lokalen, de plaatsen met meer brandgevaar, de uitgangen en nooduitgangen, de evacuatiewegen en de verzamelplaatsen. Opgemaakt samen met de preventieadviseur en voor advies voorgelegd aan het Comité."
+      },
+      "procedures": {
+        "title": "Schriftelijke procedures (intern noodplan)",
+        "body": "Voor de brandbestrijdingsdienst, de evacuatie, de oefeningen, het gebruik van blusmiddelen en de informatie en opleiding van het personeel. Met advies van de preventieadviseur en het Comité, en door de preventieadviseur voor gezien getekend."
+      },
+      "team": {
+        "title": "Een brandbestrijdingsdienst",
+        "body": "Personeelsleden die toezien op de melding, een begin van brand bestrijden, mensen in veiligheid brengen en de hulpdiensten opvangen en begeleiden. Met genoeg mensen om alle gebouwen te dekken, en de opleiding die daarvoor nodig is."
+      },
+      "routes": {
+        "title": "Evacuatiewegen en uitgangen vrij en aangeduid",
+        "body": "Nooit iets in de weg, ook niet tijdelijk. Met signalisatie en veiligheidsverlichting."
+      },
+      "doors": {
+        "title": "Nooddeuren gaan meteen open",
+        "body": "Ze draaien open in de vluchtrichting, zijn nooit op slot en iedereen kan ze zonder hulp openen. Geen schuif- of draaideuren."
+      },
+      "responders": {
+        "title": "Interventiedossier aan de ingang",
+        "body": "Voor de brandweer: onder meer het evacuatieplan, de lijst van de blusmiddelen en waar je de elektriciteit, de sluitkranen, de ventilatie en de branddetectiecentrale vindt."
+      },
+      "informed": {
+        "title": "Iedereen weet wat te doen, ook wie vandaag start",
+        "body": "Elk personeelslid krijgt uitleg ten laatste op de eerste werkdag: de risico’s, de signalen en wat te doen bij brand en evacuatie. Denk aan vervangers, stagiairs en toezichters."
+      },
+      "file": {
+        "title": "Brandpreventiedossier is bijgewerkt",
+        "body": "Met onder meer de risicoanalyse, de procedures, het evacuatieplan, de controles van de installaties en de vaststellingen van elke evacuatieoefening. De verslagen uit Klasbak horen hierbij."
+      },
+      "assembly": {
+        "title": "Verzamelplaatsen die werken",
+        "body": "Ver genoeg van de gebouwen, niet op de weg van de brandweer, groot genoeg voor iedereen, en met een vaste plek per klas. Vul ze hieronder in."
+      },
+      "reserves": {
+        "title": "Voor elke rol een naam en een reserve",
+        "body": "Ook op woensdagnamiddag, tijdens de opvang en als de directie er niet is."
+      },
+      "sheets": {
+        "title": "In elk lokaal een klasblad",
+        "body": "In een map die de leerkracht meeneemt, niet zichtbaar opgehangen: er staan namen op. Druk ze opnieuw af na de start van het schooljaar en als er leerlingen bijkomen."
+      },
+      "phones": {
+        "title": "Leerkrachten openden hun klas al eens",
+        "body": "Wie de code vooraf scant, kan op de dag zelf ook zonder internet controleren. Op een iPhone kan de lijst na een week verdwijnen: scan de code dan opnieuw of zet de pagina op het beginscherm. Meld je ook zelf vooraf aan op het toestel dat je meeneemt."
+      },
+      "assistance": {
+        "title": "Een afspraak voor wie hulp nodig heeft",
+        "body": "Wie helpt een leerling in een rolstoel, met krukken, of die niet goed hoort of in paniek raakt? Noteer wie en langs welke weg, ook op een verdieping."
+      },
+      "visitors": {
+        "title": "Een lijst van personeel en bezoekers",
+        "body": "Klasbak telt alleen leerlingen. Hou aan het onthaal bij welke personeelsleden, ouders, vrijwilligers en werklieden er zijn, en neem die lijst mee naar buiten. Net als de lijst van klassen op uitstap."
+      },
+      "shelter": {
+        "title": "Een afspraak voor wanneer je net binnen blijft",
+        "body": "Bij gevaar buiten, zoals giftige rook, is schuilen veiliger dan evacueren. Kies een ander signaal dan het brandalarm en oefen het ook."
+      }
+    },
+    "points": {
+      "heading": "Verzamelplaatsen",
+      "intro": "Ze komen op de klasbladen en in het overzicht.",
+      "first": "Verzamelplaats voor alle klassen",
+      "other": "Andere verzamelplaats",
+      "placeholder": "bv. Speelplaats, onder het afdak",
+      "classes": "Welke klassen staan hier?",
+      "add": "Nog een verzamelplaats",
+      "remove": "Verzamelplaats {{name}} verwijderen"
+    },
+    "roles": {
+      "heading": "Wie doet wat",
+      "intro": "Zet bij elke rol een naam en een reserve. In een kleine school neemt één persoon meerdere rollen op. De namen komen op de actiekaarten.",
+      "placeholder": "bv. Naam, reserve: naam",
+      "leader": {
+        "title": "Evacuatieleider",
+        "body": "Beslist, houdt het overzicht en geeft het eindsignaal.",
+        "tasks": [
+          "Laat 112 bellen bij brand of gevaar, ook als je twijfelt.",
+          "Trek een fluohesje aan en ga naar de verzamelplaats.",
+          "Laat de evacuatie starten in Klasbak, of noteer het uur op het coördinatorblad.",
+          "Vraag aan de evacuatiesluiters of de gebouwen leeg zijn.",
+          "Geef de brandweer door wie vermist is en waar die persoon het laatst gezien werd.",
+          "Laat niemand naar binnen tot de brandweer het zegt. Geef daarna het eindsignaal."
+        ]
+      },
+      "attendance": {
+        "title": "Aanwezigheidsverantwoordelijke",
+        "body": "Volgt op welke klassen gemeld hebben en wie vermist is.",
+        "tasks": [
+          "Neem een aangemeld toestel, het coördinatorblad en een balpen mee.",
+          "Neem ook de lijst van personeel, bezoekers en klassen op uitstap mee.",
+          "Volg in Klasbak welke klassen gemeld hebben. Ga langs bij de klassen die ontbreken.",
+          "Vul in wat je op papier of mondeling krijgt.",
+          "Vraag rond bij de andere klassen als iemand vermist is.",
+          "Geef elke vermiste meteen door aan de evacuatieleider."
+        ]
+      },
+      "sweepers": {
+        "title": "Evacuatiesluiter",
+        "body": "Verlaat een zone als laatste en kijkt of ze leeg is.",
+        "tasks": [
+          "Trek je fluohesje aan en controleer jouw zone, als dat veilig kan.",
+          "Kijk ook in toiletten, kleedkamers, bergingen en stille hoekjes.",
+          "Stuur iedereen naar buiten langs de dichtstbijzijnde veilige uitgang.",
+          "Doe de deuren achter je dicht, niet op slot.",
+          "Zie je rook of vuur, keer dan terug en meld het.",
+          "Meld aan de evacuatieleider dat jouw zone leeg is, of wat je niet kon controleren."
+        ]
+      },
+      "fireTeam": {
+        "title": "Eerste interventie",
+        "body": "Bestrijdt een begin van brand, alleen als dat veilig kan.",
+        "tasks": [
+          "Ga na waar de melding vandaan komt, altijd met twee.",
+          "Laat het alarm geven en 112 bellen als dat nog niet gebeurd is.",
+          "Blus alleen een klein begin van brand, met een vrije uitweg achter je.",
+          "Lukt het niet meteen, sluit dan de deur en ga naar buiten.",
+          "Meld aan de evacuatieleider wat je zag en deed."
+        ]
+      },
+      "responders": {
+        "title": "Opvang van de hulpdiensten",
+        "body": "Wacht de brandweer op en wijst de weg.",
+        "tasks": [
+          "Open de poort en hou de toegangsweg vrij.",
+          "Neem het interventiedossier en de sleutels mee.",
+          "Wacht de hulpdiensten op aan de straat, goed zichtbaar.",
+          "Zeg waar het is, wat er aan de hand is en of er iemand vermist is.",
+          "Breng hen bij de evacuatieleider.",
+          "Hou ouders en voorbijgangers op afstand."
+        ]
+      },
+      "assistance": {
+        "title": "Begeleider van wie hulp nodig heeft",
+        "body": "Helpt leerlingen en collega’s die niet alleen buiten raken.",
+        "tasks": [
+          "Ga naar de persoon die je is toegewezen.",
+          "Volg de afgesproken weg. Gebruik geen lift.",
+          "Raak je niet buiten, ga dan naar de afgesproken veilige plek en meld waar jullie zijn.",
+          "Blijf erbij, ook op de verzamelplaats.",
+          "Meld aan de klasleerkracht dat jullie er zijn."
+        ]
+      },
+      "phone": {
+        "title": "Telefoon en communicatie",
+        "body": "Belt de hulpdiensten en houdt de lijn vrij.",
+        "tasks": [
+          "Bel 112. Zeg wie je bent, het adres, wat er gebeurt en of er gewonden of vermisten zijn.",
+          "Leg pas in als de noodcentrale dat zegt.",
+          "Is je alarm doorgeschakeld, verwittig dan ook de meldkamer.",
+          "Verwittig het schoolbestuur en de preventieadviseur.",
+          "Antwoord ouders en pers alleen wat de evacuatieleider heeft goedgekeurd."
+        ]
+      }
+    },
+    "print": {
+      "heading": "Afdrukken",
+      "intro": "Papier werkt altijd. Elk klasblad kan je ook gewoon met een balpen invullen en afgeven.",
+      "which": "Klasbladen",
+      "all": "Alle klassen ({{count}}) + coördinatorblad",
+      "sheets": "Klasbladen afdrukken",
+      "busy": "Bezig…",
+      "sheetsHint": "Op elk blad staat een QR-code waarmee de leerkracht de klaslijst op de eigen gsm opent, zonder aan te melden. De code geeft alleen toegang tot die ene klas en geldt tot het einde van het schooljaar. Een gsm bewaart de lijst ten hoogste {{count}} dagen.",
+      "renew": "Nieuwe code",
+      "confirmRenew": "Een nieuwe code maken voor {{group}}? Het klasblad dat nu in omloop is, werkt dan niet meer met de gsm.",
+      "renewed": "{{group}} heeft een nieuwe code. Druk het klasblad opnieuw af.",
+      "noClasses": "Er zijn nog geen leerlingen met een klas.",
+      "toReaders": "Naar Lezers",
+      "withoutClass_one": "{{count}} leerling heeft geen klas en staat dus op geen enkel blad: {{names}}. Vul de klas aan bij Lezers.",
+      "withoutClass_other": "{{count}} leerlingen hebben geen klas en staan dus op geen enkel blad: {{names}}… Vul de klas aan bij Lezers.",
+      "cards": "Actiekaarten afdrukken",
+      "cardsHint": "Per rol een kaart met wat te doen, om uit te knippen en te plastificeren."
+    },
+    "sheet": {
+      "heading": "Evacuatie",
+      "assemblyPoint": "Verzamelplaats",
+      "steps": [
+        "Neem dit blad mee. Laat jassen en boekentassen liggen.",
+        "Doe ramen en deuren dicht, niet op slot. Verlaat het lokaal als laatste.",
+        "Ga samen naar de verzamelplaats. Gebruik geen lift.",
+        "Tel je klas: scan de code of kruis hieronder aan.",
+        "Geef door, ook als iedereen er is. Ga nooit zelf terug naar binnen."
+      ],
+      "scan": "Scan met je gsm. Geen internet? Vul in en geef af.",
+      "pupil": "Leerling",
+      "present": "Aanwezig",
+      "total": "Totaal",
+      "printed": "Afgedrukt op {{date}}. Bevat namen van leerlingen: niet zichtbaar ophangen.",
+      "overviewPrinted": "Afgedrukt op {{date}}.",
+      "fileName": "klasbladen-evacuatie",
+      "overviewHeading": "Coördinatorblad",
+      "overviewIntro": "Voor als er geen scherm of internet is. Kruis een klas aan als de leerkracht meldt dat niemand vermist is, en noteer anders wie. Geef vermisten meteen door aan de evacuatieleider.",
+      "alarmAt": "Alarm om",
+      "clearedAt": "Gebouwen leeg om",
+      "endedAt": "Einde om",
+      "complete": "Volledig",
+      "time": "Uur",
+      "missingNames": "Wie is vermist?"
+    },
+    "cards": {
+      "heading": "Actiekaart evacuatie",
+      "assemblyPoints": "Verzamelplaats",
+      "emergency": "Noodnummer: 112",
+      "check": "Laat deze kaart nalezen door je preventieadviseur.",
+      "fileName": "actiekaarten-evacuatie"
+    },
+    "guide": {
+      "heading": "Zo hou je een evacuatieoefening",
+      "intro": "Een oefening is geslaagd als je er iets uit leert, niet als alles meteen vlot loopt.",
+      "disclaimer": "Dit is algemene uitleg. Het intern noodplan van je school en het advies van je preventieadviseur en de brandweer gaan altijd voor.",
+      "before": {
+        "heading": "Vooraf",
+        "steps": [
+          "Kies een datum. Eén oefening per jaar is wettelijk verplicht. Goed is een eerste, aangekondigde oefening in het eerste trimester en later in het schooljaar een tweede die je niet aankondigt. Een internaat oefent best elk trimester, ook ’s avonds of ’s nachts.",
+          "Overleg met je preventieadviseur wat je wil testen: een geblokkeerde uitgang, een oefening tijdens de middagpauze, een afwezige directeur.",
+          "Verwittig wie het alarm hoort of ontvangt: de meldkamer als het alarm doorgeschakeld is, en eventueel de buren en de brandweer.",
+          "Zorg dat minstens twee mensen de brandcentrale kunnen bedienen, om het alarm te starten en weer af te zetten.",
+          "Overloop de procedure met het hele team, ook met vervangers, stagiairs en toezichters. Vertel jonge kinderen rustig wat er zal gebeuren.",
+          "Druk de klasbladen en de actiekaarten af, en laat elke leerkracht de code eens scannen.",
+          "Vraag twee of drie waarnemers om te kijken wat er gebeurt op de trap, aan de uitgangen en op de verzamelplaats."
+        ]
+      },
+      "during": {
+        "heading": "Tijdens",
+        "steps": [
+          "Geef het alarm en start meteen de oefening in Klasbak.",
+          "Iedereen stopt met werken en gaat rustig naar buiten langs de dichtstbijzijnde vrije uitgang. Jassen en boekentassen blijven liggen, de lift wordt niet gebruikt.",
+          "De leerkracht neemt het klasblad mee, sluit ramen en deuren (niet op slot) en gaat als laatste buiten.",
+          "De evacuatiesluiters controleren hun zone, ook de toiletten, en melden dat ze leeg is. Tik dan op ‘Gebouwen zijn leeg’.",
+          "Op de verzamelplaats telt elke leerkracht de klas en geeft door wie er ontbreekt. Ook een volledige klas meldt zich.",
+          "Is er iemand vermist, vraag dan eerst rond bij de andere klassen. Wie vermist blijft, geef je door aan de brandweer. Niemand gaat zelf terug naar binnen.",
+          "Iedereen blijft buiten tot het afgesproken eindsignaal. Het stoppen van de sirene is geen eindsignaal."
+        ]
+      },
+      "after": {
+        "heading": "Achteraf",
+        "steps": [
+          "Beëindig de oefening in Klasbak en zet het alarm weer klaar.",
+          "Vul dezelfde dag de evaluatie in. Vraag ook aan leerlingen en personeel wat ze gemerkt hebben.",
+          "Maak van elk probleem een actiepunt met een naam erbij.",
+          "Bewaar het verslag als pdf in het brandpreventiedossier.",
+          "Bespreek het met je preventieadviseur en het Comité en pas de procedure aan als dat nodig is.",
+          "Vertel het team wat goed ging en wat verandert. Oefen dat de volgende keer opnieuw."
+        ]
+      },
+      "shelter": {
+        "heading": "Wanneer je net binnen blijft",
+        "steps": [
+          "Bij gevaar buiten, zoals giftige rook of een ongeval met gevaarlijke stoffen, is schuilen veiliger: iedereen gaat naar binnen en blijft binnen.",
+          "Sluit ramen en deuren en zet de ventilatie uit.",
+          "Volg de instructies van de overheid, bijvoorbeeld via BE-Alert.",
+          "Spreek een ander signaal af dan het brandalarm, zodat niemand naar buiten loopt.",
+          "Vraag de politie en je preventieadviseur om raad voor andere situaties, zoals een indringer, en zet die afspraken in het intern noodplan."
+        ]
+      },
+      "next": "Klaar om te beginnen? Kijk eerst of alles op orde is:"
+    },
+    "check": {
+      "heading": "Evacuatie",
+      "intro": "Voor leerkrachten: scan de QR-code op het klasblad, of typ de code over.",
+      "onThisPhone": "Klassen op dit toestel",
+      "code": "Code van het klasblad",
+      "codeHint": "Onder de QR-code, bijvoorbeeld K7PM-3QXD-9TWA.",
+      "open": "Klas openen",
+      "opening": "Even geduld…",
+      "offlineUnknown": "Geen verbinding, en deze klas staat nog niet op dit toestel. Vul het klasblad op papier in en geef het af aan de coördinator.",
+      "class": "Klas {{group}}",
+      "otherClass": "Andere klas",
+      "active": {
+        "drill": "Oefening. Het alarm ging om {{time}}.",
+        "real": "Evacuatie. Het alarm ging om {{time}}."
+      },
+      "inactive": "Er is nu geen evacuatie bezig. Je mag gerust eens kijken hoe het werkt.",
+      "noConnection": "Geen verbinding. Je kan gewoon verder controleren.",
+      "tooOld": "Deze controle was van vóór het alarm en telt niet mee. Controleer je klas opnieuw.",
+      "howTo": "Iedereen telt als aanwezig, tenzij je iets anders aanduidt. ‘Afwezig’ is voor wie vandaag niet op school was.",
+      "missing": "Vermist",
+      "absent": "Afwezig",
+      "more": "Opmerking of je naam toevoegen",
+      "note": "Opmerking",
+      "noteHint": "Bv. waar je iemand het laatst zag, of een leerling van een andere klas die bij jou staat.",
+      "checkedBy": "Jouw naam",
+      "checkedByHint": "Dan weet de coördinator wie hij kan aanspreken.",
+      "submitComplete_one": "De leerling is er",
+      "submitComplete_other": "Iedereen is er ({{count}})",
+      "submitAbsent_one": "Niemand vermist, {{count}} afwezig",
+      "submitAbsent_other": "Niemand vermist, {{count}} afwezig",
+      "submitMissing_one": "Doorgeven: {{count}} vermist",
+      "submitMissing_other": "Doorgeven: {{count}} vermist",
+      "cancel": "Annuleren",
+      "change": "Aanpassen",
+      "discard": "Wissen",
+      "found": "{{name}} is terecht",
+      "reported": "Doorgegeven",
+      "stay": "Blijf bij je klas tot het eindsignaal. Verandert er iets, pas het dan hier aan.",
+      "notOnList": "een leerling die nog niet op deze lijst staat",
+      "reportedByDesk": "Ingevuld of aangepast door de coördinator. Klopt het niet, pas het dan hier aan.",
+      "waiting": {
+        "offline": "Nog niet doorgegeven",
+        "offlineBody": "Er is geen verbinding. Zeg of toon dit aan de coördinator. Laat deze pagina open: ze blijft het zelf proberen.",
+        "sending": "Nog niet doorgegeven",
+        "sendingBody": "We geven dit nu door. Blijft dit staan, toon het dan aan de coördinator.",
+        "noStart": "Klaar om door te geven",
+        "noStartBody": "De coördinator heeft nog geen evacuatie gestart. Laat deze pagina open: zodra dat gebeurt, geeft ze dit door. Was het een test, tik dan op ‘Wissen’."
+      },
+      "summary": {
+        "complete": "niemand vermist",
+        "missing_one": "{{count}} vermist: {{names}}",
+        "missing_other": "{{count}} vermist: {{names}}",
+        "absent_one": "Afwezig vandaag: {{names}}",
+        "absent_other": "Afwezig vandaag: {{names}}"
+      },
+      "over": "De evacuatie is afgelopen",
+      "overBody": "Bedankt. Volg de afspraken van je school om terug naar binnen te gaan.",
+      "close": "Sluiten",
+      "kept": "Deze klaslijst staat op dit toestel en werkt ook zonder internet.",
+      "notKept": "Deze pagina heeft op dit toestel internet nodig.",
+      "keptUntil": "De code geldt tot en met {{date}}.",
+      "codeIs": "Code: {{code}}",
+      "remove": "Verwijderen van dit toestel"
+    }
   }
 }

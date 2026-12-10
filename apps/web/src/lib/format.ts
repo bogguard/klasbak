@@ -32,3 +32,23 @@ export function compareGroups(a: string | undefined, b: string | undefined): num
   if (!a || !b) return Number(!a) - Number(!b);
   return a.localeCompare(b, 'nl', { numeric: true });
 }
+
+/** "10:04" in the school's time zone. */
+export function formatTime(timestamp: string, language: string): string {
+  return new Intl.DateTimeFormat(language, {
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+    timeZone: LIBRARY_TIME_ZONE,
+  }).format(new Date(timestamp));
+}
+
+/** Time elapsed as a stopwatch shows it: "4:05", or "1:04:05" after an hour. */
+export function formatElapsed(milliseconds: number): string {
+  const total = Math.max(0, Math.floor(milliseconds / 1000));
+  const pad = (n: number) => String(n).padStart(2, '0');
+  const hours = Math.floor(total / 3600);
+  const minutes = Math.floor((total % 3600) / 60);
+  const seconds = pad(total % 60);
+  return hours > 0 ? `${hours}:${pad(minutes)}:${seconds}` : `${minutes}:${seconds}`;
+}

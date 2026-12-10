@@ -4,6 +4,7 @@ import type { Asset, Assignment } from './equipment';
 import type { FoundItem } from './lostFound';
 import type { Photo, PhotoDay } from './photos';
 import type { Reader } from './readers';
+import type { ClassReport, Evacuation, SafetySetup } from './safety';
 
 /** One record of the full data export (Instellingen → Gegevens exporteren). */
 export type ExportRecord =
@@ -16,6 +17,9 @@ export type ExportRecord =
   | { kind: 'photoDay'; data: PhotoDay }
   | { kind: 'photo'; data: Photo }
   | { kind: 'foundItem'; data: FoundItem }
+  | { kind: 'evacuation'; data: Evacuation }
+  | { kind: 'classReport'; data: ClassReport }
+  | { kind: 'safetySetup'; data: SafetySetup }
   | { kind: 'settings'; data: LibrarySettings };
 
 /** The export comes in pages; `next` is passed back to get the following page. */

@@ -9,7 +9,9 @@ and anonymous statistics, imports from school administrations (Informat, Wisa, S
 exchange collections from the public library. A second module keeps track of Chromebooks and other
 equipment: what the school has and where it is. A third lets the school take its own school photos
 (or have a photographer do it) and lets parents download the original files. A fourth keeps the lost
-and found, with photos on a public page for parents and pupils. More tools (maintenance requests,
+and found, with photos on a public page for parents and pupils. A fifth is about safety, starting
+with evacuations: teachers check their class on their phone or on paper, and the coordinator sees
+who is still missing. More tools (maintenance requests,
 duty planning) are planned as modules of the same installation
 ([decision 036](docs/decisions.md), [roadmap](docs/features.md)). Dutch (Flemish) and English.
 Serverless on AWS, one installation per school, data in the EU.
@@ -109,7 +111,8 @@ The administrator then, in the app:
 - adds the readers, one by one or imported from a spreadsheet (School → Lezers → **Importeren**): the
   pupils from Informat, Wisa or Smartschool;
 - prints reader cards and labels (**Labels**);
-- switches on **Materiaal**, **Schoolfoto’s** and **Verloren voorwerpen** if the school wants them
+- switches on **Materiaal**, **Schoolfoto’s**, **Verloren voorwerpen** and **Veiligheid en preventie**
+  if the school wants them
   (Instellingen → **Modules**).
 
 ### A test environment
@@ -312,6 +315,33 @@ nothing else. See [decision 042](docs/decisions.md).
   year after it was found at the latest (nightly job); erasing a reader takes them off the items
   they owned.
 
+## Safety: evacuations
+
+Switched on in Instellingen → **Modules**; the menu then shows the section **Veiligheid**. Off by
+default. Give the access _Veiligheid: beheren_ (School → **Medewerkers**) to whoever starts an
+evacuation and follows it, and _bekijken_ to whoever only needs the overview. Teachers need no
+account. See [decision 046](docs/decisions.md). Klasbak raises no alarm and calls no emergency
+services, and the texts are general: have the school's prevention adviser check them.
+
+- **Preparing** (**Voorbereiden**): a checklist of what the law asks (with the article) and what
+  works well, the assembly points, who has which role, and what to print: a sheet per class, a sheet
+  for the coordinator and an action card per role. **Zo oefen je** explains a drill step by step.
+- **The class sheet** works with a pen. It also has a QR code to `/evacuatie`, which opens that one
+  class on the teacher's own phone. A phone that opened the class once keeps the list for 30 days and
+  works without internet; on an iPhone, Safari may clear it after a week, unless the page is on the
+  home screen. Codes are valid until 31 August. A lost sheet: choose the class under **Afdrukken** and
+  replace its code.
+- **An evacuation or drill**: **Start oefening** or **Start echte evacuatie**, and say when the alarm
+  went. The overview shows which classes have not reported and who is missing. What comes in on paper
+  is filled in there. Checks from before the alarm don't count, so teachers can try it at any time.
+- **Afterwards**: the evaluation, with action points, and a PDF for the fire prevention file that
+  names no pupils.
+- **Privacy**: names, notes and who checked are deleted 30 days after the end (nightly job); the
+  numbers and the evaluation stay. Erasing a reader removes their name at once.
+
+The offline part only works in a production build: `npm run build`, then `npx vite preview` in
+`apps/web`.
+
 ## Local development
 
 Everything runs on your machine; no AWS account is needed. Requires Docker Desktop.
@@ -359,6 +389,7 @@ School) are kept. It refuses to run against AWS. Then it loads:
   photographed;
 - a lost and found of the last weeks: coats and lunch boxes, a phone kept off the public page, a
   pencil case with a pupil's name, and a few already returned (no photos: add your own);
+- an evacuation drill of this autumn with its evaluation, and a half-finished safety checklist;
 - a few damaged, missing and withdrawn copies, books waiting for a label, two exchange collections
   from the public library (in use until their return date, then returned with their book list) and
   the school holidays as closed days.

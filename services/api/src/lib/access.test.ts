@@ -8,6 +8,7 @@ import { app as equipment } from '../equipment/handler';
 import { app as lostFound } from '../lost-found/handler';
 import { app as photos } from '../photos/handler';
 import { app as readers } from '../readers/handler';
+import { app as safety } from '../safety/handler';
 import { app as staff } from '../staff/handler';
 import type { Env } from './http';
 
@@ -23,6 +24,7 @@ const APPS: Array<{ app: Hono<Env>; module: Module | 'admin' }> = [
   { app: equipment, module: 'equipment' },
   { app: photos, module: 'photos' },
   { app: lostFound, module: 'lostFound' },
+  { app: safety, module: 'safety' },
   { app: staff, module: 'admin' },
 ];
 
@@ -30,6 +32,9 @@ const PUBLIC = [
   'GET /api/catalog/public/titles/:id',
   'POST /api/photos/public/access',
   'GET /api/lost-found/public',
+  'POST /api/safety/public/class',
+  'POST /api/safety/public/status',
+  'POST /api/safety/public/report',
 ];
 /** All staff: the menu shows the modules that are switched on. */
 const ANY_STAFF = ['GET /api/circulation/settings'];
@@ -61,6 +66,9 @@ const LOWEST_LEVEL = [
   'GET /api/lost-found/items',
   'GET /api/lost-found/items/:id',
   'GET /api/lost-found/settings',
+  'GET /api/safety/setup',
+  'GET /api/safety/evacuations',
+  'GET /api/safety/evacuations/:id',
   'GET /api/photos/pupils',
   'GET /api/photos/days',
   'GET /api/photos/days/:id',

@@ -4,13 +4,17 @@ import {
   BarChart3,
   BookCopy,
   Camera,
+  ClipboardCheck,
   ClipboardList,
   Laptop,
   Library,
+  LifeBuoy,
   PackageSearch,
   ScanBarcode,
   School,
   Settings2,
+  ShieldCheck,
+  Siren,
   Tags,
   UserCog,
   Users,
@@ -30,7 +34,7 @@ type Tab = {
 };
 
 type Section = {
-  key: 'library' | 'equipment' | 'photos' | 'lostFound' | 'school';
+  key: 'library' | 'equipment' | 'photos' | 'lostFound' | 'safety' | 'school';
   icon: typeof Users;
   /** Only while the school has this module switched on. */
   module?: keyof LibrarySettings['modules'];
@@ -113,6 +117,33 @@ const sections: Section[] = [
         key: 'lostFound',
         icon: PackageSearch,
         visibleTo: who('lostFound', 'view'),
+      },
+    ],
+  },
+  {
+    key: 'safety',
+    icon: ShieldCheck,
+    module: 'safety',
+    owns: /^\/manage\/safety(\/|$)/,
+    tabs: [
+      {
+        to: '/manage/safety',
+        key: 'evacuation',
+        icon: Siren,
+        visibleTo: who('safety', 'view'),
+        end: true,
+      },
+      {
+        to: '/manage/safety/prepare',
+        key: 'safetyPrepare',
+        icon: ClipboardCheck,
+        visibleTo: who('safety', 'view'),
+      },
+      {
+        to: '/manage/safety/guide',
+        key: 'safetyGuide',
+        icon: LifeBuoy,
+        visibleTo: who('safety', 'view'),
       },
     ],
   },

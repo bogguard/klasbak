@@ -29,9 +29,18 @@
  *   Found item    pk FOUND#<itemId>     sk FOUND          gsi1: FOUNDITEMS / <itemId>
  *                 Lost and found (decision 042). The owner is a snapshot on the item; its photo
  *                 is a public file under lost-found/. Deleted some time after it was closed.
+ *   Evacuation    pk EVACUATION#<id>    sk EVACUATION     gsi1: EVACUATIONS / <id>
+ *   Class report  pk EVACUATION#<id>    sk CLASS#<class>  who was missing or absent; the names go
+ *                                                        after a month, the counts stay
+ *   Active        pk EVACUATION         sk ACTIVE        { evacuationId } while one is going on:
+ *                                                        at most one, and reports are refused after it
+ *   Class code    pk CHECKCODE#<code>   sk CHECKCODE     { group, validUntil }  (expires via TTL)
+ *                 pk CHECKCODES         sk <class>       { code, validUntil }   (expires via TTL)
+ *                 The code on a class's evacuation sheet, for one school year (decision 046).
  *   Settings      pk SETTINGS           sk LIBRARY
  *   Branding      pk SETTINGS           sk BRANDING      name and logo, also published as a file
  *   Lost & found  pk SETTINGS           sk LOSTFOUND     what the public page says about picking up
+ *   Safety        pk SETTINGS           sk SAFETY        assembly points, roles and the checklist
  *   Counter       pk COUNTER            sk <name>        last generated number
  *   Audit         pk AUDIT#<entity>     sk <timestamp>#<ulid>   (expires via TTL)
  *   Exchange      pk EXCHANGE           sk <exchangeId>  a public library's collection on loan
@@ -81,12 +90,26 @@ export const classPhotosIndexPk = (dayId: string, group: string) => `PHOTOS#${da
 
 export const foundItemKey = (itemId: string) => ({ pk: `FOUND#${itemId}`, sk: 'FOUND' });
 
+export const evacuationKey = (evacuationId: string) => ({
+  pk: `EVACUATION#${evacuationId}`,
+  sk: 'EVACUATION',
+});
+export const classReportKey = (evacuationId: string, group: string) => ({
+  pk: `EVACUATION#${evacuationId}`,
+  sk: `CLASS#${group}`,
+});
+export const activeEvacuationKey = { pk: 'EVACUATION', sk: 'ACTIVE' };
+export const checkCodeKey = (code: string) => ({ pk: `CHECKCODE#${code}`, sk: 'CHECKCODE' });
+export const CLASS_CODES_PK = 'CHECKCODES';
+export const classCodeKey = (group: string) => ({ pk: CLASS_CODES_PK, sk: group });
+
 /** Counter for loans in a month (Brussels time), in total or per title or class. */
 export const statsKey = (month: string, sk: string) => ({ pk: `STATS#${month}`, sk });
 
 export const settingsKey = { pk: 'SETTINGS', sk: 'LIBRARY' };
 export const brandingKey = { pk: 'SETTINGS', sk: 'BRANDING' };
 export const lostFoundSettingsKey = { pk: 'SETTINGS', sk: 'LOSTFOUND' };
+export const safetySetupKey = { pk: 'SETTINGS', sk: 'SAFETY' };
 
 /** Exchange collections: few per school, so one partition lists them all. */
 export const exchangeKey = (exchangeId: string) => ({ pk: 'EXCHANGE', sk: exchangeId });
@@ -96,6 +119,7 @@ export const READERS_INDEX_PK = 'READERS';
 export const ASSETS_INDEX_PK = 'ASSETS';
 export const PHOTO_DAYS_INDEX_PK = 'PHOTODAYS';
 export const FOUND_ITEMS_INDEX_PK = 'FOUNDITEMS';
+export const EVACUATIONS_INDEX_PK = 'EVACUATIONS';
 export const ACTIVE_LOANS_INDEX_PK = 'LOANS#ACTIVE';
 export const PENDING_LABELS_INDEX_PK = 'LABELS#PENDING';
 export const GSI1 = 'gsi1';

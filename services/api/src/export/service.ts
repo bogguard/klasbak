@@ -49,6 +49,12 @@ function classify(item: Item): ExportRecord | undefined {
     return { kind: 'photo', data: stripKeys(item) };
   if (pk.startsWith('FOUND#') && sk === 'FOUND')
     return { kind: 'foundItem', data: stripKeys(item) };
+  // Evacuations with what each class reported (not the codes on the class sheets).
+  if (pk.startsWith('EVACUATION#') && sk === 'EVACUATION')
+    return { kind: 'evacuation', data: stripKeys(item) };
+  if (pk.startsWith('EVACUATION#') && sk.startsWith('CLASS#'))
+    return { kind: 'classReport', data: stripKeys(item) };
+  if (pk === 'SETTINGS' && sk === 'SAFETY') return { kind: 'safetySetup', data: stripKeys(item) };
   if (pk === 'SETTINGS' && sk === 'LIBRARY') return { kind: 'settings', data: stripKeys(item) };
   return undefined;
 }

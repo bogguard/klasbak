@@ -10,6 +10,7 @@ import { app as equipment } from '../equipment/handler';
 import { app as lostFound } from '../lost-found/handler';
 import { app as photos } from '../photos/handler';
 import { app as readers } from '../readers/handler';
+import { app as safety } from '../safety/handler';
 import { app as staff } from '../staff/handler';
 import { logger } from '../lib/observability';
 import { localPath, writeLocalFile } from '../lib/photo-files';
@@ -92,6 +93,9 @@ server.all('/api/equipment/*', (c) =>
 );
 server.all('/api/lost-found/*', (c) =>
   lostFound.fetch(c.req.raw, fakeEvent(c.req.header('authorization'))),
+);
+server.all('/api/safety/*', (c) =>
+  safety.fetch(c.req.raw, fakeEvent(c.req.header('authorization'))),
 );
 server.all('/api/photos/*', (c) =>
   photos.fetch(c.req.raw, fakeEvent(c.req.header('authorization'))),

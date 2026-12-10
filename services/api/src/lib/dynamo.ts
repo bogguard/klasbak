@@ -105,3 +105,11 @@ export function failedConditionAt(error: unknown, index: number): boolean {
 export function isTransactionCancelled(error: unknown): boolean {
   return error instanceof TransactionCanceledException;
 }
+
+/** Another write touched the same item at the same moment; nothing is wrong, it can be retried. */
+export function isTransactionConflict(error: unknown): boolean {
+  return (
+    error instanceof TransactionCanceledException &&
+    (error.CancellationReasons ?? []).some((reason) => reason.Code === 'TransactionConflict')
+  );
+}

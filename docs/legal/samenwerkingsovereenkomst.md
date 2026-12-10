@@ -20,8 +20,9 @@ ITRW stelt de school Klasbak ter beschikking, online software voor scholen die u
 - **Materiaal:** een overzicht van het materiaal van de school, zoals Chromebooks en tablets: wat er is, waar het staat en aan wie het is uitgegeven.
 - **Schoolfoto’s:** schoolfoto’s opladen, aan leerlingen koppelen en ouders de originele bestanden laten downloaden met een persoonlijke code. Of ouders daarvoor betalen, en hoeveel, beslist de school; ITRW rekent hen niets aan.
 - **Verloren voorwerpen:** gevonden voorwerpen bijhouden met een foto, en ouders en leerlingen ze laten zoeken op een publieke pagina.
+- **Veiligheid en preventie:** evacuaties voorbereiden, oefenen en opvolgen: een checklist, klasbladen en actiekaarten om af te drukken, en een overzicht van welke klassen gecontroleerd zijn en wie er vermist is. De module is een hulpmiddel naast de noodprocedures van de school: ze geeft geen alarm en verwittigt de hulpdiensten niet.
 
-De school zet zelf aan welke modules ze gebruikt, en kan dat op elk moment wijzigen. De schoolbibliotheek, Materiaal en Verloren voorwerpen zitten in de vergoeding; Schoolfoto’s heeft een eigen vergoeding (artikel 4). Brengt ITRW later een module uit, dan meldt het vooraf of die in de vergoeding zit of wat ze kost; de school zet ze alleen aan als ze dat wil. ITRW zorgt voor de hosting, het onderhoud, de beveiliging, back-ups en ondersteuning. De school gebruikt het systeem via een webbrowser; er hoeft niets geïnstalleerd te worden.
+De school zet zelf aan welke modules ze gebruikt, en kan dat op elk moment wijzigen. De schoolbibliotheek, Materiaal, Verloren voorwerpen en Veiligheid en preventie zitten in de vergoeding; Schoolfoto’s heeft een eigen vergoeding (artikel 4). Brengt ITRW later een module uit, dan meldt het vooraf of die in de vergoeding zit of wat ze kost; de school zet ze alleen aan als ze dat wil. ITRW zorgt voor de hosting, het onderhoud, de beveiliging, back-ups en ondersteuning. De school gebruikt het systeem via een webbrowser; er hoeft niets geïnstalleerd te worden.
 
 ## Artikel 3 – Duur en opzegging
 
@@ -37,14 +38,14 @@ De vergoeding is 10 euro per maand, exclusief btw. ITRW factureert jaarlijks voo
 
 Voor de module Schoolfoto’s komt daar 50 euro per schooljaar bij, exclusief btw, voor elk schooljaar (1 september tot en met 31 augustus) waarin de school de module aanzet of laat aanstaan. Het bedrag geldt voor het hele schooljaar, ongeacht het aantal fotodagen en hoe lang de module aanstaat. ITRW factureert het één keer per schooljaar. Staat de module een heel schooljaar uit, dan is er voor dat schooljaar geen vergoeding.
 
-| Inbegrepen                                                                                      | Niet inbegrepen                                                                        |
-| ----------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| Hosting in de Europese Unie en de technische kosten daarvan bij normaal gebruik door één school | Domeinnaam van de school, als die nog niet bestaat                                     |
-| Onderhoud, beveiligingsupdates en back-ups                                                      | Hardware zoals barcodescanners, tablets en etiketvellen                                |
-| De schoolbibliotheek, Materiaal en Verloren voorwerpen, en verbeteringen voor alle gebruikers   | Opleiding ter plaatse                                                                  |
-| Ondersteuning per e-mail (artikel 7)                                                            | Nieuwe functies of maatwerk op vraag van de school (artikel 6)                         |
-| Instellen van het eigen webadres van de school                                                  | Invoeren of omzetten van gegevens uit een ander systeem                                |
-|                                                                                                 | De module Schoolfoto’s (50 euro per schooljaar); een fotograaf en afdrukken van foto’s |
+| Inbegrepen                                                                                                           | Niet inbegrepen                                                                        |
+| -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Hosting in de Europese Unie en de technische kosten daarvan bij normaal gebruik door één school                      | Domeinnaam van de school, als die nog niet bestaat                                     |
+| Onderhoud, beveiligingsupdates en back-ups                                                                           | Hardware zoals barcodescanners, tablets en etiketvellen                                |
+| De schoolbibliotheek, Materiaal, Verloren voorwerpen, Veiligheid en preventie, en verbeteringen voor alle gebruikers | Opleiding ter plaatse                                                                  |
+| Ondersteuning per e-mail (artikel 7)                                                                                 | Nieuwe functies of maatwerk op vraag van de school (artikel 6)                         |
+| Instellen van het eigen webadres van de school                                                                       | Invoeren of omzetten van gegevens uit een ander systeem                                |
+|                                                                                                                      | De module Schoolfoto’s (50 euro per schooljaar); een fotograaf en afdrukken van foto’s |
 
 Blijft een factuur 60 dagen na de vervaldag onbetaald, dan mag ITRW na een schriftelijke herinnering de toegang tijdelijk opschorten. De gegevens van de school blijven in dat geval bewaard en worden niet gewist.
 
@@ -82,6 +83,7 @@ De school:
 - zorgt dat medewerkers met een account de tweestapsverificatie gebruiken en hun aanmeldgegevens niet delen;
 - is verantwoordelijk voor de juistheid van de gegevens die ze invoert, en voor het informeren van leerlingen en ouders over de verwerking van hun gegevens;
 - voor schoolfoto’s: zorgt voor een rechtsgrond (zoals de toestemming van ouders), duidt in de software aan welke leerlingen niet gefotografeerd mogen worden, en maakt zelf afspraken met een fotograaf die ze inhuurt;
+- voor evacuaties: blijft verantwoordelijk voor haar noodplan en haar wettelijke verplichtingen, laat de teksten en actiekaarten nalezen door haar preventieadviseur, en houdt de afgedrukte klasbladen klaar voor als er geen internet of toestel is;
 - gebruikt de toepassing alleen voor de eigen school.
 
 ## Artikel 9 – Gegevens en privacy

@@ -21,6 +21,7 @@ What Klasbak does and what's planned: first the school library, from cataloguing
 | Equipment stock: items, handing out, labels (decision 039)                 | Built; not yet run on AWS     |
 | School photos: photo days, uploads, slips with codes, downloads (040)      | Built; not yet run on AWS     |
 | Lost and found: found items with photos, public page, owner slips (042)    | Built; not yet run on AWS     |
+| Safety: evacuations, checked by class on phone or paper (046)              | Built; not yet run on AWS     |
 
 ## Phase 1 — MVP: run a school library
 
@@ -80,7 +81,7 @@ What Klasbak does and what's planned: first the school library, from cataloguing
 
 ## Beyond the library — modules (decision 036)
 
-Other school tools on the same installation, each switched on per school. Order: equipment, school photos, lost and found, maintenance requests, duty planning.
+Other school tools on the same installation, each switched on per school. Order: equipment, school photos, lost and found, safety and prevention, maintenance requests, duty planning.
 
 ### Module 1 — Equipment (`equipment`, UI "Materiaal")
 
@@ -159,3 +160,34 @@ The box of coats, lunch boxes and drinking bottles: what was found, where it is 
 - Anonymous counts per school year (found, returned, given away), for the report.
 - Labels with the number for the bags, on the existing sheets.
 - A way for parents to say "this is ours" on the public page (it would collect their contact details, so only if schools need it).
+
+### Module 4 — Safety and prevention (`safety`, UI "Veiligheid en preventie")
+
+What a school must have in order for safety, starting with what matters most when it goes wrong: getting everyone out and knowing who is missing. Switched on in Instellingen → Modules; decision 046.
+
+**Version 1: evacuations (built)**
+
+- Preparing: a checklist of 15 points, 8 of them required by the Codex on well-being at work (book III, title 3) with the article; assembly points, per class when they differ; who has which role; a guide for holding a drill, and for when staying inside is safer.
+- On paper: a sheet per class with the pupils, boxes to tick and a QR code; a sheet for the coordinator; an action card per role. Everything works without a phone or internet.
+- Checking a class: the teacher scans the code on the class sheet, without an account, and marks who is missing or absent. Once opened, the list works offline; a check without a connection is sent as soon as there is one.
+- The coordinator's overview: classes that have not reported, who is missing, notes from the classes, filling in what comes in on paper, when the buildings were empty.
+- Afterwards: an evaluation with action points, and a report (PDF) for the fire prevention file.
+- Names are gone 30 days after the end; the numbers and the evaluation stay.
+- Access: _view_ (the overview and the reports) or _manage_.
+
+**Next, one at a time**
+
+- Drills: planning them ahead, with a reminder, and open action points from all drills in one list.
+- Inspections: certificates and reports (lift, boiler, fire extinguishers, electricity) with expiry dates and reminders. Likely next: small, no personal data, and useful all year.
+- Prevention rounds: periodic safety checks with a checklist on a phone.
+- Building logbook: rooms and installations, and what was done to them. Inspections and maintenance planning build on it.
+- Maintenance planning. Overlaps with the planned maintenance requests: design them together.
+- Incident reports: unsafe situations and near misses, with follow-up.
+- Risk assessment: risks and action points.
+- Emergency plan: procedures and contact details, also available offline.
+- First aid: accidents and first-aid interventions. Health data of children (GDPR art. 9), so it needs its own access level, a short retention period and a data protection impact assessment first.
+
+**Open questions**
+
+- Staff and visitors are not counted; the school keeps its own list. Counting staff needs them as readers with a fixed assembly point.
+- Classes split over lesson groups in secondary schools: the sheet is per class, not per lesson.

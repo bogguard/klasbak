@@ -133,7 +133,11 @@
     "PHOTO_DATE_OUT_OF_RANGE": "Choose a date from today until the end of the school year.",
     "NO_PHOTO_CONSENT": "This pupil may not be photographed. Give the photo to someone else or delete it.",
     "PUPIL_HAS_PHOTOS": "This pupil already has photos. Delete them first.",
-    "PHOTO_NOT_UPLOADED": "The photo didn’t arrive completely. Try again."
+    "PHOTO_NOT_UPLOADED": "The photo didn’t arrive completely. Try again.",
+    "CLASS_CODE_UNKNOWN": "We don't know this code (any more). Check the code on the class sheet, or ask the school for a new sheet.",
+    "CHECK_TOO_OLD": "This check was from before the alarm. Check the class again.",
+    "NO_EVACUATION": "No evacuation is going on (any more).",
+    "EVACUATION_ACTIVE": "This evacuation is still going on. End it first."
   },
   "notFound": {
     "title": "This page doesn't exist",
@@ -172,6 +176,10 @@
       "lostFound": {
         "view": "Sees every item, including its owner and where it is kept.",
         "manage": "Adds items, gives them back and cleans up, for example at the reception."
+      },
+      "safety": {
+        "view": "Follows an evacuation, with who is missing, and reads the reports and the checklist.",
+        "manage": "Starts and ends evacuations, fills in classes, prints class sheets and saves the evaluation."
       }
     }
   },
@@ -330,9 +338,13 @@
       "equipment": "Equipment",
       "photos": "School photos",
       "school": "School",
-      "lostFound": "Lost and found"
+      "lostFound": "Lost and found",
+      "safety": "Safety"
     },
-    "lostFound": "Lost and found"
+    "lostFound": "Lost and found",
+    "evacuation": "Evacuation",
+    "safetyPrepare": "Prepare",
+    "safetyGuide": "How to drill"
   },
   "readers": {
     "heading": "Readers",
@@ -564,7 +576,9 @@
       "photos": "School photos",
       "photosHint": "Take school photos yourselves or with a photographer, and let parents download them with a code. Agree on this in the data processing agreement first.",
       "lostFound": "Lost and found",
-      "lostFoundHint": "Keep track of found items with a photo, and let parents and pupils look for them on a public page."
+      "lostFoundHint": "Keep track of found items with a photo, and let parents and pupils look for them on a public page.",
+      "safety": "Safety and prevention",
+      "safetyHint": "Prepare, practise and follow evacuations: teachers check their class with the code on a class sheet. Arrange this in the data processing agreement first."
     }
   },
   "labels": {
@@ -650,23 +664,23 @@
     },
     "what": {
       "heading": "What data do we keep?",
-      "body": "Only what's needed to lend books: your first name, last name, class, card number and, if the school wants, an email address. We also keep track of which books you borrow and when they're due. If the school gives you equipment, such as a Chromebook, we also note which device you have and until when. If the school takes its school photos through this website, we keep those photos too, with your name and class. If you lose something with your name on it, we note with that item that it is yours. Location and camera details are removed from all photos. We don't ask for a date of birth or address."
+      "body": "Only what's needed to lend books: your first name, last name, class, card number and, if the school wants, an email address. We also keep track of which books you borrow and when they're due. If the school gives you equipment, such as a Chromebook, we also note which device you have and until when. If the school takes its school photos through this website, we keep those photos too, with your name and class. If you lose something with your name on it, we note with that item that it is yours. If the school uses this website during an evacuation or a drill, we note per class who was missing or absent. Location and camera details are removed from all photos. We don't ask for a date of birth or address."
     },
     "why": {
       "heading": "What do we use it for?",
-      "body": "To lend books, remind you when they're due and run the library well, to know where the school's equipment is, to let your parents download the school photos, and to get your lost things back to you. Not for advertising. We don't sell or share your data with anyone."
+      "body": "To lend books, remind you when they're due and run the library well, to know where the school's equipment is, to let your parents download the school photos, to get your lost things back to you, and to know quickly during an evacuation whether everyone is safe. Not for advertising. We don't sell or share your data with anyone."
     },
     "retention": {
       "heading": "How long do we keep it?",
-      "body": "What you read is private. A loan is deleted some time after the book is returned (by default after one year; the school can change this). The same goes for equipment you returned. For statistics we only count anonymously, like ‘120 books were lent in October’ or ‘class 3B borrowed 40 books’, never who read what. School photos are deleted after the date on the slip, at the latest at the end of the school year. A found item is deleted, with its photo, a month after it was picked up or given away, and at the latest a year after it was found. When you leave the school, the school can delete all your data."
+      "body": "What you read is private. A loan is deleted some time after the book is returned (by default after one year; the school can change this). The same goes for equipment you returned. For statistics we only count anonymously, like ‘120 books were lent in October’ or ‘class 3B borrowed 40 books’, never who read what. School photos are deleted after the date on the slip, at the latest at the end of the school year. A found item is deleted, with its photo, a month after it was picked up or given away, and at the latest a year after it was found. The names of who was missing or absent in an evacuation are deleted after 30 days; only the numbers stay. When you leave the school, the school can delete all your data."
     },
     "where": {
       "heading": "Where is the data?",
-      "body": "Encrypted at Amazon Web Services, in a data centre in Ireland (European Union). Only staff whom the school gave access to the library, the equipment, the school photos or the lost and found can see the data of that part, and their access is protected with two-step verification. Apart from them, only someone with the code on your slip can see your school photos. The lost and found page only shows photos and a description of the items, never whose they are. We store book covers ourselves, so browsing the catalogue doesn't reach other companies."
+      "body": "Encrypted at Amazon Web Services, in a data centre in Ireland (European Union). Only staff whom the school gave access to the library, the equipment, the school photos, the lost and found or the evacuations can see the data of that part, and their access is protected with two-step verification. Apart from them, only someone with the code on your slip can see your school photos. The lost and found page only shows photos and a description of the items, never whose they are. For an evacuation every class has a sheet with a code. Whoever has that code sees the names of that one class. The teacher's phone remembers that list for at most 30 days, so that it works without internet too. We store book covers ourselves, so browsing the catalogue doesn't reach other companies."
     },
     "cookies": {
       "heading": "Cookies",
-      "body": "We use no tracking or advertising cookies. Your browser only remembers your language and, if you sign in, that you're signed in."
+      "body": "We use no tracking or advertising cookies. Your browser only remembers your language and, if you sign in, that you're signed in. When a teacher opens a class for an evacuation, that browser also remembers the class list, the check and the name the teacher fills in."
     },
     "rights": {
       "heading": "Your rights",
@@ -1434,5 +1448,500 @@
   },
   "readerPicker": {
     "noMatch": "Nobody found. Is this reader active?"
+  },
+  "safety": {
+    "heading": "Evacuation",
+    "intro": "Everyone safely outside, and knowing quickly who is still missing. Teachers check their class with the code on the class sheet; here you see who has reported.",
+    "kinds": {
+      "drill": "Evacuation drill",
+      "real": "Evacuation"
+    },
+    "pupils_one": "{{count}} pupil",
+    "pupils_other": "{{count}} pupils",
+    "active": {
+      "drill": "Drill going on since {{time}}",
+      "real": "Evacuation going on since {{time}}",
+      "open": "Go to the overview"
+    },
+    "start": {
+      "heading": "Start an evacuation",
+      "body": "From now on classes can report who is there. Did you get to a screen later? Then say when the alarm went off: checks from before that moment don't count.",
+      "when": "When did the alarm go off?",
+      "now": "Now",
+      "minutesAgo_one": "{{count}} minute ago",
+      "minutesAgo_other": "{{count}} minutes ago",
+      "drill": "Start a drill",
+      "real": "Start a real evacuation",
+      "alarm": "Klasbak doesn't sound an alarm and doesn't call the emergency services. In a fire or danger, always call 112 first."
+    },
+    "readiness": {
+      "drilled": "Drill held this school year",
+      "notDrilled": "No drill yet this school year",
+      "lastDrill": "Last drill: {{date}}.",
+      "law": "The law asks for at least one evacuation drill a year.",
+      "guide": "How to hold a drill",
+      "prepared": "All required points are in order",
+      "toDo_one": "{{count}} required point left",
+      "toDo_other": "{{count}} required points left",
+      "total": "{{done}} of {{total}} points in order",
+      "prepare": "Go to Prepare"
+    },
+    "history": {
+      "heading": "Earlier evacuations",
+      "empty": "None yet. After a drill you find the report for the fire prevention file here.",
+      "allReported": "All classes reported after {{time}} min",
+      "reported": "{{reported}} of {{total}} classes reported",
+      "evaluated": "Evaluated",
+      "notEvaluated": "To be evaluated",
+      "openActions_one": "{{count}} action open",
+      "openActions_other": "{{count}} actions open"
+    },
+    "badges": {
+      "complete": "Nobody missing",
+      "missing": "{{count}} missing",
+      "absent": "{{count}} absent",
+      "found": "{{count}} found"
+    },
+    "board": {
+      "since": "Alarm at {{time}}",
+      "elapsed": "Time elapsed",
+      "noConnection": "No connection. This is the situation at {{time}}. Carry on with the coordinator's sheet on paper.",
+      "reported": "Classes reported",
+      "missing": "Missing",
+      "absent": "Absent today",
+      "noClasses": "There are no classes with pupils in Klasbak. Use the lists on paper.",
+      "everyoneSafe": "All classes have reported and no pupil is missing.",
+      "missingHeading_one": "{{count}} pupil missing",
+      "missingHeading_other": "{{count}} pupils missing",
+      "by": "reported by {{name}}",
+      "found": "Found",
+      "notes": "Remarks from the classes",
+      "silentHeading_one": "{{count}} class not reported yet",
+      "silentHeading_other": "{{count}} classes not reported yet",
+      "enter": "Fill in",
+      "reportedHeading_one": "{{count}} class reported",
+      "reportedHeading_other": "{{count}} classes reported",
+      "source": {
+        "class": "by the class at {{time}}",
+        "desk": "filled in at {{time}}"
+      },
+      "change": "Change",
+      "enterHint": "Copy what the teacher reports on paper or by word of mouth.",
+      "loadingClass": "Loading the class list…",
+      "saveComplete": "Nobody missing",
+      "cleared": "Buildings are empty",
+      "clearedAt": "Buildings empty at {{time}}",
+      "end": {
+        "drill": "End the drill",
+        "real": "End the evacuation"
+      },
+      "confirmEnd": "End the evacuation? Classes can't report anything after that.",
+      "confirmEndMissing_one": "{{count}} pupil is still missing. End it anyway?",
+      "confirmEndMissing_other": "{{count}} pupils are still missing. End it anyway?",
+      "confirmEndSilent_one": "{{count}} class hasn't reported yet. End it anyway?",
+      "confirmEndSilent_other": "{{count}} classes haven't reported yet. End it anyway?"
+    },
+    "report": {
+      "back": "Back to Evacuation",
+      "title": {
+        "drill": "Report of the evacuation drill",
+        "real": "Report of the evacuation"
+      },
+      "download": "Report as PDF",
+      "start": "Alarm",
+      "cleared": "Buildings empty after",
+      "allReported": "All classes reported after",
+      "end": "End",
+      "classes": "Classes reported",
+      "pupils": "Pupils",
+      "absent": "Absent",
+      "found": "Found",
+      "missing": "Missing at the end",
+      "perClass": "Per class",
+      "class": "Class",
+      "reportedAfter": "Reported after",
+      "after": "reported after {{time}}",
+      "notReported": "Not reported",
+      "names": {
+        "missing": "{{name}} (missing)",
+        "found": "{{name}} (was missing, found)",
+        "absent": "{{name}} (absent)"
+      },
+      "namesKept": "The names of pupils and teachers and the remarks per class are deleted {{count}} days after the evacuation. The numbers and the evaluation stay. The PDF has no pupils' names from this list.",
+      "namesRemoved": "The names and remarks per class have been deleted. The numbers and the evaluation stay.",
+      "footer": "Made with Klasbak on {{date}}. For the fire prevention file.",
+      "page": "{{page}}/{{pages}}",
+      "fileName": "evacuation",
+      "delete": "Delete",
+      "deleteHint": "Only for an evacuation started by mistake. The school must keep the findings of a drill.",
+      "confirmDelete": "Permanently delete this evacuation and its report?"
+    },
+    "evaluation": {
+      "heading": "Evaluation",
+      "intro": "Fill this in the same day, with the people who helped. Keep the report in the fire prevention file.",
+      "announced": "Was the drill announced?",
+      "questions": {
+        "alarm": "Could the alarm be heard well everywhere?",
+        "routes": "Were the evacuation routes and emergency exits clear?",
+        "instructions": "Did everyone know what to do?",
+        "assembly": "Did lining up at the assembly point go smoothly?",
+        "attendance": "Did attendance come in quickly and completely?",
+        "assistance": "Did everyone who needed help get it?",
+        "outside": "Did everyone stay outside until the all-clear?",
+        "allClear": "Was it clear when it was over?"
+      },
+      "yes": "Yes",
+      "no": "No",
+      "noAnswer": "Not filled in",
+      "remarks": "Findings",
+      "remarksHint": "What went well, what can be better? This is kept: don't write pupils' names.",
+      "actions": "Actions",
+      "noActions": "No actions.",
+      "action": "What needs to happen?",
+      "owner": "Who?",
+      "done": "Done",
+      "addAction": "Add an action",
+      "removeAction": "Remove action {{number}}",
+      "save": "Save the evaluation",
+      "saved": "Saved"
+    },
+    "prepare": {
+      "heading": "Prepare",
+      "intro": "What has to be ready before anything happens. Tick what is in order; it is saved at once.",
+      "checklist": "Checklist",
+      "required": "Required",
+      "requiredHint": "Asked by the Belgian Codex on well-being at work, book III, title 3 (fire prevention at the workplace). The article is next to each point.",
+      "recommended": "Recommended",
+      "recommendedHint": "Not a legal duty of its own, but what makes an evacuation go smoothly.",
+      "article": "art. {{article}}",
+      "source": "This list helps you get started but is not complete: other rules apply too, such as those of your fire zone, your school network and the basic standards for buildings. Your prevention adviser knows them and has the last word.",
+      "save": "Save",
+      "saved": "Saved",
+      "printFailed": "Making the PDF failed. Try again."
+    },
+    "preparation": {
+      "plan": {
+        "title": "Evacuation plan at the entrance and on every floor",
+        "body": "With the rooms, the places with a higher fire risk, the exits and emergency exits, the evacuation routes and the assembly points. Made with the prevention adviser and submitted to the Committee for advice."
+      },
+      "procedures": {
+        "title": "Written procedures (internal emergency plan)",
+        "body": "For the fire-fighting service, the evacuation, the drills, the use of fire-fighting equipment and the information and training of staff. With the advice of the prevention adviser and the Committee, and signed as seen by the prevention adviser."
+      },
+      "team": {
+        "title": "A fire-fighting service",
+        "body": "Staff who see to the alert, fight a starting fire, bring people to safety and meet and guide the emergency services. Enough people to cover all buildings, with the training it takes."
+      },
+      "routes": {
+        "title": "Evacuation routes and exits clear and signposted",
+        "body": "Never anything in the way, not even for a while. With signs and safety lighting."
+      },
+      "doors": {
+        "title": "Emergency doors open at once",
+        "body": "They open in the direction of escape, are never locked and anyone can open them without help. No sliding or revolving doors."
+      },
+      "responders": {
+        "title": "Intervention file at the entrance",
+        "body": "For the fire service: among other things the evacuation plan, the list of fire-fighting equipment and where to find the electricity, the shut-off valves, the ventilation and the fire alarm panel."
+      },
+      "informed": {
+        "title": "Everyone knows what to do, also who starts today",
+        "body": "Every member of staff is informed at the latest on the first working day: the risks, the signals and what to do in a fire and an evacuation. Think of substitutes, trainees and supervisors."
+      },
+      "file": {
+        "title": "Fire prevention file is up to date",
+        "body": "With, among other things, the risk analysis, the procedures, the evacuation plan, the checks of the installations and the findings of every evacuation drill. The reports from Klasbak belong here."
+      },
+      "assembly": {
+        "title": "Assembly points that work",
+        "body": "Far enough from the buildings, not in the way of the fire service, large enough for everyone, and with a fixed spot per class. Fill them in below."
+      },
+      "reserves": {
+        "title": "A name and a reserve for every role",
+        "body": "Also on Wednesday afternoons, during childcare and when the head teacher is away."
+      },
+      "sheets": {
+        "title": "A class sheet in every room",
+        "body": "In a folder the teacher takes along, not on display: it has names on it. Print them again after the start of the school year and when pupils join."
+      },
+      "phones": {
+        "title": "Teachers opened their class once",
+        "body": "Whoever scans the code beforehand can also check without internet on the day itself. On an iPhone the list can disappear after a week: scan the code again then, or add the page to the home screen. Sign in beforehand yourself too, on the device you take along."
+      },
+      "assistance": {
+        "title": "An arrangement for who needs help",
+        "body": "Who helps a pupil in a wheelchair, on crutches, or who can't hear well or panics? Write down who and by which route, also upstairs."
+      },
+      "visitors": {
+        "title": "A list of staff and visitors",
+        "body": "Klasbak only counts pupils. Keep track at reception of which staff, parents, volunteers and workers are in, and take that list outside. The same goes for classes on a trip."
+      },
+      "shelter": {
+        "title": "An arrangement for when to stay inside",
+        "body": "With danger outside, such as toxic smoke, sheltering is safer than evacuating. Choose another signal than the fire alarm and practise it too."
+      }
+    },
+    "points": {
+      "heading": "Assembly points",
+      "intro": "They appear on the class sheets and in the overview.",
+      "first": "Assembly point for all classes",
+      "other": "Other assembly point",
+      "placeholder": "e.g. Playground, under the shelter",
+      "classes": "Which classes stand here?",
+      "add": "Another assembly point",
+      "remove": "Remove assembly point {{name}}"
+    },
+    "roles": {
+      "heading": "Who does what",
+      "intro": "Write a name and a reserve for every role. In a small school one person takes several. The names appear on the action cards.",
+      "placeholder": "e.g. Name, reserve: name",
+      "leader": {
+        "title": "Evacuation leader",
+        "body": "Decides, keeps the overview and gives the all-clear.",
+        "tasks": [
+          "Have 112 called in a fire or danger, also when in doubt.",
+          "Put on a hi-vis vest and go to the assembly point.",
+          "Have the evacuation started in Klasbak, or write the time on the coordinator's sheet.",
+          "Ask the sweepers whether the buildings are empty.",
+          "Tell the fire service who is missing and where that person was last seen.",
+          "Let nobody in until the fire service says so. Then give the all-clear."
+        ]
+      },
+      "attendance": {
+        "title": "Attendance coordinator",
+        "body": "Follows which classes have reported and who is missing.",
+        "tasks": [
+          "Take a signed-in device, the coordinator's sheet and a pen.",
+          "Also take the list of staff, visitors and classes on a trip.",
+          "Follow in Klasbak which classes have reported. Walk to the ones that haven't.",
+          "Fill in what you get on paper or by word of mouth.",
+          "Ask around the other classes when someone is missing.",
+          "Tell the evacuation leader at once about everyone missing."
+        ]
+      },
+      "sweepers": {
+        "title": "Sweeper",
+        "body": "Leaves a zone last and checks that it is empty.",
+        "tasks": [
+          "Put on your hi-vis vest and check your zone, if that is safe.",
+          "Also look in toilets, changing rooms, storage rooms and quiet corners.",
+          "Send everyone out by the nearest safe exit.",
+          "Close the doors behind you, not locked.",
+          "If you see smoke or fire, turn back and report it.",
+          "Tell the evacuation leader that your zone is empty, or what you couldn't check."
+        ]
+      },
+      "fireTeam": {
+        "title": "First intervention",
+        "body": "Fights a starting fire, only when that is safe.",
+        "tasks": [
+          "Find out where the alert comes from, always with two.",
+          "Have the alarm sounded and 112 called if that hasn't happened yet.",
+          "Only put out a small starting fire, with a clear way out behind you.",
+          "If it doesn't work at once, close the door and go outside.",
+          "Tell the evacuation leader what you saw and did."
+        ]
+      },
+      "responders": {
+        "title": "Meeting the emergency services",
+        "body": "Waits for the fire service and shows the way.",
+        "tasks": [
+          "Open the gate and keep the access road clear.",
+          "Take the intervention file and the keys.",
+          "Wait for the emergency services at the street, where they can see you.",
+          "Say where it is, what is going on and whether someone is missing.",
+          "Take them to the evacuation leader.",
+          "Keep parents and passers-by at a distance."
+        ]
+      },
+      "assistance": {
+        "title": "Helper for who needs it",
+        "body": "Helps pupils and colleagues who can't get outside alone.",
+        "tasks": [
+          "Go to the person assigned to you.",
+          "Follow the agreed route. Don't use a lift.",
+          "If you can't get outside, go to the agreed safe place and report where you are.",
+          "Stay with them, also at the assembly point.",
+          "Tell the class teacher that you are there."
+        ]
+      },
+      "phone": {
+        "title": "Phone and communication",
+        "body": "Calls the emergency services and keeps the line free.",
+        "tasks": [
+          "Call 112. Say who you are, the address, what is happening and whether anyone is hurt or missing.",
+          "Only hang up when the emergency centre says so.",
+          "If your alarm is connected to a monitoring centre, tell them too.",
+          "Inform the school board and the prevention adviser.",
+          "Only tell parents and press what the evacuation leader approved."
+        ]
+      }
+    },
+    "print": {
+      "heading": "Print",
+      "intro": "Paper always works. You can also simply fill in every class sheet with a pen and hand it over.",
+      "which": "Class sheets",
+      "all": "All classes ({{count}}) + coordinator's sheet",
+      "sheets": "Print class sheets",
+      "busy": "Working…",
+      "sheetsHint": "Every sheet has a QR code that opens the class list on the teacher's own phone, without signing in. The code only opens that one class and works until the end of the school year. A phone keeps the list for at most {{count}} days.",
+      "renew": "New code",
+      "confirmRenew": "Make a new code for {{group}}? The class sheet in use now will no longer work with a phone.",
+      "renewed": "{{group}} has a new code. Print its class sheet again.",
+      "noClasses": "There are no pupils with a class yet.",
+      "toReaders": "Go to Readers",
+      "withoutClass_one": "{{count}} pupil has no class and so is on no sheet: {{names}}. Add the class under Readers.",
+      "withoutClass_other": "{{count}} pupils have no class and so are on no sheet: {{names}}… Add the class under Readers.",
+      "cards": "Print action cards",
+      "cardsHint": "A card per role with what to do, to cut out and laminate."
+    },
+    "sheet": {
+      "heading": "Evacuation",
+      "assemblyPoint": "Assembly point",
+      "steps": [
+        "Take this sheet along. Leave coats and bags.",
+        "Close windows and doors, not locked. Leave the room last.",
+        "Go to the assembly point together. Don't use a lift.",
+        "Count your class: scan the code or tick below.",
+        "Report, also when everyone is there. Never go back inside yourself."
+      ],
+      "scan": "Scan with your phone. No internet? Fill in and hand over.",
+      "pupil": "Pupil",
+      "present": "Present",
+      "total": "Total",
+      "printed": "Printed on {{date}}. Has pupils' names on it: don't put it on display.",
+      "overviewPrinted": "Printed on {{date}}.",
+      "fileName": "evacuation-class-sheets",
+      "overviewHeading": "Coordinator's sheet",
+      "overviewIntro": "For when there is no screen or internet. Tick a class when the teacher reports that nobody is missing, and otherwise write down who. Tell the evacuation leader at once about everyone missing.",
+      "alarmAt": "Alarm at",
+      "clearedAt": "Buildings empty at",
+      "endedAt": "End at",
+      "complete": "Complete",
+      "time": "Time",
+      "missingNames": "Who is missing?"
+    },
+    "cards": {
+      "heading": "Evacuation action card",
+      "assemblyPoints": "Assembly point",
+      "emergency": "Emergency number: 112",
+      "check": "Have your prevention adviser check this card.",
+      "fileName": "evacuation-action-cards"
+    },
+    "guide": {
+      "heading": "How to hold an evacuation drill",
+      "intro": "A drill is a success when you learn something from it, not when everything goes smoothly at once.",
+      "disclaimer": "This is general guidance. Your school's internal emergency plan and the advice of your prevention adviser and the fire service always come first.",
+      "before": {
+        "heading": "Before",
+        "steps": [
+          "Pick a date. One drill a year is required by law. A good rhythm is a first, announced drill in the first term and a second one later in the school year that you don't announce. A boarding school had better practise every term, also in the evening or at night.",
+          "Discuss with your prevention adviser what you want to test: a blocked exit, a drill during the lunch break, an absent head teacher.",
+          "Tell whoever hears or receives the alarm: the monitoring centre if the alarm is connected, and perhaps the neighbours and the fire service.",
+          "Make sure at least two people can operate the fire alarm panel, to start the alarm and switch it off again.",
+          "Go over the procedure with the whole team, also with substitutes, trainees and supervisors. Calmly tell young children what will happen.",
+          "Print the class sheets and the action cards, and have every teacher scan the code once.",
+          "Ask two or three observers to watch what happens on the stairs, at the exits and at the assembly point."
+        ]
+      },
+      "during": {
+        "heading": "During",
+        "steps": [
+          "Sound the alarm and start the drill in Klasbak at once.",
+          "Everyone stops working and calmly goes outside by the nearest clear exit. Coats and bags stay, the lift isn't used.",
+          "The teacher takes the class sheet, closes windows and doors (not locked) and leaves last.",
+          "The sweepers check their zone, toilets included, and report that it is empty. Then tap ‘Buildings are empty’.",
+          "At the assembly point every teacher counts the class and reports who isn't there. A complete class reports too.",
+          "If someone is missing, first ask around the other classes. Whoever stays missing you report to the fire service. Nobody goes back inside.",
+          "Everyone stays outside until the agreed all-clear. The siren stopping is not the all-clear."
+        ]
+      },
+      "after": {
+        "heading": "Afterwards",
+        "steps": [
+          "End the drill in Klasbak and reset the alarm.",
+          "Fill in the evaluation the same day. Also ask pupils and staff what they noticed.",
+          "Turn every problem into an action with a name next to it.",
+          "Keep the report as a PDF in the fire prevention file.",
+          "Discuss it with your prevention adviser and the Committee and change the procedure where needed.",
+          "Tell the team what went well and what changes. Practise that again next time."
+        ]
+      },
+      "shelter": {
+        "heading": "When to stay inside",
+        "steps": [
+          "With danger outside, such as toxic smoke or an accident with hazardous substances, sheltering is safer: everyone goes inside and stays inside.",
+          "Close windows and doors and switch off the ventilation.",
+          "Follow the instructions of the authorities, for example through BE-Alert.",
+          "Agree on another signal than the fire alarm, so nobody runs outside.",
+          "Ask the police and your prevention adviser for advice on other situations, such as an intruder, and put those arrangements in the internal emergency plan."
+        ]
+      },
+      "next": "Ready to start? First see if everything is in order:"
+    },
+    "check": {
+      "heading": "Evacuation",
+      "intro": "For teachers: scan the QR code on the class sheet, or type the code.",
+      "onThisPhone": "Classes on this device",
+      "code": "Code on the class sheet",
+      "codeHint": "Under the QR code, for example K7PM-3QXD-9TWA.",
+      "open": "Open the class",
+      "opening": "One moment…",
+      "offlineUnknown": "No connection, and this class isn't on this device yet. Fill in the class sheet on paper and hand it to the coordinator.",
+      "class": "Class {{group}}",
+      "otherClass": "Other class",
+      "active": {
+        "drill": "Drill. The alarm went off at {{time}}.",
+        "real": "Evacuation. The alarm went off at {{time}}."
+      },
+      "inactive": "No evacuation is going on now. Feel free to see how it works.",
+      "noConnection": "No connection. You can simply carry on checking.",
+      "tooOld": "This check was from before the alarm and doesn't count. Check your class again.",
+      "howTo": "Everyone counts as present unless you say otherwise. ‘Absent’ is for who wasn't at school today.",
+      "missing": "Missing",
+      "absent": "Absent",
+      "more": "Add a remark or your name",
+      "note": "Remark",
+      "noteHint": "E.g. where you last saw someone, or a pupil of another class who is with you.",
+      "checkedBy": "Your name",
+      "checkedByHint": "So the coordinator knows who to talk to.",
+      "submitComplete_one": "The pupil is here",
+      "submitComplete_other": "Everyone is here ({{count}})",
+      "submitAbsent_one": "Nobody missing, {{count}} absent",
+      "submitAbsent_other": "Nobody missing, {{count}} absent",
+      "submitMissing_one": "Report: {{count}} missing",
+      "submitMissing_other": "Report: {{count}} missing",
+      "cancel": "Cancel",
+      "change": "Change",
+      "discard": "Discard",
+      "found": "{{name}} was found",
+      "reported": "Reported",
+      "stay": "Stay with your class until the all-clear. If something changes, change it here.",
+      "notOnList": "a pupil who is not on this list yet",
+      "reportedByDesk": "Filled in or changed by the coordinator. If it isn't right, change it here.",
+      "waiting": {
+        "offline": "Not reported yet",
+        "offlineBody": "There is no connection. Tell or show this to the coordinator. Keep this page open: it keeps trying by itself.",
+        "sending": "Not reported yet",
+        "sendingBody": "Reporting this now. If this stays here, show it to the coordinator.",
+        "noStart": "Ready to report",
+        "noStartBody": "The coordinator hasn't started an evacuation yet. Keep this page open: as soon as that happens, it reports this. If it was a test, tap ‘Discard’."
+      },
+      "summary": {
+        "complete": "nobody missing",
+        "missing_one": "{{count}} missing: {{names}}",
+        "missing_other": "{{count}} missing: {{names}}",
+        "absent_one": "Absent today: {{names}}",
+        "absent_other": "Absent today: {{names}}"
+      },
+      "over": "The evacuation is over",
+      "overBody": "Thank you. Follow your school's arrangements for going back inside.",
+      "close": "Close",
+      "kept": "This class list is on this device and also works without internet.",
+      "notKept": "On this device the page needs internet.",
+      "keptUntil": "The code works until {{date}}.",
+      "codeIs": "Code: {{code}}",
+      "remove": "Remove from this device"
+    }
   }
 }

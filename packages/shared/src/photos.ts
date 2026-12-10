@@ -141,29 +141,6 @@ export type PhotoAccess = {
   }[];
 };
 
-/*
- * Download codes: 12 characters from an alphabet without look-alikes (no 0/O, 1/I/L), about
- * 60 bits. Far too many to guess, so no card number or PIN is needed next to it.
- */
-export const ACCESS_CODE_ALPHABET = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
-export const ACCESS_CODE_LENGTH = 12;
-
-/** What someone typed or scanned, as stored: uppercase, without spaces or dashes. */
-export function normalizeAccessCode(input: string): string {
-  return input.toUpperCase().replace(/[^0-9A-Z]/g, '');
-}
-
-export function isAccessCode(code: string): boolean {
-  return (
-    code.length === ACCESS_CODE_LENGTH && [...code].every((c) => ACCESS_CODE_ALPHABET.includes(c))
-  );
-}
-
-/** "K7PM-3QXD-9TWA": groups of four are easier to type over from paper. */
-export function formatAccessCode(code: string): string {
-  return code.match(/.{1,4}/g)?.join('-') ?? code;
-}
-
 /** The Flemish school year runs from 1 September to 31 August. */
 export function schoolYearEnd(isoDate: string): string {
   const year = Number(isoDate.slice(0, 4));

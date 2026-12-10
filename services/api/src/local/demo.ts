@@ -34,6 +34,18 @@ import type { Actor } from '../lib/auth';
 import { db, env } from '../lib/aws';
 import { brandingKey } from '../lib/keys';
 import { createReader } from '../readers/service';
+import {
+  buildingsCleared,
+  cleanUpEvacuations,
+  endEvacuation,
+  ensureClassCodes,
+  listClasses,
+  pupilFound,
+  reportClass,
+  saveEvaluation,
+  startEvacuation,
+  updateSetup,
+} from '../safety/service';
 import { rebuildSearchIndex } from '../search-indexer/rebuild';
 import { ensureLocalTable } from './table';
 
@@ -384,7 +396,7 @@ async function main() {
     actor,
     {
       ...DEFAULT_SETTINGS,
-      modules: { equipment: true, photos: true, lostFound: true },
+      modules: { equipment: true, photos: true, lostFound: true, safety: true },
       closedPeriods: [
         { from: on('2026-10-26'), to: on('2026-11-01'), label: 'Herfstvakantie' },
         { from: on('2026-12-21'), to: on('2027-01-03'), label: 'Kerstvakantie' },
@@ -667,6 +679,7 @@ async function main() {
   await addEquipment(pupils);
   await addPhotoDay(pupils);
   await addFoundItems(pupils);
+  await addEvacuation();
   console.log(`Search index: ${await rebuildSearchIndex()} titles.`);
 }
 
@@ -855,6 +868,79 @@ async function addFoundItems(pupils: Reader[]) {
   });
   await setFoundItemStatus(actor, scarf.id, 'donated', daysAgo(10));
   console.log('Lost and found: 13 items, 10 still waiting.');
+}
+
+/** What the school prepared, and the drill of the first term: who was missing turned up. */
+async function addEvacuation() {
+  const { classes } = await listClasses();
+  const last = classes.at(-1)?.group;
+  await updateSetup(
+    actor,
+    {
+      done: ['plan', 'procedures', 'team', 'routes', 'doors', 'informed', 'assembly', 'sheets'],
+      assemblyPoints: [
+        { name: 'Speelplaats, onder het afdak', groups: [] },
+        { name: 'Grasveld naast de turnzaal', groups: last ? [last] : [] },
+      ],
+      roles: {
+        leader: 'De directeur, reserve: de zorgcoördinator',
+        attendance: 'Het secretariaat',
+        sweepers: 'Per verdieping de leerkracht van het laatste lokaal',
+      },
+    },
+    0,
+    at(on('2026-09-04')),
+  );
+  const codes = await ensureClassCodes(actor, at(on('2026-09-04')));
+
+  const alarm = at(on('2026-10-09'));
+  const after = (minutes: number, seconds = 0) =>
+    new Date(alarm.getTime() + (minutes * 60 + seconds) * 1000);
+  const { id, startedAt } = await startEvacuation(actor, { kind: 'drill', minutesAgo: 0 }, alarm);
+  let missing: { group: string; pupilId: string } | undefined;
+  for (const [i, { group, code }] of codes.entries()) {
+    const pupils = classes.find((c) => c.group === group)?.pupils ?? [];
+    const isMissing = i === 1 ? pupils.slice(2, 3) : [];
+    const [pupil] = isMissing;
+    if (pupil) missing = { group, pupilId: pupil.id };
+    await reportClass(
+      {
+        code,
+        ageSeconds: 0,
+        missing: isMissing.map((p) => p.id),
+        absent: i % 2 === 0 ? pupils.slice(0, 1).map((p) => p.id) : [],
+      },
+      after(2, 20 + i * 15),
+    );
+  }
+  await buildingsCleared(actor, id, after(3, 10));
+  if (missing) await pupilFound(actor, id, missing.group, missing.pupilId, after(5));
+  const ended = await endEvacuation(actor, id, after(12));
+  await saveEvaluation(
+    actor,
+    id,
+    {
+      announced: true,
+      answers: {
+        alarm: 'no',
+        routes: 'yes',
+        instructions: 'yes',
+        assembly: 'yes',
+        attendance: 'yes',
+        outside: 'yes',
+        allClear: 'no',
+      },
+      remarks: 'Vlot verlopen. In de turnzaal was het alarm nauwelijks te horen.',
+      actions: [
+        { text: 'Sirene in de turnzaal laten nakijken', owner: 'Technische dienst', done: false },
+        { text: 'Een vast signaal afspreken voor het einde van de oefening', done: true },
+      ],
+    },
+    ended.version,
+    after(60),
+  );
+  await cleanUpEvacuations(today);
+  console.log(`Evacuation: one drill on ${localDate(new Date(startedAt))}, with its evaluation.`);
 }
 
 await main();

@@ -224,7 +224,7 @@ function SettingsForm({ settings }: { settings: LibrarySettings }) {
             onChange={(e) =>
               change({ ...values, modules: { ...values.modules, equipment: e.target.checked } })
             }
-            className="mt-1 size-4 accent-[var(--accent)]"
+            className="mt-1 size-4 shrink-0 accent-[var(--accent)]"
           />
           <span>
             <span className="block font-medium">{t('settings.modules.equipment')}</span>
@@ -238,7 +238,7 @@ function SettingsForm({ settings }: { settings: LibrarySettings }) {
             onChange={(e) =>
               change({ ...values, modules: { ...values.modules, photos: e.target.checked } })
             }
-            className="mt-1 size-4 accent-[var(--accent)]"
+            className="mt-1 size-4 shrink-0 accent-[var(--accent)]"
           />
           <span>
             <span className="block font-medium">{t('settings.modules.photos')}</span>
@@ -252,11 +252,25 @@ function SettingsForm({ settings }: { settings: LibrarySettings }) {
             onChange={(e) =>
               change({ ...values, modules: { ...values.modules, lostFound: e.target.checked } })
             }
-            className="mt-1 size-4 accent-[var(--accent)]"
+            className="mt-1 size-4 shrink-0 accent-[var(--accent)]"
           />
           <span>
             <span className="block font-medium">{t('settings.modules.lostFound')}</span>
             <span className="block text-sm text-muted">{t('settings.modules.lostFoundHint')}</span>
+          </span>
+        </label>
+        <label className="flex min-h-11 items-start gap-3">
+          <input
+            type="checkbox"
+            checked={values.modules.safety}
+            onChange={(e) =>
+              change({ ...values, modules: { ...values.modules, safety: e.target.checked } })
+            }
+            className="mt-1 size-4 shrink-0 accent-[var(--accent)]"
+          />
+          <span>
+            <span className="block font-medium">{t('settings.modules.safety')}</span>
+            <span className="block text-sm text-muted">{t('settings.modules.safetyHint')}</span>
           </span>
         </label>
       </fieldset>

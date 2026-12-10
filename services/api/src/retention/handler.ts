@@ -9,6 +9,7 @@ import type { Item } from '../lib/dynamo';
 import { logger, metrics } from '../lib/observability';
 import { removeExpiredFoundItems } from '../lost-found/service';
 import { removeExpiredPhotoDays } from '../photos/service';
+import { cleanUpEvacuations } from '../safety/service';
 
 /*
  * Runs daily (see the template). Reading history is personal data, so returned loans older
@@ -17,14 +18,20 @@ import { removeExpiredPhotoDays } from '../photos/service';
  * piece of equipment follows the same rule (decision 039). School photos are deleted, files and
  * all, after the last day parents could download them, or when the school deleted the photo
  * day (decision 040). Found items go a month after they were closed, and after a year at the latest,
- * with their photo and owner (decision 042).
+ * with their photo and owner (decision 042). A month after an evacuation the pupils' names go; the
+ * numbers stay for the school's fire prevention file (decision 046).
  *
  * A full table scan is fine at school scale (tens of thousands of items, a fraction of a cent).
  */
 export async function handler(
   _event: unknown,
   context?: Context,
-): Promise<{ removed: number; photoDaysRemoved: number; foundItemsRemoved: number }> {
+): Promise<{
+  removed: number;
+  photoDaysRemoved: number;
+  foundItemsRemoved: number;
+  evacuationsCleaned: number;
+}> {
   if (context) logger.addContext(context);
   const removed = await removeOldLoanHistory();
   logger.info('loan history cleaned up', { removed });
@@ -35,8 +42,11 @@ export async function handler(
   const foundItemsRemoved = await removeExpiredFoundItems();
   logger.info('found items cleaned up', { foundItemsRemoved });
   metrics.addMetric('FoundItemsRemoved', MetricUnit.Count, foundItemsRemoved);
+  const evacuationsCleaned = await cleanUpEvacuations();
+  logger.info('evacuations cleaned up', { evacuationsCleaned });
+  metrics.addMetric('EvacuationsCleaned', MetricUnit.Count, evacuationsCleaned);
   metrics.publishStoredMetrics();
-  return { removed, photoDaysRemoved, foundItemsRemoved };
+  return { removed, photoDaysRemoved, foundItemsRemoved, evacuationsCleaned };
 }
 
 export async function removeOldLoanHistory(now = new Date()): Promise<number> {

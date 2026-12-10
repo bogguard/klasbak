@@ -53,3 +53,27 @@ export function bookBarcodeFromInput(input: string, institutionNumber: string | 
     return bookBarcode(institutionNumber, Number(text));
   return text;
 }
+
+/*
+ * Access codes: what someone without an account types or scans from paper (a parent's photo slip,
+ * a class's evacuation sheet). 12 characters from an alphabet without look-alikes (no 0/O,
+ * 1/I/L), about 60 bits. Far too many to guess, so no card number or PIN is needed next to it.
+ */
+export const ACCESS_CODE_ALPHABET = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
+export const ACCESS_CODE_LENGTH = 12;
+
+/** What someone typed or scanned, as stored: uppercase, without spaces or dashes. */
+export function normalizeAccessCode(input: string): string {
+  return input.toUpperCase().replace(/[^0-9A-Z]/g, '');
+}
+
+export function isAccessCode(code: string): boolean {
+  return (
+    code.length === ACCESS_CODE_LENGTH && [...code].every((c) => ACCESS_CODE_ALPHABET.includes(c))
+  );
+}
+
+/** "K7PM-3QXD-9TWA": groups of four are easier to type over from paper. */
+export function formatAccessCode(code: string): string {
+  return code.match(/.{1,4}/g)?.join('-') ?? code;
+}

@@ -10,5 +10,6 @@ export * from './isbn';
 export * from './lostFound';
 export * from './photos';
 export * from './readers';
+export * from './safety';
 export * from './search';
 export * from './staff';

@@ -243,10 +243,47 @@ const router = createBrowserRouter([
               },
             ],
           },
+          {
+            element: <RequireAccess module="safety" level="view" />,
+            children: [
+              {
+                path: 'safety',
+                lazy: async () => ({
+                  Component: (await import('./features/safety/EvacuationsPage')).EvacuationsPage,
+                }),
+              },
+              {
+                path: 'safety/prepare',
+                lazy: async () => ({
+                  Component: (await import('./features/safety/PreparePage')).PreparePage,
+                }),
+              },
+              {
+                path: 'safety/guide',
+                lazy: async () => ({
+                  Component: (await import('./features/safety/GuidePage')).GuidePage,
+                }),
+              },
+              {
+                path: 'safety/evacuations/:id',
+                lazy: async () => ({
+                  Component: (await import('./features/safety/EvacuationPage')).EvacuationPage,
+                }),
+              },
+            ],
+          },
         ],
       },
       { path: '*', element: <NotFoundPage /> },
     ],
+  },
+  // Teachers check their class at the assembly point with the code on its sheet (no sign-in),
+  // also without a connection: without the site's menus, so nothing distracts.
+  {
+    path: 'evacuatie',
+    lazy: async () => ({
+      Component: (await import('./features/safety/PublicEvacuationPage')).PublicEvacuationPage,
+    }),
   },
   // "Mijn boeken": full screen on a library device, without the site's menus.
   {
