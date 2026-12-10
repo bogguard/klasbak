@@ -35,9 +35,11 @@ import {
 import { Alert } from '../../components/ui/Form';
 import { ApiError } from '../../lib/api';
 import { cameraAvailable, LIBRARY_LABEL_FORMATS } from '../../lib/barcodeScanner';
+import { useCan } from '../../lib/auth';
 import { formatDate } from '../../lib/format';
 import { readSpreadsheet, SPREADSHEET_ACCEPT } from '../../lib/spreadsheet';
 import { toCsv } from '../export/buildExport';
+import { TitleLink } from '../catalog/TitleLink';
 import { findByIsbn, useSearchIndex } from '../catalog/useSearchIndex';
 import { useIsbnLookup } from '../manage/api';
 import { useAddExchangeBooks, useExchange, useReturnExchange } from './api';
@@ -50,6 +52,7 @@ import { parseLibraryList, type LibraryListResult, type ListBook } from './libra
 export function ExchangePage() {
   const { t, i18n } = useTranslation();
   const { id = '' } = useParams();
+  const manage = useCan('library', 'manage');
   const exchange = useExchange(id);
   const errorMessage = useErrorMessage();
 
@@ -98,17 +101,19 @@ export function ExchangePage() {
 
       {active ? (
         <>
-          <section aria-labelledby="add-books" className="space-y-4">
-            <h2 id="add-books" className="text-xl font-semibold">
-              {t('exchange.add.heading')}
-            </h2>
-            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-              <ScanBooks exchangeId={id} />
-              <ImportList exchangeId={id} />
-            </div>
-          </section>
+          {manage && (
+            <section aria-labelledby="add-books" className="space-y-4">
+              <h2 id="add-books" className="text-xl font-semibold">
+                {t('exchange.add.heading')}
+              </h2>
+              <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+                <ScanBooks exchangeId={id} />
+                <ImportList exchangeId={id} />
+              </div>
+            </section>
+          )}
           <BookList exchange={data} />
-          <ReturnCollection exchange={data} />
+          {manage && <ReturnCollection exchange={data} />}
         </>
       ) : (
         <>
@@ -661,9 +666,9 @@ function BookList({ exchange }: { exchange: ExchangeDetail }) {
             {exchange.bookList.map((book) => (
               <tr key={book.id}>
                 <td className="px-4 py-3">
-                  <Link to={`/manage/titles/${book.titleId}`} className="hover:underline">
+                  <TitleLink id={book.titleId} className="hover:underline">
                     {book.title?.title ?? '?'}
-                  </Link>
+                  </TitleLink>
                   {book.title?.aviLevel && (
                     <span className="ml-2 text-muted">AVI {book.title.aviLevel}</span>
                   )}

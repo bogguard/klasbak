@@ -7,7 +7,7 @@ import {
   TransactWriteCommand,
   UpdateCommand,
 } from '@aws-sdk/lib-dynamodb';
-import type { FoundItem } from '@klasbak/shared';
+import { accessFromGroups, type FoundItem } from '@klasbak/shared';
 import { mockClient } from 'aws-sdk-client-mock';
 import type { LambdaEvent } from 'hono/aws-lambda';
 import { beforeEach, describe, expect, it } from 'vitest';
@@ -26,7 +26,7 @@ import {
 
 const ddb = mockClient(DynamoDBDocumentClient);
 const s3 = mockClient(S3Client);
-const actor = { userId: 'u1', roles: ['lostfound' as const] };
+const actor = { userId: 'u1', access: accessFromGroups(['lostFound:manage']) };
 const now = new Date('2026-12-05T09:00:00Z');
 const details = { kind: 'Jas', foundOn: '2026-12-04', public: true };
 const reader = { id: 'R1', firstName: 'Lotte', lastName: 'Peeters', group: '3B', active: true };
@@ -261,15 +261,15 @@ describe('who may keep the lost and found', () => {
     } as unknown as LambdaEvent,
   });
 
-  it('lets the lostfound role, librarians and administrators in', async () => {
-    for (const role of ['lostfound', 'librarian', 'admin']) {
+  it('lets in who may look at it, and administrators', async () => {
+    for (const role of ['lostFound:view', 'lostFound:manage', 'admin']) {
       const response = await app.request('/api/lost-found/items', {}, as(role));
       expect(response.status).toBe(200);
     }
   });
 
   it('keeps other staff out', async () => {
-    for (const role of ['equipment', 'photographer', 'teacher', 'reader']) {
+    for (const role of ['library:manage', 'equipment:manage', 'teacher', 'reader']) {
       const response = await app.request('/api/lost-found/items', {}, as(role));
       expect(response.status).toBe(403);
     }

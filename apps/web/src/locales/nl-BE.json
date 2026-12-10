@@ -139,14 +139,41 @@
     "title": "Deze pagina bestaat niet",
     "home": "Naar de catalogus"
   },
-  "roles": {
-    "admin": "beheerder",
-    "librarian": "bibliothecaris",
-    "teacher": "leerkracht",
-    "reader": "lezer",
-    "equipment": "materiaalbeheerder",
-    "photographer": "fotograaf",
-    "lostfound": "verloren voorwerpen"
+  "access": {
+    "label": "Toegang",
+    "admin": "Beheerder",
+    "adminHint": "Mag alles, ook instellingen, medewerkers en de volledige export. Hou dit voor een of twee mensen.",
+    "change": "Wijzigen",
+    "changeFor": "Toegang van {{name}} wijzigen",
+    "save": "Toegang bewaren",
+    "cancel": "Annuleren",
+    "delay": "Is je collega nu aangemeld, dan geldt de wijziging binnen het uur. Het menu past zich aan na opnieuw aanmelden; dan geldt alles meteen.",
+    "moduleOff": "staat nog uit",
+    "levels": {
+      "none": "Geen toegang",
+      "view": "Bekijken",
+      "upload": "Opladen",
+      "manage": "Beheren"
+    },
+    "hints": {
+      "none": "Ziet deze module niet.",
+      "library": {
+        "view": "Ziet uitleningen, lezers, wisselcollecties en statistieken, zonder e-mailadressen en leesgeschiedenis.",
+        "manage": "Uitleenbalie, collectie, labels en lezers: het dagelijkse werk van de bibliotheek."
+      },
+      "equipment": {
+        "view": "Ziet wat er is, waar het staat en wie het heeft.",
+        "manage": "Voegt materiaal toe, past het aan, geeft het uit en neemt het terug."
+      },
+      "photos": {
+        "upload": "Voor de fotograaf, ook een ingehuurde: foto’s opladen en sorteren, zonder de codes van ouders.",
+        "manage": "Maakt fotodagen aan, zet foto’s open voor ouders en drukt de strookjes met codes af."
+      },
+      "lostFound": {
+        "view": "Ziet alle voorwerpen, ook de eigenaar en waar ze bewaard worden.",
+        "manage": "Voegt voorwerpen toe, geeft ze terug en ruimt op, bijvoorbeeld aan het onthaal."
+      }
+    }
   },
   "auth": {
     "heading": "Aanmelden",
@@ -156,8 +183,7 @@
     "submit": "Aanmelden",
     "busy": "Even geduld…",
     "dev": {
-      "notice": "Lokale ontwikkelmodus: kies met welke rol je wilt werken. Op de echte website meld je aan met je gebruikersnaam en wachtwoord.",
-      "signInAs": "Aanmelden als {{role}}"
+      "notice": "Lokale ontwikkelmodus: kies met welke toegang je wilt werken. Op de echte website meld je aan met je gebruikersnaam en wachtwoord."
     },
     "newPassword": {
       "explanation": "Welkom! Kies eerst een eigen wachtwoord.",
@@ -179,9 +205,9 @@
     },
     "forbidden": {
       "title": "Geen toegang",
-      "body": "Deze pagina is alleen voor wie de bibliotheek beheert."
+      "body": "Je account heeft geen toegang tot dit onderdeel. Heb je het nodig, vraag het dan aan een beheerder van de school."
     },
-    "adminOnly": "Dit is voorbehouden aan beheerders. Vraag het aan een beheerder van de bibliotheek."
+    "adminOnly": "Dit is voorbehouden aan beheerders. Vraag het aan een beheerder van de school."
   },
   "manage": {
     "heading": "Beheer van de collectie",
@@ -636,7 +662,7 @@
     },
     "where": {
       "heading": "Waar staan de gegevens?",
-      "body": "Versleuteld bij Amazon Web Services, in een datacenter in Ierland (Europese Unie). Alleen wie de bibliotheek, het materiaal, de schoolfoto’s of de verloren voorwerpen beheert, kan ze bekijken, en hun toegang is beveiligd met tweestapsverificatie. Je schoolfoto’s kan verder alleen bekijken wie de code van je strookje heeft. Op de pagina met verloren voorwerpen staan alleen foto’s en een beschrijving van de voorwerpen, nooit van wie ze zijn. Boekomslagen bewaren we zelf, zodat wie de catalogus bekijkt niet bij andere bedrijven terechtkomt."
+      "body": "Versleuteld bij Amazon Web Services, in een datacenter in Ierland (Europese Unie). Alleen medewerkers die van de school toegang kregen tot de bibliotheek, het materiaal, de schoolfoto’s of de verloren voorwerpen, kunnen de gegevens daarvan bekijken, en hun toegang is beveiligd met tweestapsverificatie. Je schoolfoto’s kan verder alleen bekijken wie de code van je strookje heeft. Op de pagina met verloren voorwerpen staan alleen foto’s en een beschrijving van de voorwerpen, nooit van wie ze zijn. Boekomslagen bewaren we zelf, zodat wie de catalogus bekijkt niet bij andere bedrijven terechtkomt."
     },
     "cookies": {
       "heading": "Cookies",
@@ -657,11 +683,8 @@
   },
   "staff": {
     "heading": "Medewerkers",
-    "explanation": "Wie de bibliotheek mag beheren. Bibliothecarissen doen het dagelijkse werk, beheerders kunnen ook medewerkers toevoegen.",
+    "explanation": "Wie met Klasbak werkt, en welke modules elk mag bekijken of beheren.",
     "name": "Naam",
-    "role": "Rol",
-    "roleOf": "Rol van {{name}}",
-    "roleHint": "Kies ‘materiaalbeheerder’ voor wie alleen het materiaal beheert, zoals de ICT-coördinator, ‘fotograaf’ voor wie alleen schoolfoto’s oplaadt en sorteert (ook een ingehuurde fotograaf), en ‘verloren voorwerpen’ voor wie alleen de verloren voorwerpen bijhoudt, zoals het onthaal. Kies ‘beheerder’ alleen voor wie ook medewerkers moet kunnen beheren.",
     "status": "Status",
     "you": "jij",
     "active": "Actief",
@@ -684,7 +707,7 @@
       "username": "Minstens 3 tekens: kleine letters, cijfers, punt, liggend streepje of koppelteken.",
       "name": "Vul een naam in.",
       "email": "Dit e-mailadres klopt niet.",
-      "role": "Kies een rol."
+      "access": "Kies minstens één module, of maak deze persoon beheerder."
     },
     "credentials": {
       "heading": "Geef deze gegevens door aan je collega",
@@ -1018,8 +1041,8 @@
     },
     "empty": {
       "title": "Nog geen fotodagen",
-      "hint": "Een beheerder van de school maakt een fotodag aan. Daarna kan je hier de foto’s opladen.",
-      "hintAdmin": "Maak een fotodag aan voor de dag dat de foto’s genomen worden."
+      "hint": "Wie de schoolfoto’s beheert, maakt een fotodag aan. Daarna kan je hier de foto’s opladen.",
+      "hintManage": "Maak een fotodag aan voor de dag dat de foto’s genomen worden."
     },
     "new": {
       "button": "Nieuwe fotodag",
@@ -1193,7 +1216,7 @@
       },
       "parents": {
         "title": "Openzetten voor ouders en strookjes afdrukken",
-        "notAdmin": "Een beheerder zet de foto’s open voor ouders."
+        "notManager": "Wie de schoolfoto’s beheert, zet ze open voor ouders."
       }
     },
     "classProgress": "{{done}}/{{total}}",

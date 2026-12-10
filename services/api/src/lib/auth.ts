@@ -1,31 +1,15 @@
 import {
-  EQUIPMENT_ROLES,
-  LOST_FOUND_ROLES,
-  MANAGEMENT_ROLES,
-  PHOTO_ROLES,
-  ROLES,
-  STAFF_ROLES,
-  type Role,
+  accessFromGroups,
+  can,
+  isStaff,
+  type Access,
+  type Level,
+  type Module,
 } from '@klasbak/shared';
 import { ForbiddenError, UnauthorizedError } from './errors';
 
-export { ROLES, type Role };
-
 /** `username` is what Cognito's admin APIs need; `userId` (sub) never changes. */
-export type Actor = { userId: string; username?: string; roles: Role[] };
-
-export const STAFF = STAFF_ROLES;
-export const EQUIPMENT = EQUIPMENT_ROLES;
-export const PHOTOS = PHOTO_ROLES;
-export const LOST_FOUND = LOST_FOUND_ROLES;
-/** Every staff role: for what each management screen needs, like which modules are on. */
-export const MANAGEMENT = MANAGEMENT_ROLES;
-
-/**
- * Tasks with wide impact: library settings (loan rules, retention), bulk imports, deleting a
- * reader with their history, and staff accounts. Daily work stays open to librarians.
- */
-export const ADMIN: readonly Role[] = ['admin'];
+export type Actor = { userId: string; username?: string; access: Access };
 
 /**
  * Builds the actor from JWT claims that the API Gateway authorizer already verified.
@@ -38,21 +22,42 @@ export function actorFromClaims(claims: Record<string, unknown> | undefined): Ac
   return {
     userId,
     username: typeof username === 'string' ? username : undefined,
-    roles: parseGroups(claims?.['cognito:groups']),
+    access: accessFromGroups(parseGroups(claims?.['cognito:groups'])),
   };
 }
 
-export function requireRole(actor: Actor | undefined, allowed: readonly Role[]): Actor {
+/**
+ * As a rule, reading needs a module's lowest level and changing something `manage`. Exceptions are
+ * explained at the route.
+ */
+export function requireAccess<M extends Module>(
+  actor: Actor | undefined,
+  module: M,
+  level: Level<M>,
+): Actor {
+  return allowIf(actor, (access) => can(access, module, level));
+}
+
+/** For what every management screen needs, like which modules are on. */
+export function requireStaff(actor: Actor | undefined): Actor {
+  return allowIf(actor, isStaff);
+}
+
+/**
+ * Tasks with wide impact: settings (loan rules, retention, modules), bulk imports, deleting a
+ * reader with their history, the full export and staff accounts. No module level includes them.
+ */
+export function requireAdmin(actor: Actor | undefined): Actor {
+  return allowIf(actor, (access) => access.admin);
+}
+
+function allowIf(actor: Actor | undefined, allowed: (access: Access) => boolean): Actor {
   if (!actor) throw new UnauthorizedError();
-  if (!actor.roles.some((role) => allowed.includes(role))) throw new ForbiddenError();
+  if (!allowed(actor.access)) throw new ForbiddenError();
   return actor;
 }
 
-function parseGroups(raw: unknown): Role[] {
-  const groups = Array.isArray(raw)
-    ? raw
-    : typeof raw === 'string'
-      ? raw.replace(/^\[|\]$/g, '').split(/[\s,]+/)
-      : [];
-  return groups.filter((g): g is Role => ROLES.includes(g as Role));
+function parseGroups(raw: unknown): unknown[] {
+  if (Array.isArray(raw)) return raw;
+  return typeof raw === 'string' ? raw.replace(/^\[|\]$/g, '').split(/[\s,]+/) : [];
 }

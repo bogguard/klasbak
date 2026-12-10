@@ -23,7 +23,7 @@ const enabledSince = new Map<string, number>();
 let client: CognitoIdentityProviderClient | undefined;
 
 export async function assertStaffMfa(actor: Actor, now = Date.now()): Promise<void> {
-  if (process.env.STAFF_MFA_REQUIRED !== 'true' || !isStaff(actor.roles)) return;
+  if (process.env.STAFF_MFA_REQUIRED !== 'true' || !isStaff(actor.access)) return;
   const cachedAt = enabledSince.get(actor.userId);
   if (cachedAt && now - cachedAt < CACHE_MS) return;
 

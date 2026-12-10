@@ -164,15 +164,43 @@ Resources:
   AdminGroup:
     Type: AWS::Cognito::UserPoolGroup
     Properties: { UserPoolId: !Ref UserPool, GroupName: admin, Precedence: 0 }
-  LibrarianGroup:
-    Type: AWS::Cognito::UserPoolGroup
-    Properties: { UserPoolId: !Ref UserPool, GroupName: librarian, Precedence: 1 }
   TeacherGroup:
     Type: AWS::Cognito::UserPoolGroup
     Properties: { UserPoolId: !Ref UserPool, GroupName: teacher, Precedence: 2 }
   ReaderGroup:
     Type: AWS::Cognito::UserPoolGroup
     Properties: { UserPoolId: !Ref UserPool, GroupName: reader, Precedence: 3 }
+  # Access per module (decision 045): one group per module and level, the same list as
+  # MODULE_LEVELS in packages/shared/src/auth.ts (a test compares them).
+  LibraryViewGroup:
+    Type: AWS::Cognito::UserPoolGroup
+    Properties: { UserPoolId: !Ref UserPool, GroupName: 'library:view' }
+  LibraryManageGroup:
+    Type: AWS::Cognito::UserPoolGroup
+    Properties: { UserPoolId: !Ref UserPool, GroupName: 'library:manage' }
+  EquipmentViewGroup:
+    Type: AWS::Cognito::UserPoolGroup
+    Properties: { UserPoolId: !Ref UserPool, GroupName: 'equipment:view' }
+  EquipmentManageGroup:
+    Type: AWS::Cognito::UserPoolGroup
+    Properties: { UserPoolId: !Ref UserPool, GroupName: 'equipment:manage' }
+  PhotosUploadGroup:
+    Type: AWS::Cognito::UserPoolGroup
+    Properties: { UserPoolId: !Ref UserPool, GroupName: 'photos:upload' }
+  PhotosManageGroup:
+    Type: AWS::Cognito::UserPoolGroup
+    Properties: { UserPoolId: !Ref UserPool, GroupName: 'photos:manage' }
+  LostFoundViewGroup:
+    Type: AWS::Cognito::UserPoolGroup
+    Properties: { UserPoolId: !Ref UserPool, GroupName: 'lostFound:view' }
+  LostFoundManageGroup:
+    Type: AWS::Cognito::UserPoolGroup
+    Properties: { UserPoolId: !Ref UserPool, GroupName: 'lostFound:manage' }
+  # The roles from before: accounts still in them keep that access (LEGACY_GROUPS). Remove these
+  # once no installation has anyone in them.
+  LibrarianGroup:
+    Type: AWS::Cognito::UserPoolGroup
+    Properties: { UserPoolId: !Ref UserPool, GroupName: librarian, Precedence: 1 }
   EquipmentGroup:
     Type: AWS::Cognito::UserPoolGroup
     Properties: { UserPoolId: !Ref UserPool, GroupName: equipment, Precedence: 4 }
@@ -465,6 +493,8 @@ Resources:
               Action:
                 - cognito-idp:AdminGetUser
                 - cognito-idp:AdminCreateUser
+                # Only to undo an account that could not be completed.
+                - cognito-idp:AdminDeleteUser
                 - cognito-idp:AdminAddUserToGroup
                 - cognito-idp:AdminRemoveUserFromGroup
                 - cognito-idp:AdminListGroupsForUser

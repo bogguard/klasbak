@@ -1,4 +1,4 @@
-import type { CreateStaffRequest, StaffMember, StaffRole } from '@klasbak/shared';
+import type { Access, CreateStaffRequest, StaffMember } from '@klasbak/shared';
 import { cognitoDirectory } from './cognito-directory';
 import { memoryDirectory } from './memory-directory';
 
@@ -10,7 +10,7 @@ export interface StaffDirectory {
   list(): Promise<StaffMember[]>;
   get(username: string): Promise<StaffMember | undefined>;
   create(input: CreateStaffRequest, temporaryPassword: string): Promise<StaffMember>;
-  setRole(username: string, role: StaffRole): Promise<void>;
+  setAccess(username: string, access: Access): Promise<void>;
   setEnabled(username: string, enabled: boolean): Promise<void>;
   setTemporaryPassword(username: string, password: string): Promise<void>;
   resetMfa(username: string): Promise<void>;

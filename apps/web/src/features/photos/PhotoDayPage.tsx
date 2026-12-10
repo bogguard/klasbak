@@ -30,7 +30,7 @@ import {
   useErrorMessage,
 } from '../../components/ui/Feedback';
 import { Alert, Field, inputHeight } from '../../components/ui/Form';
-import { useIsAdmin } from '../../lib/auth';
+import { useCan } from '../../lib/auth';
 import { useConfig } from '../../lib/config';
 import { compareGroups, formatDate } from '../../lib/format';
 import { loadLogo } from '../labels/pdf';
@@ -144,7 +144,7 @@ type Overview = ReturnType<typeof useDayOverview>;
 function DayView({ detail, pupils }: { detail: PhotoDayDetail; pupils: PhotoPupil[] }) {
   const { t, i18n } = useTranslation();
   const { day, photos } = detail;
-  const isAdmin = useIsAdmin();
+  const manage = useCan('photos', 'manage');
   const overview = useDayOverview(detail, pupils);
   const [params, setParams] = useSearchParams();
   const fallback = overview.unassigned.length > 0 ? UNASSIGNED : (overview.groups[0] ?? NO_CLASS);
@@ -224,12 +224,12 @@ function DayView({ detail, pupils }: { detail: PhotoDayDetail; pupils: PhotoPupi
               ? t('photos.parents.openUntil', {
                   date: formatDate(day.availableUntil, i18n.language),
                 })
-              : isAdmin
+              : manage
                 ? t('photos.parents.closed')
-                : t('photos.steps.parents.notAdmin')
+                : t('photos.steps.parents.notManager')
           }
         >
-          {isAdmin && <ParentsPanel day={day} pupils={pupils} group={classOnPage} />}
+          {manage && <ParentsPanel day={day} pupils={pupils} group={classOnPage} />}
         </Step>
       </ol>
 
@@ -242,7 +242,7 @@ function DayView({ detail, pupils }: { detail: PhotoDayDetail; pupils: PhotoPupi
         groupLabel={groupLabel}
       />
 
-      {isAdmin && <DayEditor day={day} />}
+      {manage && <DayEditor day={day} />}
     </>
   );
 }
@@ -530,7 +530,7 @@ function PupilRow({
   onOpen: (photo: Photo) => void;
 }) {
   const { t } = useTranslation();
-  const isAdmin = useIsAdmin();
+  const manage = useCan('photos', 'manage');
   const setNoPhoto = useSetNoPhoto(day.id);
   const renew = useRenewCode(day.id);
   const errorMessage = useErrorMessage();
@@ -554,13 +554,13 @@ function PupilRow({
 
   const actions: { label: string; run: () => void }[] = [];
   // Only without photos: the server refuses "no photos" while there are some.
-  if (isAdmin && (noPhoto || photos.length === 0)) {
+  if (manage && (noPhoto || photos.length === 0)) {
     actions.push({
       label: noPhoto ? t('photos.noPhoto.undo') : t('photos.noPhoto.set'),
       run: () => setNoPhoto.mutate({ readerId: pupil.id, noPhoto: !noPhoto }),
     });
   }
-  if (isAdmin && hasCode) {
+  if (manage && hasCode) {
     actions.push({ label: t('photos.codes.renew'), run: () => void renewCode().catch(() => {}) });
   }
   const failed = setNoPhoto.error ?? renew.error;

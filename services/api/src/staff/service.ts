@@ -1,7 +1,7 @@
 import type {
+  Access,
   CreateStaffRequest,
   StaffMember,
-  StaffRole,
   TemporaryCredentials,
 } from '@klasbak/shared';
 import { randomInt } from 'node:crypto';
@@ -11,7 +11,7 @@ import { ConflictError, NotFoundError } from '../lib/errors';
 import { staffDirectory } from './directory';
 
 /*
- * Staff accounts (admins and librarians), managed by admins. Two safety rules:
+ * Staff accounts, managed by admins. Two safety rules:
  * nobody changes their own account here (no accidental self-lockout), and there is always
  * at least one active admin left.
  */
@@ -47,17 +47,17 @@ export async function createStaff(
 export async function updateStaff(
   actor: Actor,
   username: string,
-  changes: { role?: StaffRole; enabled?: boolean },
+  changes: { access?: Access; enabled?: boolean },
 ): Promise<StaffMember> {
   const member = await otherStaffMember(actor, username);
   const losesAdmin =
-    member.role === 'admin' &&
+    member.access.admin &&
     member.enabled &&
-    ((changes.role && changes.role !== 'admin') || changes.enabled === false);
+    (changes.access?.admin === false || changes.enabled === false);
   if (losesAdmin) await assertAnotherActiveAdmin(username);
 
   const directory = staffDirectory();
-  if (changes.role && changes.role !== member.role) await directory.setRole(username, changes.role);
+  if (changes.access) await directory.setAccess(username, changes.access);
   if (changes.enabled !== undefined && changes.enabled !== member.enabled) {
     await directory.setEnabled(username, changes.enabled);
   }
@@ -96,7 +96,7 @@ async function otherStaffMember(actor: Actor, username: string): Promise<StaffMe
 
 async function assertAnotherActiveAdmin(username: string): Promise<void> {
   const admins = (await staffDirectory().list()).filter(
-    (m) => m.role === 'admin' && m.enabled && m.username !== username,
+    (m) => m.access.admin && m.enabled && m.username !== username,
   );
   if (admins.length === 0) {
     throw new ConflictError('LAST_ADMIN', 'There must always be at least one active admin');

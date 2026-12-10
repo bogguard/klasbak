@@ -3,7 +3,6 @@ import MiniSearch from 'minisearch';
 import { BarChart3, Download, Printer, TriangleAlert } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router';
 import { Button, Skeleton, StatusMessage, useErrorMessage } from '../../components/ui/Feedback';
 import { TitleCover } from '../catalog/TitleCover';
 import { useSearchIndex } from '../catalog/useSearchIndex';
@@ -11,6 +10,7 @@ import { useConfig } from '../../lib/config';
 import { formatDate } from '../../lib/format';
 import { useStatistics } from '../circulation/api';
 import { useExchanges } from '../exchange/api';
+import { TitleLink } from '../catalog/TitleLink';
 import { statisticsCsv } from './reportCsv';
 import { summarize, type CatalogueTitle } from './summary';
 
@@ -223,12 +223,9 @@ export function StatisticsPage() {
                     {title.removed ? (
                       <p className="line-clamp-2 font-medium">{title.title}</p>
                     ) : (
-                      <Link
-                        to={`/manage/titles/${title.id}`}
-                        className="line-clamp-2 font-medium hover:underline"
-                      >
+                      <TitleLink id={title.id} className="line-clamp-2 font-medium hover:underline">
                         {title.title}
-                      </Link>
+                      </TitleLink>
                     )}
                     {title.authors && (
                       <p className="truncate text-sm text-muted">{title.authors}</p>
@@ -299,12 +296,12 @@ export function StatisticsPage() {
               <ul className="flex flex-wrap gap-2">
                 {summary.notLent.slice(0, 30).map((title) => (
                   <li key={title.id}>
-                    <Link
-                      to={`/manage/titles/${title.id}`}
+                    <TitleLink
+                      id={title.id}
                       className="inline-flex min-h-9 items-center rounded-full border border-line bg-surface px-3 text-sm hover:bg-surface-sunken"
                     >
                       {title.title}
-                    </Link>
+                    </TitleLink>
                   </li>
                 ))}
                 {summary.notLent.length > 30 && (

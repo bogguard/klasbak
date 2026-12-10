@@ -34,8 +34,11 @@ const TMP = 'site/.tmp';
 mkdirSync(OUT, { recursive: true });
 mkdirSync(TMP, { recursive: true });
 
-const get = async (path, role = 'librarian') =>
-  (await fetch(BASE + path, { headers: { authorization: `Dev ${role}` } })).json();
+/** Who the pictures are taken as: the librarian of a small school, who keeps the rest too. */
+const LIBRARIAN = 'library:manage,equipment:manage,lostFound:manage';
+
+const get = async (path, access = LIBRARIAN) =>
+  (await fetch(BASE + path, { headers: { authorization: `Dev ${access}` } })).json();
 
 // Demo data the shots need.
 const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Brussels' });
@@ -62,7 +65,7 @@ if (!pupil || !reading || shelf.length < 2 || !exchange || !damaged) {
 
 const browser = await chromium.launch();
 // 1100 px wide: the app's content fills more of the picture, so it reads well on the site.
-async function open(path, { role = 'librarian', width = 1100, height = 640, scale = 2 } = {}) {
+async function open(path, { access = LIBRARIAN, width = 1100, height = 640, scale = 2 } = {}) {
   const context = await browser.newContext({
     viewport: { width, height },
     deviceScaleFactor: scale,
@@ -70,7 +73,7 @@ async function open(path, { role = 'librarian', width = 1100, height = 640, scal
     timezoneId: 'Europe/Brussels',
     acceptDownloads: true,
   });
-  await context.addInitScript((r) => sessionStorage.setItem('dev-role', r), role);
+  await context.addInitScript((a) => sessionStorage.setItem('dev-access', a), access);
   await context.addInitScript((l) => localStorage.setItem('language', l), LANG);
   await context.addInitScript(() => (window.print = () => {}));
   const page = await context.newPage();
@@ -125,12 +128,12 @@ async function pdfImage(page, button, name, crop) {
 }
 
 // The catalogue, on a laptop and on a phone.
-await shot(await open('/', { role: '', height: 700 }), 'catalogue');
-await shot(await open('/', { role: '', width: 390, height: 844, scale: 3 }), 'phone');
+await shot(await open('/', { access: '', height: 700 }), 'catalogue');
+await shot(await open('/', { access: '', width: 390, height: 844, scale: 3 }), 'phone');
 
 // A title's page in the catalogue.
 {
-  const page = await open('/', { role: '' });
+  const page = await open('/', { access: '' });
   await page.locator('#q').fill('dolfje');
   await page.waitForTimeout(600);
   await page.locator('main a[href^="/titles/"]').first().click();
@@ -174,7 +177,7 @@ await shot(await open(`/manage/titles/${damaged}`, { height: 700 }), 'copies');
     file,
     ['Leerlingenlijst', 'Stamboeknummer;Naam;Voornaam;Klasgroep', ...rows].join('\r\n'),
   );
-  const page = await open('/manage/readers/import', { role: 'admin', height: 600 });
+  const page = await open('/manage/readers/import', { access: 'admin', height: 600 });
   await page.locator('input[type=file]').setInputFiles(file);
   const preview = page.getByText(UI.preview);
   await preview.waitFor();
@@ -213,11 +216,14 @@ await shot(await open(`/manage/titles/${damaged}`, { height: 700 }), 'copies');
   await shot(page, 'statistics');
 }
 
-await shot(await open('/manage/equipment', { role: 'equipment', height: 700 }), 'equipment');
+await shot(
+  await open('/manage/equipment', { access: 'equipment:manage', height: 700 }),
+  'equipment',
+);
 
 // Lost and found: the public page as parents see it, with the pictures of found-photos.mjs.
 await addFoundPhotos(BASE);
-await shot(await open('/verloren', { role: '', height: 900 }), 'lost-found');
+await shot(await open('/verloren', { access: '', height: 900 }), 'lost-found');
 
 // School photos: made-up people (never real children), uploaded through the app to the demo's
 // photo day, which is then opened to parents. Pictures made with AI in video/photos (local, see
@@ -244,11 +250,11 @@ await shot(await open('/verloren', { role: '', height: 900 }), 'lost-found');
   if (!absent) throw new Error('Run `npm run demo` first');
   const group = absent.group;
   if (detail.photos.length === 0) {
-    const page = await open('/', { role: 'admin' });
+    const page = await open('/', { access: 'admin' });
     const drawn = await page.evaluate(drawPictures, pupils.length);
     await page.context().close();
     const upload = async (query, files) => {
-      const up = await open(`/manage/photos/${day.id}/upload?${query}`, { role: 'admin' });
+      const up = await open(`/manage/photos/${day.id}/upload?${query}`, { access: 'admin' });
       await up.locator('input[type=file]').setInputFiles(
         files.map((data, i) => ({
           name: `IMG_${1000 + i}.JPG`,
@@ -291,7 +297,7 @@ await shot(await open('/verloren', { role: '', height: 900 }), 'lost-found');
     });
   }
   const page = await open(`/manage/photos/${day.id}?class=${encodeURIComponent(group)}`, {
-    role: 'admin',
+    access: 'admin',
     height: 760,
   });
   await page.waitForTimeout(800);

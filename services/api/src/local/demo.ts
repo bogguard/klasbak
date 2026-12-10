@@ -1,6 +1,7 @@
 import './env';
 import { BatchWriteCommand, ScanCommand, type ScanCommandOutput } from '@aws-sdk/lib-dynamodb';
 import {
+  ADMIN_ACCESS,
   DEFAULT_SETTINGS,
   isClosed,
   localDate,
@@ -51,7 +52,7 @@ if (!process.env.DYNAMODB_ENDPOINT?.includes('localhost')) {
   throw new Error('The demo data is for the local database only (DYNAMODB_ENDPOINT=localhost).');
 }
 
-const actor: Actor = { userId: 'demo', roles: ['admin'] };
+const actor: Actor = { userId: 'demo', access: ADMIN_ACCESS };
 // DEMO_TODAY=2027-05-20 shows the demo as on another day (to check it in every season).
 const today = process.env.DEMO_TODAY ? new Date(`${process.env.DEMO_TODAY}T16:00:00Z`) : new Date();
 

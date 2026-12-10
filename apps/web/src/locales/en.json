@@ -139,14 +139,41 @@
     "title": "This page doesn't exist",
     "home": "Go to the catalogue"
   },
-  "roles": {
-    "admin": "administrator",
-    "librarian": "librarian",
-    "teacher": "teacher",
-    "reader": "reader",
-    "equipment": "equipment manager",
-    "photographer": "photographer",
-    "lostfound": "lost and found"
+  "access": {
+    "label": "Access",
+    "admin": "Administrator",
+    "adminHint": "May do everything, including settings, staff and the full export. Keep this to one or two people.",
+    "change": "Change",
+    "changeFor": "Change the access of {{name}}",
+    "save": "Save access",
+    "cancel": "Cancel",
+    "delay": "If your colleague is signed in now, the change applies within the hour. Their menu follows when they sign in again; then everything applies at once.",
+    "moduleOff": "still switched off",
+    "levels": {
+      "none": "No access",
+      "view": "View",
+      "upload": "Upload",
+      "manage": "Manage"
+    },
+    "hints": {
+      "none": "Doesn’t see this module.",
+      "library": {
+        "view": "Sees loans, readers, exchange collections and statistics, without email addresses and reading history.",
+        "manage": "Lending desk, collection, labels and readers: the library’s daily work."
+      },
+      "equipment": {
+        "view": "Sees what there is, where it is and who has it.",
+        "manage": "Adds equipment, changes it, hands it out and takes it back."
+      },
+      "photos": {
+        "upload": "For the photographer, a hired one too: uploads and sorts photos, without the parents’ codes.",
+        "manage": "Creates photo days, opens photos to parents and prints the slips with codes."
+      },
+      "lostFound": {
+        "view": "Sees every item, including its owner and where it is kept.",
+        "manage": "Adds items, gives them back and cleans up, for example at the reception."
+      }
+    }
   },
   "auth": {
     "heading": "Sign in",
@@ -156,8 +183,7 @@
     "submit": "Sign in",
     "busy": "One moment…",
     "dev": {
-      "notice": "Local development mode: choose a role to work with. On the real website you sign in with your username and password.",
-      "signInAs": "Sign in as {{role}}"
+      "notice": "Local development mode: choose the access to work with. On the real website you sign in with your username and password."
     },
     "newPassword": {
       "explanation": "Welcome! Please choose your own password first.",
@@ -179,9 +205,9 @@
     },
     "forbidden": {
       "title": "No access",
-      "body": "This page is only for people who manage the library."
+      "body": "Your account has no access to this part. If you need it, ask one of the school’s administrators."
     },
-    "adminOnly": "This is for administrators only. Ask one of the library's administrators."
+    "adminOnly": "This is for administrators only. Ask one of the school’s administrators."
   },
   "manage": {
     "heading": "Manage the collection",
@@ -636,7 +662,7 @@
     },
     "where": {
       "heading": "Where is the data?",
-      "body": "Encrypted at Amazon Web Services, in a data centre in Ireland (European Union). Only the people who run the library, the equipment, the school photos or the lost and found can see it, and their access is protected with two-step verification. Apart from them, only someone with the code on your slip can see your school photos. The lost and found page only shows photos and a description of the items, never whose they are. We store book covers ourselves, so browsing the catalogue doesn't reach other companies."
+      "body": "Encrypted at Amazon Web Services, in a data centre in Ireland (European Union). Only staff whom the school gave access to the library, the equipment, the school photos or the lost and found can see the data of that part, and their access is protected with two-step verification. Apart from them, only someone with the code on your slip can see your school photos. The lost and found page only shows photos and a description of the items, never whose they are. We store book covers ourselves, so browsing the catalogue doesn't reach other companies."
     },
     "cookies": {
       "heading": "Cookies",
@@ -657,11 +683,8 @@
   },
   "staff": {
     "heading": "Staff",
-    "explanation": "Who may manage the library. Librarians do the daily work; administrators can also add staff.",
+    "explanation": "Who works with Klasbak, and which modules each person may view or manage.",
     "name": "Name",
-    "role": "Role",
-    "roleOf": "Role of {{name}}",
-    "roleHint": "Choose ‘equipment manager’ for people who only manage equipment, like the ICT coordinator, ‘photographer’ for people who only upload and sort school photos (a hired photographer too), and ‘lost and found’ for people who only keep the lost and found, like the reception. Choose ‘administrator’ only for people who also need to manage staff.",
     "status": "Status",
     "you": "you",
     "active": "Active",
@@ -684,7 +707,7 @@
       "username": "At least 3 characters: lowercase letters, digits, dot, underscore or dash.",
       "name": "Please enter a name.",
       "email": "This email address is not valid.",
-      "role": "Choose a role."
+      "access": "Choose at least one module, or make this person an administrator."
     },
     "credentials": {
       "heading": "Pass these details on to your colleague",
@@ -1018,8 +1041,8 @@
     },
     "empty": {
       "title": "No photo days yet",
-      "hint": "An administrator of the school creates a photo day. Then you can upload the photos here.",
-      "hintAdmin": "Create a photo day for the day the photos will be taken."
+      "hint": "Whoever manages the school photos creates a photo day. Then you can upload the photos here.",
+      "hintManage": "Create a photo day for the day the photos will be taken."
     },
     "new": {
       "button": "New photo day",
@@ -1193,7 +1216,7 @@
       },
       "parents": {
         "title": "Open to parents and print the slips",
-        "notAdmin": "An administrator opens the photos to parents."
+        "notManager": "Whoever manages the school photos opens them to parents."
       }
     },
     "classProgress": "{{done}}/{{total}}",

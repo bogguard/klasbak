@@ -1,5 +1,5 @@
 import { localDate, type Loan } from '@klasbak/shared';
-import { BookCheck, FileText, Printer, TriangleAlert } from 'lucide-react';
+import { BookCheck, FileText, MonitorSmartphone, Printer, TriangleAlert } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useSearchParams } from 'react-router';
@@ -10,6 +10,7 @@ import {
   StatusMessage,
   useErrorMessage,
 } from '../../components/ui/Feedback';
+import { useCan } from '../../lib/auth';
 import { useConfig } from '../../lib/config';
 import { compareGroups, daysBetween, formatDate, formatTimestampDate } from '../../lib/format';
 import { loadLogo } from '../labels/pdf';
@@ -20,6 +21,7 @@ import { reminderSlips, reminderSlipsPdf } from './reminders';
 export function LoansPage() {
   const { t, i18n } = useTranslation();
   const [params, setParams] = useSearchParams();
+  const manage = useCan('library', 'manage');
   const overdue = params.get('all') !== 'true';
   const group = params.get('group') ?? '';
   const loans = useLoans(overdue);
@@ -87,6 +89,16 @@ export function LoansPage() {
           {overdue ? t('loans.headingOverdue') : t('loans.headingAll')}
         </h1>
         <div className="flex flex-wrap gap-2 print:hidden">
+          {/* Others open it from the desk; a device that may only look starts here. */}
+          {!manage && (
+            <Link
+              to="/kiosk"
+              className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-line bg-surface px-4 font-medium hover:bg-surface-sunken"
+            >
+              <MonitorSmartphone className="size-4" aria-hidden="true" />
+              {t('myBooks.open')}
+            </Link>
+          )}
           {overdue && visible.length > 0 && (
             <Button onClick={() => void printReminders()} disabled={slipsBusy}>
               <FileText className="size-4" aria-hidden="true" />

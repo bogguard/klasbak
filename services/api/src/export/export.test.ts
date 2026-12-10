@@ -1,10 +1,11 @@
 import { DynamoDBDocumentClient, PutCommand, ScanCommand } from '@aws-sdk/lib-dynamodb';
+import { ADMIN_ACCESS } from '@klasbak/shared';
 import { mockClient } from 'aws-sdk-client-mock';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { exportPage } from './service';
 
 const ddb = mockClient(DynamoDBDocumentClient);
-const admin = { userId: 'a', roles: ['admin' as const] };
+const admin = { userId: 'a', access: ADMIN_ACCESS };
 
 beforeEach(() => {
   ddb.reset();

@@ -1,5 +1,6 @@
 import { MetricUnit } from '@aws-lambda-powertools/metrics';
 import {
+  can,
   assetBarcode,
   readerName,
   type Asset,
@@ -43,10 +44,12 @@ export function listAssets(): Promise<Asset[]> {
   return repository.listAssets();
 }
 
-export async function getAssetDetail(assetId: string): Promise<AssetDetail> {
+/** Who may only look sees who has the item now, not who had it before (decision 045). */
+export async function viewAsset(actor: Actor, assetId: string): Promise<AssetDetail> {
+  const manages = can(actor.access, 'equipment', 'manage');
   const [asset, history] = await Promise.all([
     repository.getAsset(assetId),
-    repository.assetHistory(assetId),
+    manages ? repository.assetHistory(assetId) : [],
   ]);
   if (!asset) throw new NotFoundError('Asset');
   return { asset, history };

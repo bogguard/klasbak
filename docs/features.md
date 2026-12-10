@@ -8,7 +8,7 @@ What Klasbak does and what's planned: first the school library, from cataloguing
 | -------------------------------------------------------------------------- | ----------------------------- |
 | Catalogue API: titles, copies, barcodes, ISBN lookup, covers, audit        | Built and tested; runs on AWS |
 | Public catalogue: search (in browser) and title page                       | Built; runs on AWS            |
-| Sign-in (Cognito, or dev roles locally) and staff "Beheer" screens         | Built; tested on AWS (dev)    |
+| Sign-in (Cognito, or a dev sign-in locally) and staff "Beheer" screens     | Built; tested on AWS (dev)    |
 | Readers: list, add/edit, CSV import                                        | Built; runs on AWS            |
 | Lending desk, overdue/loan lists (printable), loan rules and closed days   | Built and tested; runs on AWS |
 | Barcode labels and reader cards (PDF)                                      | Built; runs on AWS            |
@@ -54,7 +54,7 @@ What Klasbak does and what's planned: first the school library, from cataloguing
 
 **Platform**
 
-- Roles: admin, librarian, teacher, reader. Staff MFA.
+- Staff accounts with access per module: view or manage (decision 045); administrators do everything. Staff MFA. Later: sign-in for teachers and readers.
 - Audit log of important actions.
 - Settings: library name, logo, opening hours, closed days, loan policies.
 
@@ -97,7 +97,7 @@ The first need is stock: what the school has and where it is, checked now and th
 - Labels from the existing sheets, with their own print queue.
 - Handing out to a reader, when a school wants it (scan the card or search), with an optional due date and a filter for what's late. Taking back asks in what state it returns.
 - Who had an item is personal data: on the reader's page, in the export and the erasure, and removed after the retention period.
-- Role `equipment` for the ICT coordinator: only this module, no rights in the library. Librarians and administrators can manage equipment too.
+- Access: _view_ (what there is, where, and who has it) or _manage_, apart from the library, e.g. for the ICT coordinator.
 
 **Next, when a school misses it**
 
@@ -132,7 +132,7 @@ The school takes its own school photos, or hires a photographer only to take the
 - Opening to parents until a date (30 days by default, at the latest 31 August); slips per class with a code and a QR code; a new code for a lost slip.
 - `/fotos` for parents: type or scan the code, see the portraits and the class photo, download one by one or all as a zip.
 - Everything deleted the night after the last day (or after the school deletes the photo day); erased with the reader.
-- Role `photographer`: uploads and sorts, nothing else.
+- Access: _upload_ for the photographer (uploads and sorts, never sees a code) or _manage_ (photo days, consent, codes, opening to parents).
 
 **Next, when schools ask**
 
@@ -152,7 +152,7 @@ The box of coats, lunch boxes and drinking bottles: what was found, where it is 
 - Returned, given away or thrown away; a mistake is undone. A clean-up closes everything found before a date in one go (no items with an owner, valuables unticked).
 - `/verloren` for parents and pupils, without sign-in: photos, search, a filter per kind, a large photo on a tap, and the school's text about picking up. Valuables (phone, keys) are not shown by default. An A4 poster with a QR code to the page, and a tab to it on the school's public pages (decision 043).
 - Photos without location or camera details. Closed items are deleted with their photo after a month, every item after a year at the latest; erasing a reader takes them off their items.
-- Role `lostfound` for the reception or secretariat: only this module. Librarians and administrators can keep it too.
+- Access: _view_ or _manage_, apart from the library, e.g. for the reception or secretariat.
 
 **Next, when schools ask**
 

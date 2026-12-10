@@ -1,6 +1,11 @@
 import './env';
 import type { CopyInput, ReaderInput, TitleInput } from '@klasbak/shared';
-import { DEFAULT_SETTINGS, ReaderInputSchema, TitleInputSchema } from '@klasbak/shared';
+import {
+  ADMIN_ACCESS,
+  DEFAULT_SETTINGS,
+  ReaderInputSchema,
+  TitleInputSchema,
+} from '@klasbak/shared';
 import { getTitleWithCopies, scanAllTitles } from '../catalog/repository';
 import { addCopy, createTitle, updateCopy } from '../catalog/service';
 import { getSettings, scan, updateSettings } from '../circulation/service';
@@ -16,7 +21,7 @@ import { ensureLocalTable, migrateLocalData } from './table';
  * Each part is only added when it's missing. Start fresh with `docker compose down -v`.
  */
 
-const actor: Actor = { userId: 'seed', roles: ['admin'] };
+const actor: Actor = { userId: 'seed', access: ADMIN_ACCESS };
 
 type Sample = { title: Partial<TitleInput>; copies: CopyInput[]; lost?: boolean };
 

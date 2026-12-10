@@ -11,6 +11,7 @@ import {
   useErrorMessage,
 } from '../../components/ui/Feedback';
 import { Alert, Field } from '../../components/ui/Form';
+import { useCan } from '../../lib/auth';
 import { formatDate } from '../../lib/format';
 import { useCreateExchange, useExchanges } from './api';
 
@@ -20,6 +21,7 @@ import { useCreateExchange, useExchanges } from './api';
  */
 export function ExchangesPage() {
   const { t } = useTranslation();
+  const manage = useCan('library', 'manage');
   const exchanges = useExchanges();
   const errorMessage = useErrorMessage();
   const [creating, setCreating] = useState(false);
@@ -28,7 +30,7 @@ export function ExchangesPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-3xl font-semibold tracking-tight">{t('exchange.heading')}</h1>
-        {!creating && (
+        {manage && !creating && (
           <Button onClick={() => setCreating(true)}>
             <Plus className="size-4" aria-hidden="true" />
             {t('exchange.new')}
@@ -52,9 +54,11 @@ export function ExchangesPage() {
           <StatusMessage
             icon={<ArrowLeftRight className="size-6" />}
             title={t('exchange.none')}
-            action={<Button onClick={() => setCreating(true)}>{t('exchange.new')}</Button>}
+            action={
+              manage && <Button onClick={() => setCreating(true)}>{t('exchange.new')}</Button>
+            }
           >
-            {t('exchange.noneHint')}
+            {manage && t('exchange.noneHint')}
           </StatusMessage>
         )
       ) : (

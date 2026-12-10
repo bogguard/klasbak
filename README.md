@@ -222,8 +222,8 @@ skipped. Locally, set `GOOGLE_BOOKS_API_KEY` in the terminal before `npm run dev
 ## Running the library
 
 - **Staff accounts** are managed by administrators in the app, under School → **Medewerkers**: add a
-  colleague (the app shows a temporary password once, to pass on), change their role, give a new
-  password, reset two-step verification after a lost or new phone, or deactivate the account.
+  colleague (the app shows a temporary password once, to pass on), set per module what they may
+  view or manage, give a new password, reset two-step verification after a lost or new phone, or deactivate the account.
 - **Staff sign-in** requires two-step verification. The first sign-in shows a QR code for an
   authenticator app.
 - **No administrator left who can sign in?** Create a new one with `scripts/create-admin.sh`
@@ -237,8 +237,9 @@ skipped. Locally, set `GOOGLE_BOOKS_API_KEY` in the terminal before `npm run dev
 ## Keeping track of equipment
 
 Switched on in Instellingen → **Modules**; the menu then shows the section **Materiaal**. It is off by default,
-and the API refuses requests while it is off. Give the ICT coordinator the role
-_materiaalbeheerder_ (School → **Medewerkers**): they see this module and nothing of the library.
+and the API refuses requests while it is off. Give the ICT coordinator the access
+_Materiaal: beheren_ (School → **Medewerkers**): they see this module and nothing of the library.
+With _bekijken_ someone sees what there is and who has it, without changing anything.
 
 - **The overview**: per kind, how many there are and how many are free; below it every item with
   its place and status. Filter on a place or status, or search.
@@ -259,12 +260,12 @@ _materiaalbeheerder_ (School → **Medewerkers**): they see this module and noth
 ## School photos
 
 Switched on in Instellingen → **Modules**; the menu then shows the section **Schoolfoto’s**. Off by default.
-Give the photographer (someone of the school, or one the school hires) the role _fotograaf_
-(School → **Medewerkers**): they upload and sort photos and see nothing else. Opening the photos to
-parents, who may not be photographed and the download codes are for administrators. See
+Give the photographer (someone of the school, or one the school hires) the access _Schoolfoto’s:
+opladen_ (School → **Medewerkers**): they upload and sort photos and see nothing else.
+Opening the photos to parents, who may not be photographed and the download codes need _Schoolfoto’s: beheren_. See
 [decision 040](docs/decisions.md).
 
-- **A photo day**: an administrator creates one (name and date).
+- **A photo day**: whoever manages the photos creates one (name and date).
 - **Taking the photos**: for each pupil, first a photo of their pupil card, or of their line on the
   class list (Afdrukken → **Klaslijst**, with a barcode per pupil, alternately left and right), then
   the portraits. For the class photo, first photograph the class photo code at the top of the list.
@@ -286,9 +287,9 @@ parents, who may not be photographed and the download codes are for administrato
 ## Lost and found
 
 Switched on in Instellingen → **Modules**; the menu then shows the section **Verloren voorwerpen**.
-Off by default. Give whoever keeps the box (the reception, the secretariat) the role _verloren
-voorwerpen_ (School → **Medewerkers**): they see this module and nothing else. Librarians and
-administrators can keep it too. See [decision 042](docs/decisions.md).
+Off by default. Give whoever keeps the box (the reception, the secretariat) the access _Verloren
+voorwerpen: beheren_ (School → **Medewerkers**); alone, they see this module and
+nothing else. See [decision 042](docs/decisions.md).
 
 - **Adding**: Voorwerp toevoegen, made for a phone next to the box: take a photo, tap what it is,
   add a colour or size, save. The form starts again for the next one, keeping the day and where it
@@ -324,13 +325,13 @@ npm run seed        # once, in a second terminal: a small sample catalogue
 The local API runs the same code as the Lambdas. A small server
 ([services/api/src/local/server.ts](services/api/src/local/server.ts)) stands in for the AWS parts:
 
-| On AWS                                                       | Locally                                                                                                                        |
-| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
-| Cognito sign-in + API Gateway JWT check                      | Dev sign-in: header `Authorization: Dev librarian` (or `admin`, `equipment`, `photographer`, `lostfound`, `teacher`, `reader`) |
-| DynamoDB                                                     | DynamoDB Local in Docker (data kept in a Docker volume)                                                                        |
-| DynamoDB stream → search indexer Lambda                      | Index rebuilt right after each change                                                                                          |
-| S3 + CloudFront for covers, search and lost and found photos | Files in `.local/public`, served by the local server                                                                           |
-| Photos bucket with signed links                              | Files in `.local/photos`, uploaded and served at `/local-photos` by the local server                                           |
+| On AWS                                                       | Locally                                                                                        |
+| ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
+| Cognito sign-in + API Gateway JWT check                      | Dev sign-in: header `Authorization: Dev admin` (or groups: `Dev library:manage,photos:upload`) |
+| DynamoDB                                                     | DynamoDB Local in Docker (data kept in a Docker volume)                                        |
+| DynamoDB stream → search indexer Lambda                      | Index rebuilt right after each change                                                          |
+| S3 + CloudFront for covers, search and lost and found photos | Files in `.local/public`, served by the local server                                           |
+| Photos bucket with signed links                              | Files in `.local/photos`, uploaded and served at `/local-photos` by the local server           |
 
 To work on the frontend against a deployed dev stack instead, put its `AppUrl` in
 `apps/web/.env.local` (see `.env.example`) and run `npm run dev`.
@@ -362,11 +363,9 @@ School) are kept. It refuses to run against AWS. Then it loads:
   from the public library (in use until their return date, then returned with their book list) and
   the school holidays as closed days.
 
-Open http://localhost:5173, choose **Aanmelden** and sign in as a role (no password locally):
-**beheerder** (admin) sees everything, including Instellingen; **bibliothecaris** (librarian) the
-desk, catalogue, readers, statistics and equipment; **materiaalbeheerder** (equipment) only the
-equipment; **fotograaf** (photographer) only the school photos; **verloren voorwerpen** (lostfound) only the lost
-and found. Run `npm run demo` again to start from a clean demo; after
+Open http://localhost:5173, choose **Aanmelden** and choose which access to work with (no
+password locally): **Beheerder** sees everything, including Instellingen; the others see one module,
+or several, to view or to manage. Run `npm run demo` again to start from a clean demo; after
 `docker compose down -v` the database is empty. To see the demo as on another day (e.g. to check a
 change in another season), run `DEMO_TODAY=2027-05-20 npm run demo`.
 

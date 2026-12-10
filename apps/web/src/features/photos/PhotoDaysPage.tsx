@@ -11,7 +11,7 @@ import {
   useErrorMessage,
 } from '../../components/ui/Feedback';
 import { Alert, Field, inputHeight } from '../../components/ui/Form';
-import { useIsAdmin } from '../../lib/auth';
+import { useCan } from '../../lib/auth';
 import { formatDate } from '../../lib/format';
 import { useCreatePhotoDay, usePhotoDays } from './api';
 
@@ -28,11 +28,11 @@ export function PhotoDayStatus({ day }: { day: PhotoDay }) {
   return <Badge>{day.availableUntil ? t('photos.status.closed') : t('photos.status.draft')}</Badge>;
 }
 
-/** Photo days, newest first; an administrator adds a new one here. */
+/** Photo days, newest first; who manages the photos adds a new one here. */
 export function PhotoDaysPage() {
   const { t, i18n } = useTranslation();
   const days = usePhotoDays();
-  const isAdmin = useIsAdmin();
+  const manage = useCan('photos', 'manage');
   const errorMessage = useErrorMessage();
   const [adding, setAdding] = useState(false);
 
@@ -40,7 +40,7 @@ export function PhotoDaysPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-3xl font-semibold tracking-tight">{t('photos.heading')}</h1>
-        {isAdmin && !adding && (
+        {manage && !adding && (
           <Button onClick={() => setAdding(true)}>
             <Plus className="size-4" aria-hidden="true" />
             {t('photos.new.button')}
@@ -61,7 +61,7 @@ export function PhotoDaysPage() {
         />
       ) : days.data.length === 0 ? (
         <StatusMessage icon={<Camera className="size-6" />} title={t('photos.empty.title')}>
-          {isAdmin ? t('photos.empty.hintAdmin') : t('photos.empty.hint')}
+          {manage ? t('photos.empty.hintManage') : t('photos.empty.hint')}
         </StatusMessage>
       ) : (
         <ul className="grid gap-3 sm:grid-cols-2">

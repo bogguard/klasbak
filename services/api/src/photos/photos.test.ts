@@ -14,7 +14,7 @@ import {
   QueryCommand,
   TransactWriteCommand,
 } from '@aws-sdk/lib-dynamodb';
-import { isAccessCode, type Photo, type PhotoDay } from '@klasbak/shared';
+import { ADMIN_ACCESS, isAccessCode, type Photo, type PhotoDay } from '@klasbak/shared';
 import { mockClient } from 'aws-sdk-client-mock';
 import type { LambdaEvent } from 'hono/aws-lambda';
 import { beforeEach, describe, expect, it } from 'vitest';
@@ -31,7 +31,7 @@ import {
 
 const ddb = mockClient(DynamoDBDocumentClient);
 const s3 = mockClient(S3Client);
-const admin = { userId: 'a1', roles: ['admin' as const] };
+const admin = { userId: 'a1', access: ADMIN_ACCESS };
 const now = new Date('2026-11-02T09:00:00Z');
 
 const DAY = '01JD0000000000000000000000';
@@ -372,30 +372,30 @@ describe('who may do what', () => {
   });
   const json = { 'content-type': 'application/json' };
 
-  it('keeps librarians, the equipment role, teachers and readers out', async () => {
-    for (const role of ['librarian', 'equipment', 'teacher', 'reader']) {
+  it('keeps everyone without access to the photos out', async () => {
+    for (const role of ['library:manage', 'equipment:manage', 'teacher', 'reader']) {
       const response = await app.request('/api/photos/days', {}, as(role));
       expect(response.status).toBe(403);
     }
   });
 
-  it('leaves opening, consent and codes to administrators, not the photographer', async () => {
+  it('leaves opening, consent and codes to who manages the photos, not the photographer', async () => {
     const attempts = [
       app.request(
         `/api/photos/days/${DAY}`,
         { method: 'PUT', headers: json, body: '{}' },
-        as('photographer'),
+        as('photos:upload'),
       ),
-      app.request(`/api/photos/days/${DAY}/codes`, { method: 'POST' }, as('photographer')),
+      app.request(`/api/photos/days/${DAY}/codes`, { method: 'POST' }, as('photos:upload')),
       app.request(
         `/api/photos/days/${DAY}/pupils/${PHOTO}`,
         { method: 'PUT', headers: json, body: '{}' },
-        as('photographer'),
+        as('photos:upload'),
       ),
       app.request(
         '/api/photos/days',
         { method: 'POST', headers: json, body: '{}' },
-        as('photographer'),
+        as('photos:upload'),
       ),
     ];
     for (const response of await Promise.all(attempts)) expect(response.status).toBe(403);

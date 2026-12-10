@@ -1,4 +1,4 @@
-import type { StaffMember } from '@klasbak/shared';
+import { accessFromGroups, type StaffMember } from '@klasbak/shared';
 import { ConflictError } from '../lib/errors';
 import type { StaffDirectory } from './directory';
 
@@ -12,7 +12,7 @@ const members = new Map<string, StaffMember>(
     {
       username: `dev-${role}`,
       name: `Dev ${role}`,
-      role,
+      access: accessFromGroups([role]),
       status: 'active',
       enabled: true,
       mfaEnabled: true,
@@ -43,8 +43,8 @@ export const memoryDirectory: StaffDirectory = {
     members.set(input.username, member);
     return member;
   },
-  async setRole(username, role) {
-    existing(username).role = role;
+  async setAccess(username, access) {
+    existing(username).access = access;
   },
   async setEnabled(username, enabled) {
     existing(username).enabled = enabled;
