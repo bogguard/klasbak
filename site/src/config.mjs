@@ -13,6 +13,8 @@ export const config = {
   photosYoutubeId: 'nsIJ17ecYDk',
   // The short webinar about Verloren voorwerpen (lost and found), below the one about Schoolfoto’s.
   lostFoundYoutubeId: 'clr7IfUpNyQ',
+  // The short webinar about Veiligheid en preventie (evacuations), below the one about Verloren voorwerpen.
+  safetyYoutubeId: 'ugXJy7IaC2M',
   company: {
     name: 'InTheRealWorld BV',
     address: 'Burgemeester Van Ackerwijk A 39, 9240 Zele',

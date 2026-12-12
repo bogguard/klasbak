@@ -29,7 +29,8 @@ for the PDFs; book covers need an internet connection). The school photos shot u
 made-up portraits (never real children) to the demo's photo day: the AI pictures in `video/photos/`
 (kept locally, see `video/README.md`), or drawings without them. The lost and found shot puts the
 pictures of `video/photos/found/` on the demo's found items (`scripts/found-photos.mjs`); without
-them the items keep their coloured tiles:
+them the items keep their coloured tiles. The safety shot starts a drill and reads the time from the
+API: start it with `video/lib/clock-shim.cjs` for a time during school (`video/README.md`):
 
 ```bash
 npm run demo && node site/scripts/screenshots.mjs

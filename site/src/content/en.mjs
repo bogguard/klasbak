@@ -4,7 +4,7 @@ export default {
   meta: {
     title: 'Klasbak: solid, affordable software for your school',
     description:
-      'Open-source software for schools. A school library that lends in two scans, with a catalogue with real covers, labels, reader cards and statistics. An overview of your Chromebooks and other equipment. School photos in your own hands, affordable for school and parents. And the lost and found online, so parents can look. In the browser, data in the EU, €10 a month; school photos €50 a school year extra.',
+      'Open-source software for schools. A school library that lends in two scans, with a catalogue with real covers, labels, reader cards and statistics. An overview of your Chromebooks and other equipment. School photos in your own hands, affordable for school and parents. The lost and found online, so parents can look. And evacuations prepared and practised, with who is outside per class. In the browser, data in the EU, €10 a month; school photos €50 a school year extra.',
   },
   nav: {
     features: 'Features',
@@ -20,7 +20,7 @@ export default {
   hero: {
     eyebrow: 'Open source · Made in Flanders',
     title: 'Software for your school, solid and affordable.',
-    lead: 'Klasbak starts with what every school needs: a school library that lends in two scans, an overview of the Chromebooks and other equipment, school photos in your own hands and the lost and found online. All in the browser, ready to use, for a fixed monthly price.',
+    lead: 'Klasbak starts with what every school needs: a school library that lends in two scans, an overview of the Chromebooks and other equipment, school photos in your own hands, the lost and found online and evacuations you practise with ease. All in the browser, ready to use, for a fixed monthly price.',
     primary: 'Get started with your school',
     secondary: 'See it in action',
     facts: ['€10 a month', 'Nothing to install', 'Data in the EU'],
@@ -167,6 +167,27 @@ export default {
       },
       alt: 'The public lost and found page: photos of coats, a lunch box and drinking bottles, with where and when they were found.',
     },
+    {
+      id: 'safety',
+      kicker: 'For the prevention adviser',
+      title: 'Knowing who is outside in an evacuation',
+      text: 'The fire alarm goes off, and a few minutes later you only want to know one thing: is everyone outside? Each teacher scans the code on the class sheet and marks who is missing or absent. No app, no account, and it works without internet too. The coordinator sees class by class who has reported and who is still missing.',
+      points: [
+        'A checklist of what Belgian law requires, with the article next to it',
+        'Assembly points, who does what, class sheets and action cards to print',
+        'A paper sheet always works: the coordinator fills it in',
+        'Afterwards an evaluation, actions and a report for the fire prevention file',
+        'Pupils’ names are deleted after 30 days; the numbers stay',
+        'Included in the price. Klasbak raises no alarm: your emergency plan stays the basis',
+      ],
+      image: 'safety',
+      video: {
+        config: 'safetyYoutubeId',
+        target: 'video-veiligheid',
+        label: 'Watch the short video',
+      },
+      alt: 'The coordinator’s overview during an evacuation drill: how long ago the alarm went off, how many classes have reported, one missing pupil and the classes that have not reported yet.',
+    },
   ],
   more: {
     title: 'And also',
@@ -220,6 +241,11 @@ export default {
       text: 'From the box at reception to the school’s site: adding an item with a phone, finding the owner, clearing out, and what parents see at home. In Dutch, with Dutch subtitles.',
       play: 'Play the webinar about the lost and found',
     },
+    safety: {
+      title: 'Evacuations, in a short video',
+      text: 'From preparing to the report: class sheets and action cards, a drill on the coordinator’s laptop and a teacher’s phone, also when the internet drops out.',
+      play: 'Play the webinar about safety and prevention',
+    },
   },
   privacy: {
     kicker: 'Safe and privacy-friendly',
@@ -228,7 +254,7 @@ export default {
       { title: 'In Europe', text: 'Everything is stored in a data centre in Ireland, encrypted.' },
       {
         title: 'Only the team',
-        text: 'Whoever runs the library, the equipment, the school photos or the lost and found signs in with a password and a code on their phone.',
+        text: 'Whoever runs the library, the equipment, the school photos, the lost and found or the evacuations signs in with a password and a code on their phone.',
       },
       {
         title: 'As little as possible',
@@ -259,7 +285,7 @@ export default {
         'Your own installation, with data in the EU',
         'Updates and security fixes',
         'Backups: any moment of the last 35 days',
-        'The school library, Equipment and Lost and found',
+        'The school library, Equipment, Lost and found and Safety and prevention',
         'School photos: €50 a school year extra, if you use the module',
         'No limit on pupils, books or devices',
         'Help by email',
@@ -332,6 +358,10 @@ export default {
         a: 'Yes. Switch on Lost and found in the settings. Whoever keeps the box takes a photo of each item. Parents and pupils look on the school’s site, without an account. What nobody collects, you clear out in one go after a while, and a month later it is deleted. It is included in the price.',
       },
       {
+        q: 'Does Klasbak help with an evacuation drill?',
+        a: 'Yes. Switch on Safety and prevention in the settings. You get ready what the law requires, print a class sheet with a code for each class, and during the drill each teacher reports on their phone who is outside. Afterwards you keep the report in the fire prevention file. Klasbak raises no alarm and does not call the emergency services: your school’s emergency plan stays the basis. It is included in the price.',
+      },
+      {
         q: 'Will there be more?',
         a: 'That’s the plan. Klasbak is made of modules you switch on when you need them. What comes first depends on what schools ask for. Got an idea? Email us.',
       },
@@ -352,7 +382,7 @@ export default {
   },
   footer: {
     tagline:
-      'Solid, affordable open-source software for schools: the library, the equipment, the school photos, the lost and found and what comes next.',
+      'Solid, affordable open-source software for schools: the library, the equipment, the school photos, the lost and found, safety and what comes next.',
     by: 'A project by',
     vat: 'VAT',
     source: 'Source code',
