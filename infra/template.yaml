@@ -196,6 +196,12 @@ Resources:
   LostFoundManageGroup:
     Type: AWS::Cognito::UserPoolGroup
     Properties: { UserPoolId: !Ref UserPool, GroupName: 'lostFound:manage' }
+  SafetyViewGroup:
+    Type: AWS::Cognito::UserPoolGroup
+    Properties: { UserPoolId: !Ref UserPool, GroupName: 'safety:view' }
+  SafetyManageGroup:
+    Type: AWS::Cognito::UserPoolGroup
+    Properties: { UserPoolId: !Ref UserPool, GroupName: 'safety:manage' }
   # The roles from before: accounts still in them keep that access (LEGACY_GROUPS). Remove these
   # once no installation has anyone in them.
   LibrarianGroup:
@@ -477,6 +483,45 @@ Resources:
     Properties:
       RetentionInDays: !If [IsProd, 30, 7]
 
+  SafetyFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Description: Safety and prevention (evacuation; classes report without an account)
+      CodeUri: ../services/api/dist/safety
+      Handler: handler.handler
+      # Making the codes for every class writes a few items per class.
+      Timeout: 25
+      LoggingConfig:
+        LogGroup: !Ref SafetyLogGroup
+      Policies:
+        - DynamoDBCrudPolicy: { TableName: !Ref Table }
+        - Statement:
+            - Effect: Allow
+              Action: cognito-idp:AdminGetUser
+              Resource: !GetAtt UserPool.Arn
+      Events:
+        # No tighter throttling than the default, unlike the other public routes: in an evacuation
+        # every class opens its sheet at the same moment. The codes can't be guessed either way.
+        Classes:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: /api/safety/public/{proxy+}
+            Method: POST
+            Auth:
+              Authorizer: NONE
+        Staff:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: /api/safety/{proxy+}
+            Method: ANY
+
+  SafetyLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      RetentionInDays: !If [IsProd, 30, 7]
+
   StaffFunction:
     Type: AWS::Serverless::Function
     Properties:
@@ -527,7 +572,7 @@ Resources:
   RetentionFunction:
     Type: AWS::Serverless::Function
     Properties:
-      Description: Daily removal of old reading history, expired school photos and found items (privacy)
+      Description: Daily removal of old reading history, expired school photos, found items and names in evacuations (privacy)
       CodeUri: ../services/api/dist/retention
       Handler: handler.handler
       Timeout: 300
@@ -942,6 +987,7 @@ Resources:
           !Ref ReadersLogGroup,
           !Ref EquipmentLogGroup,
           !Ref LostFoundLogGroup,
+          !Ref SafetyLogGroup,
           !Ref CirculationLogGroup,
           !Ref StaffLogGroup,
           !Ref RetentionLogGroup,
@@ -963,6 +1009,7 @@ Resources:
           !Ref ReadersLogGroup,
           !Ref EquipmentLogGroup,
           !Ref LostFoundLogGroup,
+          !Ref SafetyLogGroup,
           !Ref CirculationLogGroup,
           !Ref StaffLogGroup,
           !Ref RetentionLogGroup,
@@ -985,6 +1032,7 @@ Resources:
           !Ref CirculationLogGroup,
           !Ref EquipmentLogGroup,
           !Ref LostFoundLogGroup,
+          !Ref SafetyLogGroup,
           !Ref StaffLogGroup,
         ]
       QueryString: |
@@ -1004,6 +1052,7 @@ Resources:
           !Ref CirculationLogGroup,
           !Ref EquipmentLogGroup,
           !Ref LostFoundLogGroup,
+          !Ref SafetyLogGroup,
           !Ref StaffLogGroup,
         ]
       QueryString: |

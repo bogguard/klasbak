@@ -28,7 +28,12 @@ export const LibrarySettingsInputSchema = z
     historyRetentionDays: z.number().int().min(30).max(3650),
     /** Modules the school uses (decision 036). The library is always on, for now. */
     modules: z
-      .object({ equipment: z.boolean(), photos: z.boolean(), lostFound: z.boolean() })
+      .object({
+        equipment: z.boolean(),
+        photos: z.boolean(),
+        lostFound: z.boolean(),
+        safety: z.boolean(),
+      })
       .strict(),
   })
   .strict();
@@ -50,7 +55,7 @@ export const DEFAULT_SETTINGS: LibrarySettings = {
     teacher: { loanDays: 28, maxLoans: 10 },
   },
   historyRetentionDays: 365,
-  modules: { equipment: false, photos: false, lostFound: false },
+  modules: { equipment: false, photos: false, lostFound: false, safety: false },
   version: 0,
 };
 

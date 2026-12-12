@@ -14,6 +14,8 @@ export const MODULE_LEVELS = {
   /** `upload` is for the photographer, often a hired one: never sees a download code. */
   photos: ['upload', 'manage'],
   lostFound: ['view', 'manage'],
+  /** Safety and prevention: evacuation, for now. */
+  safety: ['view', 'manage'],
 } as const;
 
 export type Module = keyof typeof MODULE_LEVELS;
@@ -30,6 +32,7 @@ const ModuleAccessSchema = z
     equipment: z.enum(MODULE_LEVELS.equipment).optional(),
     photos: z.enum(MODULE_LEVELS.photos).optional(),
     lostFound: z.enum(MODULE_LEVELS.lostFound).optional(),
+    safety: z.enum(MODULE_LEVELS.safety).optional(),
   } satisfies Record<Module, z.ZodType>)
   .strict();
 

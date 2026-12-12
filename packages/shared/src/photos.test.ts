@@ -2,10 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   canParentsDownload,
   defaultAvailableUntil,
-  formatAccessCode,
-  isAccessCode,
   isPhotoDayExpired,
-  normalizeAccessCode,
   photoDayDeleteAfter,
   schoolYearEnd,
   UpdatePhotoDayRequestSchema,
@@ -75,22 +72,5 @@ describe('when photos can be downloaded and when they are deleted', () => {
     expect(isPhotoDayExpired({ ...day, deletedAt: '2026-10-20T10:00:00Z' }, '2026-10-20')).toBe(
       true,
     );
-  });
-});
-
-describe('download codes', () => {
-  it('accepts what parents type, with spaces, dashes or small letters', () => {
-    expect(normalizeAccessCode(' k7pm-3qxd 9twa ')).toBe('K7PM3QXD9TWA');
-    expect(isAccessCode('K7PM3QXD9TWA')).toBe(true);
-  });
-
-  it('refuses look-alike characters and wrong lengths', () => {
-    expect(isAccessCode('K7PM3QXD9TW0')).toBe(false);
-    expect(isAccessCode('K7PM3QXD9TWI')).toBe(false);
-    expect(isAccessCode('K7PM3QXD9TW')).toBe(false);
-  });
-
-  it('prints in groups of four', () => {
-    expect(formatAccessCode('K7PM3QXD9TWA')).toBe('K7PM-3QXD-9TWA');
   });
 });

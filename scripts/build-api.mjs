@@ -12,6 +12,7 @@ const functions = {
   equipment: 'services/api/src/equipment/handler.ts',
   photos: 'services/api/src/photos/handler.ts',
   'lost-found': 'services/api/src/lost-found/handler.ts',
+  safety: 'services/api/src/safety/handler.ts',
   retention: 'services/api/src/retention/handler.ts',
   staff: 'services/api/src/staff/handler.ts',
 };

@@ -18,12 +18,12 @@ import { ADMIN_ACCESS, isAccessCode, type Photo, type PhotoDay } from '@klasbak/
 import { mockClient } from 'aws-sdk-client-mock';
 import type { LambdaEvent } from 'hono/aws-lambda';
 import { beforeEach, describe, expect, it } from 'vitest';
+import { newAccessCode } from '../lib/access-code';
 import { app } from './handler';
 import {
   accessPhotos,
   deleteReaderPhotos,
   ensureCodes,
-  newAccessCode,
   registerPhoto,
   removeExpiredPhotoDays,
   updateDay,

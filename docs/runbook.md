@@ -39,6 +39,10 @@ days in prod, 7 in dev.
   mention the module first (`modules.lostFound`, decision 042): an item can name its owner. Closed
   items and their photos (`lost-found/` in the web bucket) are deleted by the nightly job, so the
   alarms of the reading history apply here too.
+- **When a school switches on Veiligheid en preventie:** its signed data processing agreement must
+  mention the module first (`modules.safety`, decision 046): teachers see a class list with a code,
+  without an account. Names are deleted by the nightly job 30 days after an evacuation, so the alarms
+  of the reading history apply here too. Avoid deploying during school hours when a drill is planned.
 - **After updating an installation from before decision 043:** the public tabs to Verloren
   voorwerpen and Schoolfoto’s appear once an administrator saves Instellingen (or the branding)
   once, which publishes the modules in `branding/branding.json`.

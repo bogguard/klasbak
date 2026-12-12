@@ -21,14 +21,14 @@ The layout from the skill (section 3), with these domain areas:
 
 ```
 apps/web/src/features/   catalog, manage (titles and copies), exchange, circulation (desk, loans, kiosk,
-                         settings), equipment, photos, lost-found, readers, labels, statistics, staff,
-                         export, auth
-services/api/src/        catalog, circulation, equipment, photos, lost-found, readers, staff (API functions);
+                         settings), equipment, photos, lost-found, safety, readers, labels, statistics,
+                         staff, export, auth
+services/api/src/        catalog, circulation, equipment, photos, lost-found, safety, readers, staff (API functions);
                          search-indexer, retention (jobs);
                          branding, export (used by the circulation function), exchange (used by the
                          catalog function); local/ (local dev server)
 packages/shared/src/     one file per domain: auth, branding, catalog, circulation, codes, equipment, exchange, export, photos,
-                         isbn, lostFound, readers, search, staff
+                         isbn, lostFound, readers, safety, search, staff
 infra/                   template.yaml, samconfig.toml ([dev] and [prod])
 scripts/                 build-api.mjs, deploy-web.sh, request-certificate.sh
 docs/                    features.md, decisions.md, runbook.md; legal/ (the agreements with schools, in Dutch)
@@ -64,10 +64,11 @@ Local development: the API runs as plain Hono apps on Node (`services/api/src/lo
 ## Users, roles and privacy
 
 - **Personas**: the librarian at the desk with a queue of children; a pupil (often young) at the "Mijn boeken" screen; the school's administrator a few times a year; the class teacher handing out reminder slips; parents and pupils browsing the public catalogue on a phone.
-- **Access** (decision 045): an account is `admin` (everything, including settings, staff accounts and the full export) or has a level per module (`MODULE_LEVELS` in `packages/shared/src/auth.ts`): `library` (with the readers), `equipment` and `lostFound` have `view` and `manage`; `photos` has `upload` (the photographer, never sees a download code) and `manage`. Stored as Cognito groups (`library:view`); accounts from before may still have an old role group, read through `LEGACY_GROUPS`. Reading needs the lowest level and changing something `manage`; who may only view the library gets no email, school number or reading history. A new module adds its levels, groups and texts, never a role. Two-step verification is required for every account with access, enforced by the API. `teacher` and `reader` groups exist for later; readers have no login yet (decision 013).
-- **Personal data collected**: readers' first and last name, class, category (pupil/teacher), card number, optional school number (stamboeknummer, only to recognise pupils in imports; never printed), optional email; their loans and the equipment they were given; school photos (portraits and class photos, without EXIF/GPS) when the school uses that module, deleted after the date it picked (at the latest the end of the school year, decision 040); the owner of a found item when their name is on it (decision 042), deleted with the item a month after it was closed and a year after it was found at the latest. No birth dates or addresses. Staff: name, username, optional email, access per module.
+- **Access** (decision 045): an account is `admin` (everything, including settings, staff accounts and the full export) or has a level per module (`MODULE_LEVELS` in `packages/shared/src/auth.ts`): `library` (with the readers), `equipment`, `lostFound` and `safety` have `view` and `manage`; `photos` has `upload` (the photographer, never sees a download code) and `manage`. Stored as Cognito groups (`library:view`); accounts from before may still have an old role group, read through `LEGACY_GROUPS`. Reading needs the lowest level and changing something `manage`; who may only view the library gets no email, school number or reading history. A new module adds its levels, groups and texts, never a role. Two-step verification is required for every account with access, enforced by the API. `teacher` and `reader` groups exist for later; readers have no login yet (decision 013).
+- **Personal data collected**: readers' first and last name, class, category (pupil/teacher), card number, optional school number (stamboeknummer, only to recognise pupils in imports; never printed), optional email; their loans and the equipment they were given; school photos (portraits and class photos, without EXIF/GPS) when the school uses that module, deleted after the date it picked (at the latest the end of the school year, decision 040); the owner of a found item when their name is on it (decision 042), deleted with the item a month after it was closed and a year after it was found at the latest; who was missing or absent in an evacuation (decision 046), deleted 30 days after it ended while the counts stay. No birth dates or addresses. Staff: name, username, optional email, access per module.
 - **Parents** reach school photos only with the personal code on a printed slip (`/fotos`, no account); signed S3 links, never public files.
 - **The lost and found page** (`/verloren`, no account) shows open, public items without an owner: photo, kind, description, where and when found. Never the owner, the note or where it is kept. Photos of found items are public files (things, not people).
+- **Teachers** check their class in an evacuation with the code on the printed class sheet (`/evacuatie`, no account): it opens only that class. The page must keep working offline (`public/evacuatie-sw.js`, scope `/evacuatie` only) and on paper.
 - **Third parties** receive only ISBNs (book lookups); covers are stored on our own server, so visitors never contact them.
 - **Statistics** are anonymous counters (month, title, class), never per pupil.
 - **Privacy notice**: `/privacy`, in plain Dutch for parents and children. The data processing agreement between the school and ITRW is `docs/legal/verwerkersovereenkomst.md`; keep the app consistent with what it promises (e.g. retention, MFA, dependency checks).
@@ -109,6 +110,10 @@ Local development: the API runs as plain Hono apps on Node (`services/api/src/lo
 | Access code            | Code (op het strookje)              | What a parent types or scans to download the photos     |
 | Found item             | Gevonden / verloren voorwerp        | Something found at school, waiting for its owner        |
 | Clean-up               | Opruimen                            | Closing what nobody came for (weggeven / weggooien)     |
+| Evacuation / drill     | Evacuatie / Oefening                | A real evacuation or a practised one                    |
+| Assembly point         | Verzamelplaats                      | Where a class gathers outside                           |
+| Class sheet            | Klasblad                            | Printed list of a class with boxes and its code         |
+| Missing / absent       | Vermist / Afwezig                   | Should be outside but isn't / wasn't at school today    |
 
 ## Domain rules to keep in mind
 

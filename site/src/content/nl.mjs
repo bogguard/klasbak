@@ -4,7 +4,7 @@ export default {
   meta: {
     title: 'Klasbak: degelijke, betaalbare software voor je school',
     description:
-      'Open-source software voor de school. Een schoolbib die vlot uitleent, met een catalogus met echte kaften, etiketten, lezerskaarten en statistieken. Een overzicht van de Chromebooks en ander materiaal. Schoolfoto’s in eigen beheer, betaalbaar voor school en ouders. En de verloren voorwerpen online, zodat ouders kunnen kijken. In de browser, gegevens in de EU, €10 per maand; schoolfoto’s €50 per schooljaar extra.',
+      'Open-source software voor de school. Een schoolbib die vlot uitleent, met een catalogus met echte kaften, etiketten, lezerskaarten en statistieken. Een overzicht van de Chromebooks en ander materiaal. Schoolfoto’s in eigen beheer, betaalbaar voor school en ouders. De verloren voorwerpen online, zodat ouders kunnen kijken. En evacuaties voorbereiden en oefenen, met per klas wie er buiten staat. In de browser, gegevens in de EU, €10 per maand; schoolfoto’s €50 per schooljaar extra.',
   },
   nav: {
     features: 'Functies',
@@ -20,7 +20,7 @@ export default {
   hero: {
     eyebrow: 'Open source · Gemaakt in Vlaanderen',
     title: 'Software voor je school, degelijk en betaalbaar.',
-    lead: 'Klasbak begint met wat elke school nodig heeft: een schoolbib die uitleent in twee scans, een overzicht van de Chromebooks en ander materiaal, schoolfoto’s in eigen beheer en de verloren voorwerpen online. Alles in de browser, klaar om te gebruiken, voor een vaste prijs per maand.',
+    lead: 'Klasbak begint met wat elke school nodig heeft: een schoolbib die uitleent in twee scans, een overzicht van de Chromebooks en ander materiaal, schoolfoto’s in eigen beheer, de verloren voorwerpen online en evacuaties die je vlot oefent. Alles in de browser, klaar om te gebruiken, voor een vaste prijs per maand.',
     primary: 'Starten met je school',
     secondary: 'Bekijk het in actie',
     facts: ['€10 per maand', 'Geen installatie', 'Gegevens in de EU'],
@@ -168,6 +168,27 @@ export default {
       },
       alt: 'De publieke pagina met de verloren voorwerpen: foto’s van jassen, een brooddoos en drinkflessen, met waar en wanneer ze gevonden zijn.',
     },
+    {
+      id: 'veiligheid',
+      kicker: 'Voor de preventieadviseur',
+      title: 'Bij een evacuatie weten wie er buiten staat',
+      text: 'Het brandalarm gaat, en een paar minuten later wil je maar één ding weten: is iedereen buiten? Elke leerkracht scant de code op het klasblad en duidt aan wie vermist of afwezig is. Geen app, geen account, en het werkt ook zonder internet. De coördinator ziet klas per klas wie gemeld heeft en wie er nog ontbreekt.',
+      points: [
+        'Een checklist met wat de Codex verplicht, met het artikel erbij',
+        'Verzamelplaatsen, wie wat doet, klasbladen en actiekaarten om af te drukken',
+        'Een papieren blad werkt altijd: de coördinator vult het in',
+        'Achteraf een evaluatie, actiepunten en een verslag voor het brandpreventiedossier',
+        'Namen van leerlingen worden na 30 dagen gewist; de cijfers blijven',
+        'Zit in de prijs. Klasbak geeft geen alarm: je noodplan blijft de basis',
+      ],
+      image: 'safety',
+      video: {
+        config: 'safetyYoutubeId',
+        target: 'video-veiligheid',
+        label: 'Bekijk de korte video',
+      },
+      alt: 'Het overzicht van de coördinator tijdens een evacuatieoefening: hoe lang het alarm geleden is, hoeveel klassen gemeld hebben, één vermiste leerling en de klassen die nog niet gemeld hebben.',
+    },
   ],
   more: {
     title: 'En verder',
@@ -221,6 +242,11 @@ export default {
       text: 'Van de bak aan het onthaal tot de site van de school: een voorwerp toevoegen met de gsm, de eigenaar terugvinden, opruimen, en wat ouders thuis zien.',
       play: 'Speel de webinar over Verloren voorwerpen af',
     },
+    safety: {
+      title: 'Evacuaties, in een korte video',
+      text: 'Van de voorbereiding tot het verslag: klasbladen en actiekaarten, een oefening op de laptop van de coördinator en de gsm van een leerkracht, ook als het internet wegvalt.',
+      play: 'Speel de webinar over Veiligheid en preventie af',
+    },
   },
   privacy: {
     kicker: 'Veilig en privacyvriendelijk',
@@ -229,7 +255,7 @@ export default {
       { title: 'In Europa', text: 'Alles staat in een datacenter in Ierland en is versleuteld.' },
       {
         title: 'Alleen het team',
-        text: 'Wie de bib, het materiaal, de schoolfoto’s of de verloren voorwerpen beheert, meldt aan met een wachtwoord en een code op de gsm.',
+        text: 'Wie de bib, het materiaal, de schoolfoto’s, de verloren voorwerpen of de evacuaties beheert, meldt aan met een wachtwoord en een code op de gsm.',
       },
       {
         title: 'Zo weinig mogelijk',
@@ -260,7 +286,7 @@ export default {
         'Een eigen installatie, met gegevens in de EU',
         'Updates en beveiligingsfixes',
         'Back-ups: elk moment van de laatste 35 dagen',
-        'De schoolbib, Materiaal en Verloren voorwerpen',
+        'De schoolbib, Materiaal, Verloren voorwerpen en Veiligheid en preventie',
         'Schoolfoto’s: €50 per schooljaar extra, als je de module gebruikt',
         'Geen limiet op leerlingen, boeken of toestellen',
         'Hulp per e-mail',
@@ -333,6 +359,10 @@ export default {
         a: 'Ja. Zet Verloren voorwerpen aan in de instellingen. Wie de bak beheert, neemt van elk voorwerp een foto. Ouders en leerlingen kijken op de site van de school, zonder account. Wat niemand komt halen, ruim je na een tijd in één keer op, en een maand later is het gewist. Het zit in de prijs.',
       },
       {
+        q: 'Helpt Klasbak bij een evacuatieoefening?',
+        a: 'Ja. Zet Veiligheid en preventie aan in de instellingen. Je zet klaar wat verplicht is, drukt per klas een klasblad met een code af, en tijdens de oefening meldt elke leerkracht met de gsm wie er buiten staat. Achteraf bewaar je het verslag in het brandpreventiedossier. Klasbak geeft geen alarm en belt de hulpdiensten niet: het noodplan van je school blijft de basis. Het zit in de prijs.',
+      },
+      {
         q: 'Komt er nog meer bij?',
         a: 'Dat is de bedoeling. Klasbak bestaat uit modules die je aanzet als je ze nodig hebt. Wat er eerst komt, hangt af van wat scholen vragen. Een idee? Mail het ons.',
       },
@@ -353,7 +383,7 @@ export default {
   },
   footer: {
     tagline:
-      'Degelijke, betaalbare open-source software voor de school: de schoolbib, het materiaal, de schoolfoto’s, de verloren voorwerpen en wat nog volgt.',
+      'Degelijke, betaalbare open-source software voor de school: de schoolbib, het materiaal, de schoolfoto’s, de verloren voorwerpen, veiligheid en wat nog volgt.',
     by: 'Een project van',
     vat: 'btw',
     source: 'Broncode',

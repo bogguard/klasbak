@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { bookBarcode, bookBarcodeFromInput, memberNumber, institutionNumberOf } from './codes';
+import {
+  bookBarcode,
+  bookBarcodeFromInput,
+  formatAccessCode,
+  institutionNumberOf,
+  isAccessCode,
+  memberNumber,
+  normalizeAccessCode,
+} from './codes';
 
 describe('generated codes', () => {
   it('start with the school number', () => {
@@ -33,5 +41,22 @@ describe('bookBarcodeFromInput', () => {
     expect(bookBarcodeFromInput('012345000042', '012345')).toBe('012345000042');
     expect(bookBarcodeFromInput('BIB-0042', '012345')).toBe('BIB-0042');
     expect(bookBarcodeFromInput('42', undefined)).toBe('42');
+  });
+});
+
+describe('access codes', () => {
+  it('accepts what people type, with spaces, dashes or small letters', () => {
+    expect(normalizeAccessCode(' k7pm-3qxd 9twa ')).toBe('K7PM3QXD9TWA');
+    expect(isAccessCode('K7PM3QXD9TWA')).toBe(true);
+  });
+
+  it('refuses look-alike characters and wrong lengths', () => {
+    expect(isAccessCode('K7PM3QXD9TW0')).toBe(false);
+    expect(isAccessCode('K7PM3QXD9TWI')).toBe(false);
+    expect(isAccessCode('K7PM3QXD9TW')).toBe(false);
+  });
+
+  it('prints in groups of four', () => {
+    expect(formatAccessCode('K7PM3QXD9TWA')).toBe('K7PM-3QXD-9TWA');
   });
 });

@@ -1,7 +1,5 @@
 import { MetricUnit } from '@aws-lambda-powertools/metrics';
 import {
-  ACCESS_CODE_ALPHABET,
-  ACCESS_CODE_LENGTH,
   canParentsDownload,
   isAccessCode,
   isPhotoDayExpired,
@@ -25,6 +23,7 @@ import {
 } from '@klasbak/shared';
 import { ulid } from 'ulid';
 import { getSettings } from '../circulation/repository';
+import { newAccessCode } from '../lib/access-code';
 import { auditItem } from '../lib/audit';
 import type { Actor } from '../lib/auth';
 import { AppError, ConflictError, NotFoundError } from '../lib/errors';
@@ -306,20 +305,6 @@ export async function setNoPhoto(
     noPhoto,
     auditItem({ entity: `PHOTODAY#${dayId}`, action: 'photoPupil.consent', actor }, now),
   );
-}
-
-/** A random code; rejection sampling keeps every character equally likely. */
-export function newAccessCode(): string {
-  const alphabet = ACCESS_CODE_ALPHABET;
-  const limit = Math.floor(256 / alphabet.length) * alphabet.length;
-  let code = '';
-  while (code.length < ACCESS_CODE_LENGTH) {
-    for (const byte of crypto.getRandomValues(new Uint8Array(ACCESS_CODE_LENGTH))) {
-      if (byte < limit && code.length < ACCESS_CODE_LENGTH)
-        code += alphabet[byte % alphabet.length];
-    }
-  }
-  return code;
 }
 
 async function giveCode(dayId: string, readerId: string, previous?: string): Promise<string> {

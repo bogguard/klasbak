@@ -225,6 +225,33 @@ await shot(
 await addFoundPhotos(BASE);
 await shot(await open('/verloren', { access: '', height: 900 }), 'lost-found');
 
+// Safety: a drill in progress on the coordinator's screen, most classes in and one pupil missing.
+// The screen counts with the server's clock: start the API with video/lib/clock-shim.cjs for a
+// time during school (see video/README.md).
+{
+  const safety = async (path, method = 'GET', body) =>
+    (
+      await fetch(`${BASE}/api/safety${path}`, {
+        method,
+        headers: { authorization: 'Dev admin', 'content-type': 'application/json' },
+        body: body && JSON.stringify(body),
+      })
+    ).json();
+  const { classes } = await safety('/classes');
+  if (classes.length < 4) throw new Error('Run `npm run demo` first');
+  const { id } = await safety('/evacuations', 'POST', { kind: 'drill', minutesAgo: 3 });
+  for (const [i, { group, pupils }] of classes.slice(0, -2).entries()) {
+    const missing = i === 1 ? [pupils[3].id] : [];
+    const absent = i % 2 ? [] : [pupils[1].id];
+    await safety(`/evacuations/${id}/reports`, 'POST', { group, missing, absent });
+  }
+  await shot(
+    await open(`/manage/safety/evacuations/${id}`, { access: 'safety:manage', height: 760 }),
+    'safety',
+  );
+  await safety(`/evacuations/${id}/end`, 'POST');
+}
+
 // School photos: made-up people (never real children), uploaded through the app to the demo's
 // photo day, which is then opened to parents. Pictures made with AI in video/photos (local, see
 // video/README.md) are used when they are there, otherwise drawings.
