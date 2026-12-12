@@ -14,8 +14,9 @@ informed, and credit you when the fix is published (unless you prefer not to be 
 
 ## Scope
 
-The application code in this repository (`apps/`, `services/`, `packages/`, `infra/`) and the
-product site (`site/`). Installations run by others are managed by their owners.
+The application code in this repository (`apps/`, `services/`, `packages/`, `infra/`, `scripts/`)
+and the installations ITRW hosts for schools. Installations run by others are managed by their
+owners.
 
 ## What we do
 

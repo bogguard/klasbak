@@ -30,9 +30,8 @@ services/api/src/        catalog, circulation, equipment, photos, lost-found, sa
 packages/shared/src/     one file per domain: auth, branding, catalog, circulation, codes, equipment, exchange, export, photos,
                          isbn, lostFound, readers, safety, search, staff
 infra/                   template.yaml, samconfig.toml ([dev] and [prod])
-scripts/                 build-api.mjs, deploy-web.sh, request-certificate.sh
-docs/                    features.md, decisions.md, runbook.md; legal/ (the agreements with schools, in Dutch)
-site/                    the product site at klasbak.itrw.be (static, own stack; site/README.md)
+scripts/                 build-api.mjs, deploy-web.sh, request-certificate.sh, setup-installation.sh, …
+docs/                    features.md, decisions.md, runbook.md
 ```
 
 npm workspaces monorepo. Shared code goes in `packages/shared` only when used by both web and api.
@@ -71,17 +70,16 @@ Local development: the API runs as plain Hono apps on Node (`services/api/src/lo
 - **Teachers** check their class in an evacuation with the code on the printed class sheet (`/evacuatie`, no account): it opens only that class. The page must keep working offline (`public/evacuatie-sw.js`, scope `/evacuatie` only) and on paper.
 - **Third parties** receive only ISBNs (book lookups); covers are stored on our own server, so visitors never contact them.
 - **Statistics** are anonymous counters (month, title, class), never per pupil.
-- **Privacy notice**: `/privacy`, in plain Dutch for parents and children. The data processing agreement between the school and ITRW is `docs/legal/verwerkersovereenkomst.md`; keep the app consistent with what it promises (e.g. retention, MFA, dependency checks).
+- **Privacy notice**: `/privacy`, in plain Dutch for parents and children. The data processing agreement between the school and ITRW is in the hosting repository (below); keep the app consistent with what it promises (e.g. retention, MFA, dependency checks).
 - **Region**: `eu-west-1`; one AWS account per installation (school) and one for testing.
 
-## Legal documents
+## This repository is public; hosting is not
 
-`docs/legal/` holds the agreements a school signs, in Dutch (they are for schools, so the English-only rule doesn't apply): `verwerkersovereenkomst.md` (data processing, GDPR art. 28) and `samenwerkingsovereenkomst.md` (service, price, support). The repository is the source; the copies in Claude Docs are not kept in sync.
+This repository is the product, open source (decision 047): it must work for anyone who self-hosts it. ITRW's own hosting lives in the private repository `bogguard/klasbak-hosting`, checked out next to this one (`../klasbak-hosting`, see its `CLAUDE.md`): the installations per school, the deploy pipeline, new AWS accounts, the agreements with schools (`legal/`), the product site at klasbak.itrw.be and the videos.
 
-- **Update them in the same change** as the code when it alters what they promise: which personal data is kept (art. 3) or for how long, who can see it (access levels, MFA, a new module), subprocessors or where data is stored (art. 5, 9), security measures (art. 6), export or erasure (art. 8, 11), or what the service includes. A new module is all of these: describe it in art. 2 and add its data to art. 3.
-- Set the "Versie van …" line to the date of the change. Fields between square brackets (`[naam]`) are filled in per school; leave them.
-- They are drafts reviewed by the school's DPO or a lawyer: change what the code changed, plainly and precisely, and nothing else. Mention the change in the PR description, since signed agreements may need an addendum.
-- Keep `/privacy` (`privacy.*` in the locales) saying the same in plain words.
+- Never add school names, account IDs, addresses, prices or ITRW-only steps here.
+- Hosted schools get a version only when it is released: a tag `vX.Y.Z` on `main` (`gh release create vX.Y.Z --generate-notes`, README "Releases").
+- **The agreements** (`klasbak-hosting/legal/`, in Dutch) promise what the app does with personal data. When a change here alters that (which data is kept or for how long, who can see it, access levels, MFA, a new module, subprocessors, where data is stored, security measures, export or erasure), update them in the same piece of work, following the rules in that repository's `CLAUDE.md`, and say so in the PR description. Without access to that repository, describe in the PR what changes for personal data. Keep `/privacy` (`privacy.*` in the locales) saying the same in plain words.
 
 ## Domain glossary (code → UI nl-BE)
 
