@@ -4,7 +4,7 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import globals from 'globals';
 
 export default tseslint.config(
-  { ignores: ['**/dist/**', '**/.aws-sam/**', '**/coverage/**', 'video/**', 'site/.tmp/**'] },
+  { ignores: ['**/dist/**', '**/.aws-sam/**', '**/coverage/**'] },
   js.configs.recommended,
   ...tseslint.configs.strict,
   {
@@ -16,15 +16,6 @@ export default tseslint.config(
         { argsIgnorePattern: '^_', varsIgnorePattern: '^_', ignoreRestSiblings: true },
       ],
     },
-  },
-  {
-    files: ['site/src/main.js'],
-    languageOptions: { globals: { ...globals.browser } },
-  },
-  {
-    files: ['site/scripts/og.mjs', 'site/scripts/screenshots.mjs'],
-    // Code passed to page.evaluate runs in the browser.
-    languageOptions: { globals: { ...globals.browser, ...globals.node } },
   },
   {
     files: ['apps/web/public/evacuatie-sw.js'],

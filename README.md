@@ -124,9 +124,10 @@ before deploying.
 
 ### Updating an installation
 
-After pulling a new version:
+Check out the release you want (see [Releases](#releases)), then:
 
 ```bash
+git fetch --tags && git checkout v1.2.0 && npm ci
 export AWS_PROFILE=klasbak-<school>
 npm run deploy:prod
 scripts/deploy-web.sh prod
@@ -400,11 +401,18 @@ or several, to view or to manage. Run `npm run demo` again to start from a clean
 `docker compose down -v` the database is empty. To see the demo as on another day (e.g. to check a
 change in another season), run `DEMO_TODAY=2027-05-20 npm run demo`.
 
-## Product site
+## Releases
 
-The public page about the project, https://klasbak.itrw.be (what it is, the webinar, the price, how
-to start), lives in [`site/`](site/README.md): a static site in Dutch and English with its own
-small stack. `npm run build:site` builds it, `npm run deploy:site` publishes it.
+`main` is always deployable; a release is a tag `vX.Y.Z` on it, with notes:
+
+```bash
+gh release create v1.2.0 --generate-notes
+```
+
+Raise the major number when an update needs a step by hand (see the release notes), the minor
+number for new features and the patch number for fixes. Installations hosted by ITRW get a release
+through its own (private) deploy pipeline; if you host Klasbak yourself, update to a release as
+described in [Updating an installation](#updating-an-installation).
 
 ## Quality checks (also run in CI)
 

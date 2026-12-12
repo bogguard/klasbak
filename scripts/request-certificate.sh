@@ -2,7 +2,7 @@
 # Gets a free certificate for the school's own web address (e.g. klasbak.example.org) and stores
 # the settings for the next deploy. Safe to run again: it picks up where it left off.
 # Usage: scripts/request-certificate.sh klasbak.example.org
-#        scripts/request-certificate.sh klasbak.itrw.be /klasbak-site   (the product site, see site/README.md)
+#        scripts/request-certificate.sh klasbak.example.org /klasbak-site   (another stack's settings prefix)
 set -euo pipefail
 # AWS CLI v2 shows some output in a pager (less), which waits for 'q'; scripts must not stop.
 export AWS_PAGER=""
@@ -111,7 +111,7 @@ if [[ "$prefix" == "/klasbak" ]]; then
   deploy="npm run deploy:dev   (or deploy:prod)"
   publish="  3. Publish the website again:  scripts/deploy-web.sh <env>"
 else
-  deploy="site/deploy.sh"
+  deploy="the stack that reads ${prefix}"
   publish=""
 fi
 cat <<NEXT

@@ -35,4 +35,5 @@ jobs:
       - run: npm run validate:infra
       - run: npm run build:api
 
-  # Deployment (GitHub OIDC → AWS role, no stored keys) is added once the AWS accounts exist.
+  # No deploy here: installations hosted by ITRW are deployed from a private repository when a
+  # release (tag vX.Y.Z) comes out (decision 047); self-hosters deploy with the npm scripts.

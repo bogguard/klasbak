@@ -26,13 +26,10 @@
     "deploy:dev": "npm run build:api && cd infra && sam deploy --config-env dev --template-file template.yaml",
     "deploy:prod": "npm run build:api && cd infra && sam deploy --config-env prod --template-file template.yaml",
     "build:api": "node scripts/build-api.mjs",
-    "demo": "tsx services/api/src/local/demo.ts",
-    "build:site": "node site/build.mjs",
-    "deploy:site": "site/deploy.sh"
+    "demo": "tsx services/api/src/local/demo.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@playwright/test": "^1.64.1",
     "@types/node": "^24.19.2",
     "concurrently": "^10.0.6",
     "esbuild": "^0.28.2",
