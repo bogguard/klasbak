@@ -4,10 +4,10 @@ export default {
   meta: {
     title: 'Klasbak: degelijke, betaalbare software voor je school',
     description:
-      'Open-source software voor de school. Een schoolbib die vlot uitleent, met een catalogus met echte kaften, etiketten, lezerskaarten en statistieken. Een overzicht van de Chromebooks en ander materiaal. Schoolfoto’s in eigen beheer, betaalbaar voor school en ouders. De verloren voorwerpen online, zodat ouders kunnen kijken. En evacuaties voorbereiden en oefenen, met per klas wie er buiten staat. In de browser, gegevens in de EU, €10 per maand; schoolfoto’s €50 per schooljaar extra.',
+      'Open-source software voor de school, in modules die je aanzet als je ze nodig hebt: een schoolbib die vlot uitleent, het materiaal en de Chromebooks, schoolfoto’s in eigen beheer, de verloren voorwerpen online en evacuaties voorbereiden en oefenen. In de browser, gegevens in de EU, €10 per maand; schoolfoto’s €50 per schooljaar extra.',
   },
   nav: {
-    features: 'Functies',
+    features: 'Modules',
     video: 'Video',
     privacy: 'Privacy',
     price: 'Prijs',
@@ -20,15 +20,15 @@ export default {
   hero: {
     eyebrow: 'Open source · Gemaakt in Vlaanderen',
     title: 'Software voor je school, degelijk en betaalbaar.',
-    lead: 'Klasbak begint met wat elke school nodig heeft: een schoolbib die uitleent in twee scans, een overzicht van de Chromebooks en ander materiaal, schoolfoto’s in eigen beheer, de verloren voorwerpen online en evacuaties die je vlot oefent. Alles in de browser, klaar om te gebruiken, voor een vaste prijs per maand.',
+    lead: 'Klasbak bundelt de praktische dingen van een school: de schoolbib, het materiaal, schoolfoto’s, de verloren voorwerpen en evacuaties. Je zet aan wat je nodig hebt. Alles in de browser, klaar om te gebruiken, voor een vaste prijs per maand.',
     primary: 'Starten met je school',
     secondary: 'Bekijk het in actie',
     facts: ['€10 per maand', 'Geen installatie', 'Gegevens in de EU'],
-    deskAlt:
-      'De uitleenbalie: een leerling staat aan de balie, met twee net uitgeleende boeken en hun terugbrengdatum.',
-    phoneAlt: 'De catalogus op een smartphone, met de kaften van de boeken.',
-    badge: 'Uitgeleend',
-    badgeText: 'Vakanties tellen vanzelf niet mee',
+    heroAlt:
+      'Het beheer van de verloren voorwerpen, met foto’s van wat er gevonden is, en erboven de modules: Bibliotheek, Materiaal, Schoolfoto’s, Verloren voorwerpen en Veiligheid.',
+    phoneAlt: 'De catalogus van de schoolbib op een smartphone, met de kaften van de boeken.',
+    badge: 'Alle klassen gemeld',
+    badgeText: 'Evacuatieoefening: niemand vermist',
   },
   strip: [
     { value: '€10', label: 'per maand, alles inbegrepen behalve schoolfoto’s' },
@@ -36,30 +36,69 @@ export default {
     { value: 'EU', label: 'gegevens in Europa, versleuteld' },
     { value: 'MIT', label: 'open source, zelf hosten mag' },
   ],
-  week: {
-    kicker: 'Een week in de bib',
-    title: 'Gemaakt voor de mensen die de bib draaiende houden',
-    lead: 'De ouder die op dinsdag de balie doet, de leerkracht met een klasbib, de kinderen die een boek komen kiezen. Zo ziet hun week eruit.',
+  modules: {
+    kicker: 'Modules',
+    title: 'Eén plek voor de praktische dingen op school',
+    lead: 'Zet aan wat je school nodig heeft. Alle modules werken met dezelfde leerlingenlijst, en iedereen in het team ziet alleen wat bij de eigen taak hoort.',
+    included: 'In de prijs',
+    items: [
+      {
+        target: 'balie',
+        icon: 'book',
+        name: 'Schoolbib',
+        text: 'Uitlenen in twee scans, en een catalogus met echte kaften op elke gsm.',
+      },
+      {
+        target: 'materiaal',
+        icon: 'laptop',
+        name: 'Materiaal',
+        text: 'Welke Chromebooks, tablets en opladers er zijn, waar ze liggen en hoe het ermee staat.',
+      },
+      {
+        target: 'schoolfotos',
+        icon: 'camera',
+        name: 'Schoolfoto’s',
+        text: 'Zelf fotograferen of een fotograaf inhuren; ouders downloaden met een code.',
+        tag: '€50 per schooljaar',
+      },
+      {
+        target: 'verloren',
+        icon: 'shirt',
+        name: 'Verloren voorwerpen',
+        text: 'De bak aan het onthaal online, zodat ouders thuis kunnen kijken.',
+      },
+      {
+        target: 'veiligheid',
+        icon: 'siren',
+        name: 'Veiligheid en preventie',
+        text: 'Evacuaties voorbereiden en oefenen, met per klas wie er buiten staat.',
+      },
+    ],
   },
   features: [
     {
       id: 'balie',
-      kicker: 'Maandagochtend',
+      kicker: 'Schoolbib',
       title: 'Uitlenen in twee scans',
-      text: 'Kaart scannen, boek scannen, klaar. De terugbrengdatum slaat vakanties en sluitingsdagen vanzelf over. Een boek terugbrengen is één scan, ook zonder kaart.',
+      text: 'Kaart scannen, boek scannen, klaar. De terugbrengdatum slaat vakanties en sluitingsdagen vanzelf over. Een boek terugbrengen is één scan, ook zonder kaart. Gemaakt voor wie de balie doet, met een rij kinderen ervoor.',
       points: [
         'Werkt met een gewone streepjescodescanner of de camera van je laptop',
         'Een dubbele scan doet niets dubbel',
         'Verlengen met één klik, een ticketje voor in de boekentas',
       ],
       image: 'desk',
+      video: {
+        config: 'youtubeId',
+        target: 'video-bib',
+        label: 'Bekijk de rondleiding van tien minuten',
+      },
       alt: 'De uitleenbalie met een leerling en twee uitgeleende boeken.',
     },
     {
       id: 'catalogus',
-      kicker: 'Op school en thuis',
+      kicker: 'Schoolbib',
       title: 'Een catalogus met echte kaften',
-      text: 'Zoeken op titel, auteur, onderwerp of AVI-niveau, met de resultaten terwijl je typt. Op elke gsm, zonder app en zonder aan te melden.',
+      text: 'Zoeken op titel, auteur, onderwerp of AVI-niveau, met de resultaten terwijl je typt. Leerlingen en ouders kijken op elke gsm, zonder app en zonder aan te melden.',
       points: [
         'Zie meteen hoeveel exemplaren er beschikbaar zijn',
         'Filters op soort, AVI-niveau en beschikbaarheid',
@@ -67,51 +106,53 @@ export default {
       ],
       image: 'catalogue',
       alt: 'De catalogus met kaften van kinderboeken en filters.',
-    },
-    {
-      id: 'nieuw',
-      kicker: 'De doos met nieuwe boeken',
-      title: 'Van doos tot rek in een paar minuten',
-      text: 'Scan het ISBN: titel, auteur, uitgever en kaft vullen zich vanzelf in uit open bibliotheekbronnen. Vul het AVI-niveau en de leeftijd aan, en elk exemplaar krijgt een eigen barcode.',
-      points: [
-        'Etiketten om af te drukken op gewone etiketvellen',
-        'Een half gebruikt vel? Begin gewoon bij het volgende label',
-        'Plaats en status per exemplaar: beschadigd, verloren, afgevoerd',
-      ],
-      image: 'new-title',
-      alt: 'Een nieuwe titel, gevonden via het ISBN, met kaft en gegevens.',
-    },
-    {
-      id: 'september',
-      kicker: 'September',
-      title: 'Een nieuw schooljaar zonder overtypen',
-      text: 'Importeer de leerlingenlijst uit Informat, Wisa of Smartschool, als Excel- of CSV-bestand. Voor er iets verandert, zie je wie nieuw is, wie een nieuwe klas krijgt en wie vertrok.',
-      points: [
-        'Leerlingen houden hun kaart, ook in een nieuwe klas',
-        'Vertrokken leerlingen met één vinkje op inactief',
-        'Lezerskaarten per klas, om te lamineren',
-      ],
-      image: 'import',
-      alt: 'De import van een leerlingenlijst met een overzicht van wat er verandert.',
-    },
-    {
-      id: 'cijfers',
-      kicker: 'Voor de directie',
-      title: 'Hoeveel wordt er gelezen?',
-      text: 'Per maand, per klas en per AVI-niveau. De toppers van de school, en de boeken die niemand meeneemt. Een rapport voor de directie of de gemeente, als PDF of CSV.',
-      points: [
-        'Altijd anoniem: tellen wat er uitgeleend wordt, nooit wie wat las',
-        'Per schooljaar, ook de vorige jaren',
-        'Een overzicht van de wisselcollecties van dat jaar',
-      ],
-      image: 'statistics',
-      alt: 'De statistieken van het schooljaar met cijfers en een grafiek per maand.',
+      more: {
+        title: 'Meer in de schoolbib',
+        items: [
+          {
+            title: 'Nieuwe boeken',
+            text: 'Scan het ISBN: titel, auteur en kaft vullen zich vanzelf in. Etiketten druk je af op gewone etiketvellen, ook op een half gebruikt vel.',
+            image: 'new-title',
+            alt: 'Een nieuwe titel, gevonden via het ISBN, met kaft en gegevens.',
+          },
+          {
+            title: 'Hoeveel er gelezen wordt',
+            text: 'Per maand, per klas en per AVI-niveau, met een rapport als PDF of CSV. Altijd anoniem: nooit wie wat las.',
+            image: 'statistics',
+            alt: 'De statistieken van het schooljaar met cijfers en een grafiek per maand.',
+          },
+          {
+            title: 'Mijn boeken',
+            text: 'Een tablet bij de deur: leerlingen scannen hun kaart en zien welke boeken thuis liggen. Na twintig seconden verdwijnt alles weer.',
+            image: 'my-books',
+            alt: 'Het scherm Mijn boeken met de boeken van een leerling.',
+          },
+          {
+            title: 'Herinneringsbriefjes',
+            text: 'Per leerling een strookje met de boeken die te laat zijn, per klas. Geen e-mails, geen ouders die moeten inloggen.',
+            image: 'reminder',
+            alt: 'Een herinneringsbriefje voor een leerling.',
+          },
+          {
+            title: 'Lezerskaarten',
+            text: 'Kaarten met naam, klas en barcode, per klas om uit te knippen en te lamineren. Met de naam en het logo van je school.',
+            image: 'cards',
+            alt: 'Lezerskaarten met barcode.',
+          },
+          {
+            title: 'Wisselcollecties',
+            text: 'Boeken van de openbare bib houden hun etiket en leen je gewoon mee uit. Bij het terugbrengen klopt de lijst.',
+            image: 'exchange',
+            alt: 'Een wisselcollectie met de boeken en waar ze zijn.',
+          },
+        ],
+      },
     },
     {
       id: 'materiaal',
-      kicker: 'Voor de ICT-coördinator',
+      kicker: 'Materiaal',
       title: 'Weten welk materiaal er is en waar het ligt',
-      text: 'Ook de Chromebooks, tablets en opladers van de school staan erin, als je dat wil. Per soort zie je hoeveel er zijn, en per toestel waar het ligt en hoe het ermee staat. Een nieuwe levering scan je in één keer in.',
+      text: 'De Chromebooks, tablets en opladers van de school, voor de ICT-coördinator. Per soort zie je hoeveel er zijn, en per toestel waar het ligt en hoe het ermee staat. Een nieuwe levering scan je in één keer in.',
       points: [
         'Scan het label of het serienummer op het toestel, en je hebt de fiche',
         'Filter op een plaats, zoals Kar A, om snel te controleren',
@@ -128,7 +169,7 @@ export default {
     },
     {
       id: 'schoolfotos',
-      kicker: 'De fotodag',
+      kicker: 'Schoolfoto’s',
       title: 'Schoolfoto’s, betaalbaar voor school en ouders',
       text: 'Het hele platform voor schoolfoto’s zit erbij: neem de foto’s zelf, of huur een fotograaf in om ze te nemen. Laad de hele geheugenkaart in één keer op: een foto van de leerlingenkaart of de klaslijst vóór de portretten zet elke foto vanzelf bij de juiste leerling. Ouders krijgen een strookje met een code en downloaden de originele foto’s. Wat dat kost, beslist de school zelf.',
       points: [
@@ -149,7 +190,7 @@ export default {
     },
     {
       id: 'verloren',
-      kicker: 'Aan het onthaal',
+      kicker: 'Verloren voorwerpen',
       title: 'De verloren voorwerpen, online',
       text: 'De bak met jassen, brooddozen en drinkflessen, maar dan online. Neem een foto met je gsm, tik aan wat het is, en schrijf het nummer op het zakje. Ouders en leerlingen kijken thuis op de site van de school of hun jas erbij ligt. Staat er een naam in? Dan gaat het gewoon terug naar die leerling.',
       points: [
@@ -170,7 +211,7 @@ export default {
     },
     {
       id: 'veiligheid',
-      kicker: 'Voor de preventieadviseur',
+      kicker: 'Veiligheid en preventie',
       title: 'Bij een evacuatie weten wie er buiten staat',
       text: 'Het brandalarm gaat, en een paar minuten later wil je maar één ding weten: is iedereen buiten? Elke leerkracht scant de code op het klasblad en duidt aan wie vermist of afwezig is. Geen app, geen account, en het werkt ook zonder internet. De coördinator ziet klas per klas wie gemeld heeft en wie er nog ontbreekt.',
       points: [
@@ -189,65 +230,77 @@ export default {
       },
       alt: 'Het overzicht van de coördinator tijdens een evacuatieoefening: hoe lang het alarm geleden is, hoeveel klassen gemeld hebben, één vermiste leerling en de klassen die nog niet gemeld hebben.',
     },
+    {
+      id: 'samen',
+      kicker: 'Voor alle modules',
+      title: 'Een nieuw schooljaar zonder overtypen',
+      text: 'Importeer de leerlingenlijst uit Informat, Wisa of Smartschool, als Excel- of CSV-bestand. Voor er iets verandert, zie je wie nieuw is, wie een nieuwe klas krijgt en wie vertrok. Elke module werkt met die ene lijst: de bib, de klaslijsten voor de fotodag en de klasbladen bij een evacuatie.',
+      points: [
+        'Leerlingen houden hun kaart, ook in een nieuwe klas',
+        'Vertrokken leerlingen met één vinkje op inactief',
+        'Een account per persoon, met toegang tot de modules waarmee die werkt',
+        'Aanmelden met een wachtwoord en een code op de gsm',
+      ],
+      image: 'import',
+      alt: 'De import van een leerlingenlijst met een overzicht van wat er verandert.',
+    },
   ],
-  more: {
-    title: 'En verder',
+
+  video: {
+    kicker: 'Zie het in actie',
+    title: 'Elke module in een korte video',
+    lead: 'Telkens met een school zoals de jouwe, van begin tot einde.',
+    playShort: 'Afspelen',
+    playNote: 'De video’s komen van YouTube; die laden we pas als je op afspelen klikt.',
     items: [
       {
-        title: 'Mijn boeken',
-        text: 'Een tablet bij de deur: leerlingen scannen hun kaart en zien welke boeken thuis liggen. Na twintig seconden verdwijnt alles weer.',
-        image: 'my-books',
-        alt: 'Het scherm Mijn boeken met de boeken van een leerling.',
+        config: 'youtubeId',
+        target: 'video-bib',
+        still: 'webinar',
+        title: 'De schoolbib',
+        minutes: '10 min',
+        text: 'Een gewone week in de bib: de uitleenbalie, de leerlingen, nieuwe boeken, het nieuwe schooljaar, wisselcollecties, de cijfers en privacy.',
+        play: 'Speel de webinar over de schoolbib af',
       },
       {
-        title: 'Herinneringsbriefjes',
-        text: 'Per leerling een strookje met de boeken die te laat zijn, per klas. Geen e-mails, geen ouders die moeten inloggen.',
-        image: 'reminder',
-        alt: 'Een herinneringsbriefje voor een leerling.',
+        config: 'equipmentYoutubeId',
+        target: 'video-materiaal',
+        still: 'materiaal-webinar',
+        title: 'Materiaal',
+        minutes: '3 min',
+        text: 'Een levering inscannen, labels afdrukken, een toestel terugvinden en af en toe een kar controleren.',
+        play: 'Speel de webinar over Materiaal af',
       },
       {
-        title: 'Lezerskaarten',
-        text: 'Kaarten met naam, klas en barcode, per klas om uit te knippen en te lamineren. Met de naam en het logo van je school.',
-        image: 'cards',
-        alt: 'Lezerskaarten met barcode.',
+        config: 'photosYoutubeId',
+        target: 'video-schoolfotos',
+        still: 'schoolfotos-webinar',
+        title: 'Schoolfoto’s',
+        minutes: '3,5 min',
+        text: 'Van klaslijst tot strookje: fotograferen, de hele geheugenkaart opladen, nakijken en openzetten voor de ouders.',
+        play: 'Speel de webinar over Schoolfoto’s af',
       },
       {
-        title: 'Wisselcollecties',
-        text: 'Boeken van de openbare bib houden hun etiket en leen je gewoon mee uit. Bij het terugbrengen klopt de lijst.',
-        image: 'exchange',
-        alt: 'Een wisselcollectie met de boeken en waar ze zijn.',
+        config: 'lostFoundYoutubeId',
+        target: 'video-verloren',
+        still: 'verloren-webinar',
+        title: 'Verloren voorwerpen',
+        minutes: '3 min',
+        text: 'Een voorwerp toevoegen met de gsm, de eigenaar terugvinden, opruimen, en wat ouders thuis zien.',
+        play: 'Speel de webinar over Verloren voorwerpen af',
+      },
+      {
+        config: 'safetyYoutubeId',
+        target: 'video-veiligheid',
+        still: 'veiligheid-webinar',
+        title: 'Veiligheid en preventie',
+        minutes: '3,5 min',
+        text: 'Klasbladen en actiekaarten, en een oefening op de laptop van de coördinator en de gsm van een leerkracht, ook als het internet wegvalt.',
+        play: 'Speel de webinar over Veiligheid en preventie af',
       },
     ],
   },
-  video: {
-    kicker: 'Zie het in actie',
-    title: 'Een rondleiding van tien minuten',
-    webinar:
-      'Een gewone week in de bib, hoofdstuk per hoofdstuk: de uitleenbalie, de leerlingen, nieuwe boeken, het nieuwe schooljaar, wisselcollecties, de cijfers en privacy.',
-    play: 'Speel de webinar af',
-    playNote: 'De video komt van YouTube; die laden we pas als je op afspelen klikt.',
-    soon: 'De webinar staat binnenkort online.',
-    equipment: {
-      title: 'Materiaal, in drie minuten',
-      text: 'Voor de ICT-coördinator: een levering inscannen, labels afdrukken, een toestel terugvinden en af en toe een kar controleren.',
-      play: 'Speel de webinar over Materiaal af',
-    },
-    photos: {
-      title: 'Schoolfoto’s, in een korte video',
-      text: 'Van klaslijst tot strookje: fotograferen, de hele geheugenkaart opladen, nakijken en openzetten voor de ouders.',
-      play: 'Speel de webinar over Schoolfoto’s af',
-    },
-    lostFound: {
-      title: 'Verloren voorwerpen, in een korte video',
-      text: 'Van de bak aan het onthaal tot de site van de school: een voorwerp toevoegen met de gsm, de eigenaar terugvinden, opruimen, en wat ouders thuis zien.',
-      play: 'Speel de webinar over Verloren voorwerpen af',
-    },
-    safety: {
-      title: 'Evacuaties, in een korte video',
-      text: 'Van de voorbereiding tot het verslag: klasbladen en actiekaarten, een oefening op de laptop van de coördinator en de gsm van een leerkracht, ook als het internet wegvalt.',
-      play: 'Speel de webinar over Veiligheid en preventie af',
-    },
-  },
+
   privacy: {
     kicker: 'Veilig en privacyvriendelijk',
     title: 'Gegevens van kinderen verdienen zorg',
@@ -255,15 +308,15 @@ export default {
       { title: 'In Europa', text: 'Alles staat in een datacenter in Ierland en is versleuteld.' },
       {
         title: 'Alleen het team',
-        text: 'Wie de bib, het materiaal, de schoolfoto’s, de verloren voorwerpen of de evacuaties beheert, meldt aan met een wachtwoord en een code op de gsm.',
+        text: 'Wie met Klasbak werkt, meldt aan met een wachtwoord en een code op de gsm, en ziet alleen de modules waarvoor die toegang heeft.',
       },
       {
         title: 'Zo weinig mogelijk',
-        text: 'Geen geboortedatum of adres. Een e-mailadres is niet nodig. Schoolfoto’s alleen als de school die module gebruikt, en ze worden vanzelf gewist.',
+        text: 'Geen geboortedatum of adres, en een e-mailadres is niet nodig. Elke module bewaart alleen wat ze nodig heeft.',
       },
       {
         title: 'Vanzelf gewist',
-        text: 'De leesgeschiedenis is privé en wordt gewist na de bewaartermijn die de school kiest.',
+        text: 'De leesgeschiedenis na de termijn die de school kiest, schoolfoto’s na de datum die je kiest, een verloren voorwerp een maand nadat het is afgesloten, en de namen bij een evacuatie na 30 dagen.',
       },
       {
         title: 'Rechten met één klik',
@@ -286,7 +339,7 @@ export default {
         'Een eigen installatie, met gegevens in de EU',
         'Updates en beveiligingsfixes',
         'Back-ups: elk moment van de laatste 35 dagen',
-        'De schoolbib, Materiaal, Verloren voorwerpen en Veiligheid en preventie',
+        'Alle modules: de schoolbib, Materiaal, Verloren voorwerpen, Veiligheid en preventie',
         'Schoolfoto’s: €50 per schooljaar extra, als je de module gebruikt',
         'Geen limiet op leerlingen, boeken of toestellen',
         'Hulp per e-mail',
@@ -304,7 +357,7 @@ export default {
   },
   start: {
     kicker: 'Zo start je',
-    title: 'Vandaag mailen, binnenkort uitlenen',
+    title: 'Vandaag mailen, snel aan de slag',
     steps: [
       {
         title: 'Stuur een mailtje',
@@ -312,34 +365,46 @@ export default {
       },
       {
         title: 'Wij zetten Klasbak klaar',
-        text: 'Met de naam en het logo van je school, en een account voor wie de bib, het materiaal, de schoolfoto’s of de verloren voorwerpen beheert.',
+        text: 'Met de naam en het logo van je school, de modules die je wil gebruiken, en een account voor iedereen die meewerkt.',
       },
       {
-        title: 'Importeer en leen uit',
-        text: 'De leerlingenlijst uit je schooladministratie, de boeken scan je in met hun ISBN.',
+        title: 'Importeer en begin',
+        text: 'Laad de leerlingenlijst uit je schooladministratie op. Daarna scan je boeken in, voer je het materiaal in of druk je de klasbladen af: wat je maar nodig hebt.',
       },
     ],
     needs: 'Wat je nodig hebt',
     needsList: [
-      'Een computer met een browser',
-      'Een streepjescodescanner, of de camera van een laptop of tablet',
-      'Etiketvellen voor de labels',
+      'Een computer, tablet of gsm met een browser',
+      'De leerlingenlijst uit Informat, Wisa of Smartschool (Excel of CSV)',
+      'Voor de bib en het materiaal: een streepjescodescanner of een camera, en etiketvellen',
     ],
   },
   faq: {
     title: 'Veelgestelde vragen',
     items: [
       {
+        q: 'Moeten we alle modules gebruiken?',
+        a: 'Nee. Je zet aan wat je school nodig heeft, en de rest blijft uit. Iedereen in het team krijgt toegang tot de modules waarmee die werkt. Alles behalve schoolfoto’s zit in de prijs.',
+      },
+      {
         q: 'Moeten we iets installeren?',
         a: 'Nee. Klasbak werkt in de browser, op een computer, een tablet of een gsm.',
       },
       {
-        q: 'Welke scanner hebben we nodig?',
-        a: 'Elke streepjescodescanner die zich als een toetsenbord gedraagt, met kabel of bluetooth. Zonder scanner gebruik je de camera van een laptop of tablet.',
+        q: 'Hebben leerlingen een e-mailadres of wachtwoord nodig?',
+        a: 'Nee. Leerlingen en ouders melden nooit aan, alleen het team. In de bib hebben leerlingen een kaart met een barcode.',
       },
       {
-        q: 'Hebben leerlingen een e-mailadres of wachtwoord nodig?',
-        a: 'Nee. Leerlingen hebben een kaart met een barcode. Alleen wie de bib beheert, meldt aan.',
+        q: 'Waar staan onze gegevens?',
+        a: 'In een eigen installatie per school, bij Amazon Web Services in Ierland (Europese Unie), versleuteld.',
+      },
+      {
+        q: 'Is het echt open source?',
+        a: 'Ja, onder de MIT-licentie. Je mag de broncode bekijken, aanpassen en de app zelf hosten.',
+      },
+      {
+        q: 'Welke scanner hebben we nodig?',
+        a: 'Voor de bib en het materiaal: elke streepjescodescanner die zich als een toetsenbord gedraagt, met kabel of bluetooth. Zonder scanner gebruik je de camera van een laptop of tablet.',
       },
       {
         q: 'Kunnen we onze bestaande catalogus overzetten?',
@@ -366,14 +431,6 @@ export default {
         q: 'Komt er nog meer bij?',
         a: 'Dat is de bedoeling. Klasbak bestaat uit modules die je aanzet als je ze nodig hebt. Wat er eerst komt, hangt af van wat scholen vragen. Een idee? Mail het ons.',
       },
-      {
-        q: 'Is het echt open source?',
-        a: 'Ja, onder de MIT-licentie. Je mag de broncode bekijken, aanpassen en de app zelf hosten.',
-      },
-      {
-        q: 'Waar staan onze gegevens?',
-        a: 'In een eigen installatie per school, bij Amazon Web Services in Ierland (Europese Unie), versleuteld.',
-      },
     ],
   },
   cta: {
@@ -388,6 +445,6 @@ export default {
     vat: 'btw',
     source: 'Broncode',
     privacy:
-      'Deze site gebruikt geen cookies en volgt je niet. YouTube laadt pas als je de webinar afspeelt.',
+      'Deze site gebruikt geen cookies en volgt je niet. YouTube laadt pas als je een video afspeelt.',
   },
 };

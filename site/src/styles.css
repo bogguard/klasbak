@@ -581,6 +581,155 @@ a {
     grid-template-columns: 1fr;
   }
 }
+/* modules: one tile each, at the top of the features */
+.modules {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0 0 clamp(72px, 9vw, 120px);
+  padding: 0;
+  list-style: none;
+}
+.module {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+  padding: 22px 20px 20px;
+  border-radius: var(--radius);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: 0 1px 2px rgb(31 42 39 / 0.05);
+  color: var(--ink);
+  text-decoration: none;
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease,
+    border-color 200ms ease;
+}
+.module:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: var(--shadow);
+}
+.module-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.module-icon .icon {
+  width: 22px;
+  height: 22px;
+}
+.module strong {
+  margin-top: 4px;
+  font: 600 1.2rem/1.2 var(--display);
+}
+.module-text {
+  flex: 1;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.module-tag {
+  align-self: flex-start;
+  justify-self: start;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.module-tag-extra {
+  background: #fdf0d5;
+  color: #7a5100;
+}
+@media (max-width: 1100px) {
+  .modules {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  .modules {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  /* Compact on a phone: the icon beside the text. */
+  .modules {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .module {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 4px 14px;
+    padding: 16px;
+  }
+  .module-icon {
+    grid-row: span 3;
+  }
+  .module strong {
+    margin-top: 0;
+  }
+}
+@media (min-width: 1001px) {
+  .cards-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.cards + .feature {
+  margin-top: clamp(72px, 9vw, 120px);
+}
+
+/* videos: one per module, side by side */
+.videos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px 28px;
+}
+.video-card {
+  flex: 0 1 360px;
+  margin: 0;
+  scroll-margin-top: 96px;
+}
+/* In the corner: the still's title is in the middle of these small cards. */
+.video-card .play {
+  place-items: end start;
+  padding: 0 0 14px 14px !important;
+}
+.video-card .play-button {
+  padding: 9px 16px;
+  font-size: 0.9rem;
+}
+.video-card figcaption {
+  margin-top: 16px;
+}
+.video-card h3 {
+  font-size: 1.35rem;
+}
+.video-card h3 span {
+  margin-left: 6px;
+  color: var(--muted);
+  font: 600 0.9rem var(--body);
+}
+.video-card p {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+.video-note {
+  margin-top: 36px;
+  text-align: center;
+  color: var(--muted);
+}
+
 /* video */
 .video {
   max-width: 920px;
@@ -588,7 +737,8 @@ a {
 }
 .play,
 .soon,
-.video iframe {
+.video iframe,
+.video-card iframe {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 9;

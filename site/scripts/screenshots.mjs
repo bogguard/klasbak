@@ -224,6 +224,8 @@ await shot(
 // Lost and found: the public page as parents see it, with the pictures of found-photos.mjs.
 await addFoundPhotos(BASE);
 await shot(await open('/verloren', { access: '', height: 900 }), 'lost-found');
+// The hero: the found items as staff see them, with every module in the bar above.
+await shot(await open('/manage/lost-found', { access: 'admin', height: 700 }), 'hero');
 
 // Safety: a drill in progress on the coordinator's screen, most classes in and one pupil missing.
 // The screen counts with the server's clock: start the API with video/lib/clock-shim.cjs for a

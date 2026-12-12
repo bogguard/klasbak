@@ -88,6 +88,13 @@ const icon = {
     '<path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/>',
   camera:
     '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>',
+  book: '<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
+  laptop:
+    '<path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z"/><path d="M20.054 15.987H3.946"/>',
+  shirt:
+    '<path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/>',
+  siren:
+    '<path d="M7 18v-6a5 5 0 1 1 10 0v6"/><path d="M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z"/><path d="M21 12h1"/><path d="M18.5 4.5 18 5"/><path d="M2 12h1"/><path d="M12 2v1"/><path d="m4.929 4.929.707.707"/><path d="M12 12v6"/>',
   copy: '<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
 };
 const svg = (name, cls = 'icon') =>
@@ -198,55 +205,46 @@ function homePage(t, guide, lang) {
         ${f.video && config[f.video.config] ? `<p class="feature-video"><a href="#${f.video.target}">${svg('play')}${esc(f.video.label)}</a></p>` : ''}${f.guide ? `<p class="feature-video"><a href="${guide.path}">${svg('camera')}${esc(f.guide)}</a></p>` : ''}
       </div>
       <div class="feature-shot">${shot(f.image, f.alt, lang)}</div>
-    </article>`;
+    </article>${f.more ? cards(f.more) : ''}`;
 
-  // A YouTube video behind a play button with its still (img/<still>.jpg); "coming soon" without an id.
-  const player = (id, still, play) => {
-    const image = has(`img/${still}.jpg`)
-      ? `<img src="${asset(`img/${still}.jpg`)}" alt="" loading="lazy" decoding="async">`
+  // Smaller things of one module, as cards below its features.
+  const cards = (more) => `
+    <h3 class="more-title">${esc(more.title)}</h3>
+    <div class="cards cards-${more.items.length % 3 === 0 ? 3 : 4}">
+      ${more.items
+        .map(
+          (m) => `<article class="card">
+            <div class="card-shot"><img src="${asset(`img/${m.image}${lang === 'en' && has(`img/${m.image}-en.jpg`) ? '-en' : ''}.jpg`)}" alt="${esc(m.alt)}" loading="lazy" decoding="async"></div>
+            <h4>${esc(m.title)}</h4>
+            <p>${esc(m.text)}</p>
+          </article>`,
+        )
+        .join('')}
+    </div>`;
+
+  // One tile per module, linking to its part of the page.
+  const tile = (m) => `<li><a class="module" href="#${m.target}">
+      <span class="module-icon">${svg(m.icon)}</span>
+      <strong>${esc(m.name)}</strong>
+      <span class="module-text">${esc(m.text)}</span>
+      <span class="module-tag${m.tag ? ' module-tag-extra' : ''}">${esc(m.tag ?? t.modules.included)}</span>
+    </a></li>`;
+
+  // A YouTube video behind a play button with its still (img/<still>.jpg); left out without an id.
+  const video = (v) => {
+    const id = config[v.config];
+    if (!id) return '';
+    const image = has(`img/${v.still}.jpg`)
+      ? `<img src="${asset(`img/${v.still}.jpg`)}" alt="" loading="lazy" decoding="async">`
       : '';
-    return id
-      ? `<button type="button" class="play" data-youtube="${esc(id)}" data-title="${esc(play)}">
-         ${image}
-         <span class="play-button">${svg('play')}<span>${esc(play)}</span></span>
-       </button>
-       <p class="small">${esc(t.video.playNote)}</p>`
-      : `<div class="soon">${image}<p>${esc(t.video.soon)}</p></div>`;
+    return `<figure class="video-card" id="${v.target}">
+      <button type="button" class="play" data-youtube="${esc(id)}" data-title="${esc(v.play)}" aria-label="${esc(v.play)}">
+        ${image}
+        <span class="play-button">${svg('play')}<span>${esc(t.video.playShort)}</span></span>
+      </button>
+      <figcaption><h3>${esc(v.title)} <span>${esc(v.minutes)}</span></h3><p>${esc(v.text)}</p></figcaption>
+    </figure>`;
   };
-  const webinar = player(config.youtubeId, 'webinar', t.video.play);
-  // A module's own short webinar; left out until it is on YouTube.
-  const moduleWebinar = (id, target, still, text) =>
-    id
-      ? `<figure class="video video-small" id="${target}">
-        <h3>${esc(text.title)}</h3>
-        ${player(id, still, text.play)}
-        <figcaption>${esc(text.text)}</figcaption>
-      </figure>`
-      : '';
-  const equipmentWebinar = moduleWebinar(
-    config.equipmentYoutubeId,
-    'video-materiaal',
-    'materiaal-webinar',
-    t.video.equipment,
-  );
-  const photosWebinar = moduleWebinar(
-    config.photosYoutubeId,
-    'video-schoolfotos',
-    'schoolfotos-webinar',
-    t.video.photos,
-  );
-  const lostFoundWebinar = moduleWebinar(
-    config.lostFoundYoutubeId,
-    'video-verloren',
-    'verloren-webinar',
-    t.video.lostFound,
-  );
-  const safetyWebinar = moduleWebinar(
-    config.safetyYoutubeId,
-    'video-veiligheid',
-    'veiligheid-webinar',
-    t.video.safety,
-  );
 
   return `${top(t, lang, { title: t.meta.title, description: t.meta.description, alternates, current: true })}
 <main id="main">
@@ -263,7 +261,7 @@ function homePage(t, guide, lang) {
         <ul class="facts">${t.hero.facts.map((f) => `<li>${svg('check')}${esc(f)}</li>`).join('')}</ul>
       </div>
       <div class="hero-visual">
-        ${shot('desk', t.hero.deskAlt, lang, { eager: true, cls: 'hero-desk' })}
+        ${shot('hero', t.hero.heroAlt, lang, { eager: true, cls: 'hero-desk' })}
         <figure class="phone"><img src="${asset(`img/phone${lang === 'en' && has('img/phone-en.jpg') ? '-en' : ''}.jpg`)}" alt="${esc(t.hero.phoneAlt)}" width="1170" height="2532" fetchpriority="high" decoding="async"></figure>
         <div class="badge" aria-hidden="true">${svg('check')}<div><strong>${esc(t.hero.badge)}</strong><span>${esc(t.hero.badgeText)}</span></div></div>
       </div>
@@ -279,23 +277,12 @@ function homePage(t, guide, lang) {
   <section class="section" id="functies">
     <div class="wrap">
       <header class="section-head">
-        <p class="kicker">${esc(t.week.kicker)}</p>
-        <h2>${esc(t.week.title)}</h2>
-        <p class="lead">${esc(t.week.lead)}</p>
+        <p class="kicker">${esc(t.modules.kicker)}</p>
+        <h2>${esc(t.modules.title)}</h2>
+        <p class="lead">${esc(t.modules.lead)}</p>
       </header>
+      <ul class="modules">${t.modules.items.map(tile).join('')}</ul>
       ${t.features.map(feature).join('')}
-      <h3 class="more-title">${esc(t.more.title)}</h3>
-      <div class="cards">
-        ${t.more.items
-          .map(
-            (m) => `<article class="card">
-              <div class="card-shot"><img src="${asset(`img/${m.image}${lang === 'en' && has(`img/${m.image}-en.jpg`) ? '-en' : ''}.jpg`)}" alt="${esc(m.alt)}" loading="lazy" decoding="async"></div>
-              <h4>${esc(m.title)}</h4>
-              <p>${esc(m.text)}</p>
-            </article>`,
-          )
-          .join('')}
-      </div>
     </div>
   </section>
 
@@ -304,15 +291,10 @@ function homePage(t, guide, lang) {
       <header class="section-head">
         <p class="kicker">${esc(t.video.kicker)}</p>
         <h2>${esc(t.video.title)}</h2>
+        <p class="lead">${esc(t.video.lead)}</p>
       </header>
-      <figure class="video">
-        ${webinar}
-        <figcaption>${esc(t.video.webinar)}</figcaption>
-      </figure>
-      ${equipmentWebinar}
-      ${photosWebinar}
-      ${lostFoundWebinar}
-      ${safetyWebinar}
+      <div class="videos">${t.video.items.map(video).join('')}</div>
+      <p class="small video-note">${esc(t.video.playNote)}</p>
     </div>
   </section>
 
