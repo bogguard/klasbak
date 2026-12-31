@@ -9,6 +9,7 @@ import type {
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { shouldRetry } from '../../lib/api';
 import { useAuthorizedApi } from '../../lib/auth';
+import { PRINTED_BATCH_SIZE, sendInBatches } from '../../lib/batches';
 
 const assetsKey = ['assets'];
 const assetKey = (id: string) => ['asset', id];
@@ -98,7 +99,13 @@ export function useMarkAssetLabelsPrinted() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (ids: string[]) =>
-      api<undefined>('/api/equipment/assets/labels/printed', { method: 'POST', body: { ids } }),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: assetsKey }),
+      sendInBatches(ids, PRINTED_BATCH_SIZE, (batch) =>
+        api<undefined>('/api/equipment/assets/labels/printed', {
+          method: 'POST',
+          body: { ids: batch },
+        }),
+      ),
+    // Also after an error: earlier batches may have been marked already.
+    onSettled: () => queryClient.invalidateQueries({ queryKey: assetsKey }),
   });
 }

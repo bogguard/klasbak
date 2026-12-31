@@ -73,6 +73,7 @@ export function AssetLabelsPage() {
 
   async function confirm() {
     if (!printed) return;
+    setFailure(undefined);
     try {
       await markPrinted.mutateAsync(printed);
       setConfirmed(printed.length);
