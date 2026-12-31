@@ -10,6 +10,6 @@
   },
   "dependencies": {
     "zod": "^4.6.7",
-    "minisearch": "^7.2.0"
+    "minisearch": "^7.3.0"
   }
 }
