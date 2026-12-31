@@ -182,6 +182,7 @@ function BookLabels({ initialCodes }: { initialCodes: string }) {
   /** The print went well: take these copies out of the queue and remember where the sheet is. */
   async function confirmPrinted() {
     if (!result || !sheet) return;
+    setProblem(undefined);
     try {
       await markPrinted.mutateAsync(result.codes);
       const next = ((result.startAt - 1 + result.codes.length) % perSheet) + 1;
