@@ -16,7 +16,7 @@
     "aws-amplify": "^6.22.3",
     "barcode-detector": "^3.2.6",
     "fflate": "^0.8.4",
-    "i18next": "^26.4.5",
+    "i18next": "^27.2.17",
     "jsbarcode": "^3.12.3",
     "jspdf": "^4.2.1",
     "lucide-react": "^1.96.0",
